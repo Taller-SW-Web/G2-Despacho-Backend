@@ -16,6 +16,7 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.client.reactive.ReactorClientHttpConnector;
+import org.springframework.security.authorization.AuthorizationDecision;
 import org.springframework.security.config.web.server.ServerHttpSecurity;
 import org.springframework.security.oauth2.core.DelegatingOAuth2TokenValidator;
 import org.springframework.security.oauth2.jose.jws.SignatureAlgorithm;
@@ -172,7 +173,9 @@ public class ConfiguracionSeguridad {
             ServerHttpSecurity http,
             ProblemasGateway problemas,
             @Value("${despacho.cors.origenes}") String origenes,
-            @Value("${despacho.demo.sin-autenticacion:false}") boolean modoDemo) {
+            @Value("${despacho.demo.sin-autenticacion:false}") boolean modoDemo,
+            @Value("${despacho.metricas.usuario:grafana}") String usuarioMetricas,
+            @Value("${despacho.metricas.clave:}") String claveMetricas) {
         CorsConfiguration cors = new CorsConfiguration();
         cors.setAllowedOrigins(
                 Arrays.stream(origenes.split(","))
@@ -224,6 +227,20 @@ public class ConfiguracionSeguridad {
                             reglas.pathMatchers(
                                             HttpMethod.GET, "/actuator/health", "/actuator/info")
                                     .permitAll();
+                            reglas.pathMatchers(HttpMethod.GET, "/actuator/prometheus")
+                                    .access(
+                                            (autenticacion, contexto) ->
+                                                    Mono.just(
+                                                            new AuthorizationDecision(
+                                                                    AccesoMetricas.autorizado(
+                                                                            contexto.getExchange()
+                                                                                    .getRequest()
+                                                                                    .getHeaders()
+                                                                                    .getFirst(
+                                                                                            HttpHeaders
+                                                                                                    .AUTHORIZATION),
+                                                                            usuarioMetricas,
+                                                                            claveMetricas))));
                             // Cada endpoint valida su propia credencial: contraseña, desafío o
                             // refresh.
                             reglas.pathMatchers(

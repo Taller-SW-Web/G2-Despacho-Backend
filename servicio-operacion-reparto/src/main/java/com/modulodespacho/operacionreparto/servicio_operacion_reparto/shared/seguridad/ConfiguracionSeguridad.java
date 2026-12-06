@@ -12,6 +12,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.ParameterizedTypeReference;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.client.JdkClientHttpRequestFactory;
 import org.springframework.security.authorization.AuthorizationDecision;
@@ -129,6 +130,8 @@ public class ConfiguracionSeguridad {
             RespuestasSeguridad respuestas,
             ObjectProvider<ValidadorPerfilRepartidor> perfiles,
             @Value("${springdoc.api-docs.enabled:false}") boolean documentacionHabilitada,
+            @Value("${despacho.metricas.usuario:grafana}") String usuarioMetricas,
+            @Value("${despacho.metricas.clave:}") String claveMetricas,
             @Value("${despacho.demo.sin-autenticacion:false}") boolean modoDemo,
             @Value("${despacho.demo.usuario-id:00000000-0000-4000-8000-000000000001}")
                     String usuarioDemo)
@@ -153,6 +156,17 @@ public class ConfiguracionSeguridad {
                             reglas.requestMatchers(
                                             HttpMethod.GET, "/actuator/health", "/actuator/info")
                                     .permitAll();
+                            reglas.requestMatchers(HttpMethod.GET, "/actuator/prometheus")
+                                    .access(
+                                            (autenticacion, contexto) ->
+                                                    new AuthorizationDecision(
+                                                            AccesoMetricas.autorizado(
+                                                                    contexto.getRequest()
+                                                                            .getHeader(
+                                                                                    HttpHeaders
+                                                                                            .AUTHORIZATION),
+                                                                    usuarioMetricas,
+                                                                    claveMetricas)));
                             if (documentacionHabilitada) {
                                 reglas.requestMatchers(
                                                 HttpMethod.GET,

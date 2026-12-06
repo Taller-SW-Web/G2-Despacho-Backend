@@ -41,7 +41,16 @@ management:
   endpoints:
     web:
       exposure:
-        include: health,info
+        include: health,info,prometheus
+  # SLI de latencia: p95 por ruta y conteo de respuestas bajo el SLO de 2 s.
+  metrics:
+    tags:
+      application: ${spring.application.name}
+    distribution:
+      percentiles:
+        http.server.requests: 0.95
+      slo:
+        http.server.requests: 2s
   endpoint:
     health:
       show-details: never
@@ -57,6 +66,10 @@ scalar:
   persist-auth: false
 
 despacho:
+  metricas:
+    # Credencial Basic del scraper (Grafana Cloud). Sin clave, /actuator/prometheus responde 401.
+    usuario: ${METRICAS_USUARIO:grafana}
+    clave: ${METRICAS_CLAVE:}
   rabbitmq:
     habilitado: ${RABBITMQ_HABILITADO:false}
   corte-jornada:
