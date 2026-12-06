@@ -18,11 +18,11 @@ Compose compila con Java 21 dentro de las imágenes y arranca seis contenedores,
 | API Gateway | `http://localhost:8080` |
 | Gestión de Despachos | `http://localhost:8081/scalar` |
 | Operación de Reparto y Flota | `http://localhost:8082/scalar` |
-
-La documentación interactiva usa Scalar. Springdoc sigue publicando OpenAPI en `/v3/api-docs` (JSON) y `/v3/api-docs.yaml` (YAML) cuando la documentación está habilitada.
 | Seguridad temporal | `http://127.0.0.1:8090` |
 | PostgreSQL/PostGIS | `localhost:15432` |
 | RabbitMQ (AMQP / gestión) | `localhost:5672` / `http://localhost:15672` |
+
+La documentación interactiva usa Scalar. Springdoc sigue publicando OpenAPI en `/v3/api-docs` (JSON) y `/v3/api-docs.yaml` (YAML) cuando la documentación está habilitada.
 
 ```powershell
 Invoke-RestMethod http://localhost:8080/actuator/health
