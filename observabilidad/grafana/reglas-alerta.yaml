@@ -1,0 +1,84 @@
+# Reglas de alerta del módulo de Despacho, en formato de reglas de Prometheus.
+# Se cargan en Grafana Cloud como reglas gestionadas por Grafana (ver docs/observabilidad.md).
+# La etiqueta severidad decide la prioridad; la guía de cada alerta está en runbook_url.
+groups:
+  - name: despacho-disponibilidad
+    interval: 1m
+    rules:
+      - alert: ServicioCaido
+        # Render Free tarda 1 a 2 minutos en despertar un servicio: se espera 3 minutos.
+        expr: max by (job) (up{job=~"despacho-.*"}) < 1
+        for: 3m
+        labels:
+          severidad: critica
+        annotations:
+          summary: "{{ $labels.job }} no responde desde hace 3 minutos"
+          description: >-
+            Grafana Cloud no puede leer /actuator/prometheus de {{ $labels.job }}.
+            Si es el Gateway, nadie puede usar las apps. Revisar en Render el estado
+            del servicio y sus logs; si quedó suspendido o en un despliegue fallido,
+            reanudarlo o redesplegar el último commit bueno de main.
+          runbook_url: https://github.com/Taller-SW-Web/G2-Despacho-Backend/blob/develop/docs/observabilidad.md#servicio-caído
+
+      - alert: ErroresDelServidorAltos
+        # Exige al menos 1 petición por minuto para que 1 error aislado no dispare el 100 %.
+        expr: >-
+          (
+            sum by (application) (rate(http_server_requests_seconds_count{uri!~"/actuator.*",outcome="SERVER_ERROR"}[5m]))
+            / sum by (application) (rate(http_server_requests_seconds_count{uri!~"/actuator.*"}[5m]))
+          ) > 0.05
+          and sum by (application) (rate(http_server_requests_seconds_count{uri!~"/actuator.*"}[5m])) * 60 >= 1
+        for: 5m
+        labels:
+          severidad: alta
+        annotations:
+          summary: "{{ $labels.application }} responde con error 5xx en más del 5 % de las peticiones"
+          description: >-
+            Valor actual: {{ $value | humanizePercentage }}. Abrir el tablero en "¿Cuántos fallan?",
+            luego los logs del servicio en Render filtrando por ERROR y copiar el id de correlación
+            para seguir la petición en el Gateway.
+          runbook_url: https://github.com/Taller-SW-Web/G2-Despacho-Backend/blob/develop/docs/observabilidad.md#errores-del-servidor-altos
+
+  - name: despacho-rendimiento
+    interval: 1m
+    rules:
+      - alert: RespuestaLenta
+        expr: max by (application) (http_server_requests_seconds{uri!~"/actuator.*",quantile="0.95"}) > 2
+        for: 10m
+        labels:
+          severidad: media
+        annotations:
+          summary: "{{ $labels.application }} tiene un p95 mayor a 2 s"
+          description: >-
+            El servicio funciona pero lento ({{ $value | humanizeDuration }}). Revisar en el tablero
+            qué ruta es la lenta y la saturación (pool de la base y memoria).
+          runbook_url: https://github.com/Taller-SW-Web/G2-Despacho-Backend/blob/develop/docs/observabilidad.md#respuesta-lenta
+
+  - name: despacho-negocio
+    interval: 1m
+    rules:
+      - alert: AvisosAVentasFallidos
+        expr: max(despacho_eventos_ventas{estado="ENVIO_FALLIDO"}) > 0
+        for: 0m
+        labels:
+          severidad: alta
+        annotations:
+          summary: "{{ $value }} aviso(s) de estado no llegaron a Ventas tras agotar los reintentos"
+          description: >-
+            El comprador ve en Marketplace un estado viejo de su pedido. Ubicar el evento en
+            eventos_salientes, confirmar con Ventas que su webhook funciona y reenviarlo con
+            POST /api/v1/despachos/{idDespacho}/eventos-ventas/{idEvento}/reenvio.
+          runbook_url: https://github.com/Taller-SW-Web/G2-Despacho-Backend/blob/develop/docs/observabilidad.md#avisos-a-ventas-fallidos-o-atrasados
+
+      - alert: AvisosAVentasAtrasados
+        # Un aviso sano sale en menos de 1 minuto; los reintentos suman unos 15 minutos.
+        expr: max(despacho_eventos_ventas_pendiente_antiguedad_seconds) > 600
+        for: 0m
+        labels:
+          severidad: media
+        annotations:
+          summary: "Hay un aviso a Ventas pendiente desde hace más de 10 minutos"
+          description: >-
+            Gestión sigue reintentando. Revisar en los logs de Gestión el motivo y avisar a Ventas
+            antes de que el evento quede en ENVIO_FALLIDO.
+          runbook_url: https://github.com/Taller-SW-Web/G2-Despacho-Backend/blob/develop/docs/observabilidad.md#avisos-a-ventas-fallidos-o-atrasados
