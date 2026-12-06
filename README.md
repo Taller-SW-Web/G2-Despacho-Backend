@@ -84,6 +84,8 @@ V12 incorpora metadatos, propuestas temporales e histórico geográfico; no carg
 
 El [workflow](./.github/workflows/ci.yaml) ejecuta pruebas, la revisión de seguridad (dependencias, secretos, código con CodeQL, imágenes y SBOM) y construye imágenes. En `main`, la compuerta `CI backend verde` habilita el despliegue en Render y su verificación (salud, commit desplegado y seguridad activa) cuando los deploy hooks están configurados. La [guía de despliegue](./docs/despliegue.md) reúne variables, protección de ramas y diagnóstico.
 
+El monitoreo del ambiente de demo usa Grafana Cloud: cada servicio expone `/actuator/prometheus` protegido con `METRICAS_USUARIO` y `METRICAS_CLAVE`. La [guía de observabilidad](./docs/observabilidad.md) explica qué se vigila, cómo configurar el tablero y las alertas, y qué revisar cuando llega una.
+
 ## Contribuciones
 
 - [Reglas de trabajo](./AGENTS.md) e [historial de entregas](./CHANGELOG.md).
