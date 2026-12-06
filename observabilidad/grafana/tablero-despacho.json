@@ -534,7 +534,7 @@
       "type": "table",
       "title": "¿Qué rutas se usan más? (endpoints)",
       "id": 15,
-      "description": "Las 10 rutas con más peticiones en el rango del tablero y su porcentaje de errores 5xx. Sirve para ver dónde se concentra el tráfico o el fallo.",
+      "description": "Las 10 rutas de Gestión y Operación con más peticiones en el rango del tablero y su porcentaje de errores 5xx. No incluye las peticiones que el Gateway solo reenvía (Spring las marca UNKNOWN; la ruta real queda en el servicio que la atiende) ni las 404 o 3xx sin ruta.",
       "datasource": {
         "type": "prometheus",
         "uid": "${DS_PROMETHEUS}"
@@ -551,7 +551,7 @@
             "type": "prometheus",
             "uid": "${DS_PROMETHEUS}"
           },
-          "expr": "topk(10, sum by (application, method, uri) (increase(http_server_requests_seconds_count{uri!~\"/actuator.*\"}[$__range])))",
+          "expr": "topk(10, sum by (application, method, uri) (increase(http_server_requests_seconds_count{uri!~\"/actuator.*|UNKNOWN|NOT_FOUND|REDIRECTION|root\"}[$__range])))",
           "format": "table",
           "instant": true,
           "range": false,
@@ -562,7 +562,7 @@
             "type": "prometheus",
             "uid": "${DS_PROMETHEUS}"
           },
-          "expr": "(sum by (application, method, uri) (increase(http_server_requests_seconds_count{uri!~\"/actuator.*\",outcome=\"SERVER_ERROR\"}[$__range])) or (0 * sum by (application, method, uri) (increase(http_server_requests_seconds_count{uri!~\"/actuator.*\"}[$__range])))) / sum by (application, method, uri) (increase(http_server_requests_seconds_count{uri!~\"/actuator.*\"}[$__range])) and on (application, method, uri) topk(10, sum by (application, method, uri) (increase(http_server_requests_seconds_count{uri!~\"/actuator.*\"}[$__range])))",
+          "expr": "(sum by (application, method, uri) (increase(http_server_requests_seconds_count{uri!~\"/actuator.*|UNKNOWN|NOT_FOUND|REDIRECTION|root\",outcome=\"SERVER_ERROR\"}[$__range])) or (0 * sum by (application, method, uri) (increase(http_server_requests_seconds_count{uri!~\"/actuator.*|UNKNOWN|NOT_FOUND|REDIRECTION|root\"}[$__range])))) / sum by (application, method, uri) (increase(http_server_requests_seconds_count{uri!~\"/actuator.*|UNKNOWN|NOT_FOUND|REDIRECTION|root\"}[$__range])) and on (application, method, uri) topk(10, sum by (application, method, uri) (increase(http_server_requests_seconds_count{uri!~\"/actuator.*|UNKNOWN|NOT_FOUND|REDIRECTION|root\"}[$__range])))",
           "format": "table",
           "instant": true,
           "range": false,
