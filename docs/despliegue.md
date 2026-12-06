@@ -72,6 +72,11 @@ Comprobar además el login por el Gateway, la apertura de una jornada (Operació
 **Límites:** no es un enmascaramiento real. Las URLs públicas siguen existiendo, `/actuator/health` sigue visible y `/internal/v1/**` depende solo del token de servicio. Si el secreto se filtra, se puede saltar el Gateway, por lo que debe rotarse en los tres servicios a la vez. El aislamiento real requiere Private Services (plan de pago) o un túnel o WAF delante de los servicios.
 
 
+### Métricas para Grafana Cloud
+
+Cada servicio publica `/actuator/prometheus` solo con la credencial Basic `METRICAS_USUARIO` / `METRICAS_CLAVE`. Sin clave, el endpoint responde 401. La configuración de Grafana Cloud, el tablero y las alertas están en la [guía de observabilidad](./observabilidad.md).
+
+
 ## Pipeline CI/CD
 
 El [workflow](../.github/workflows/ci.yaml) valida PR y cambios de las ramas de integración y entrega.
