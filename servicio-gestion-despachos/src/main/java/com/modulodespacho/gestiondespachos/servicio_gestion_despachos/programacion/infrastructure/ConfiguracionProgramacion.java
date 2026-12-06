@@ -2,6 +2,7 @@ package com.modulodespacho.gestiondespachos.servicio_gestion_despachos.programac
 
 import com.modulodespacho.gestiondespachos.servicio_gestion_despachos.mensajeria.application.PublicadorInterno;
 import com.modulodespacho.gestiondespachos.servicio_gestion_despachos.productos.infrastructure.ClienteDatosFisicosHttp;
+import com.modulodespacho.gestiondespachos.servicio_gestion_despachos.shared.seguridad.DestinoSeguridad;
 import com.modulodespacho.gestiondespachos.servicio_gestion_despachos.shared.seguridad.ProveedorTokenServicio;
 import java.net.URI;
 import java.net.http.HttpClient;
@@ -89,8 +90,13 @@ public class ConfiguracionProgramacion {
         if (entorno.getProperty("despacho.demo.sin-autenticacion", Boolean.class, false)) {
             return () -> entorno.getProperty(prefijo + "token-servicio", "");
         }
+        DestinoSeguridad seguridad =
+                DestinoSeguridad.desde(
+                        entorno.getRequiredProperty("despacho.seguridad.url"),
+                        entorno.getProperty("despacho.seguridad.clave-apim", ""));
         return new ProveedorTokenServicio(
-                cliente(entorno.getRequiredProperty("despacho.seguridad.url")),
+                seguridad.crearClienteRest(Duration.ofSeconds(2), Duration.ofSeconds(3)),
+                seguridad.rutaToken(),
                 entorno.getProperty(prefijo + "cliente-id", "modulo-despacho"),
                 entorno.getProperty(prefijo + "cliente-secreto", ""),
                 scopes,

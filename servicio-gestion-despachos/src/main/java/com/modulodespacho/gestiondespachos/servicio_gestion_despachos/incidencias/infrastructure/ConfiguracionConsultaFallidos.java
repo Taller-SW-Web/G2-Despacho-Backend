@@ -6,6 +6,7 @@ import com.modulodespacho.gestiondespachos.servicio_gestion_despachos.incidencia
 import com.modulodespacho.gestiondespachos.servicio_gestion_despachos.incidencias.application.LectorDatosOperativos;
 import com.modulodespacho.gestiondespachos.servicio_gestion_despachos.incidencias.application.LectorDetalleIncidencia;
 import com.modulodespacho.gestiondespachos.servicio_gestion_despachos.incidencias.application.LectorIncidenciasLocales;
+import com.modulodespacho.gestiondespachos.servicio_gestion_despachos.shared.seguridad.DestinoSeguridad;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.time.Clock;
@@ -67,16 +68,16 @@ public class ConfiguracionConsultaFallidos {
         if (entorno.getProperty("despacho.demo.sin-autenticacion", Boolean.class, false)) {
             return new OperacionIncidenciasHttp(cliente, () -> "", true);
         }
+        DestinoSeguridad destinoSeguridad =
+                DestinoSeguridad.desde(
+                        entorno.getRequiredProperty("despacho.seguridad.url"),
+                        entorno.getProperty("despacho.seguridad.clave-apim", ""));
         RestClient seguridad =
-                RestClient.builder()
-                        .baseUrl(
-                                entorno.getRequiredProperty("despacho.seguridad.url")
-                                        .replaceAll("/+$", ""))
-                        .requestFactory(peticiones)
-                        .build();
+                destinoSeguridad.crearClienteRest(Duration.ofSeconds(2), Duration.ofSeconds(3));
         ProveedorTokenOperacion credenciales =
                 new ProveedorTokenOperacion(
                         seguridad,
+                        destinoSeguridad.rutaToken(),
                         entorno.getProperty("despacho.operacion.cliente-id", "modulo-despacho"),
                         () -> entorno.getProperty("despacho.operacion.cliente-secreto", ""),
                         () -> entorno.getProperty("despacho.operacion.token-servicio", ""),

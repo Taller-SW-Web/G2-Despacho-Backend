@@ -50,6 +50,7 @@ despacho:
     usuario-id: ${DEMO_USUARIO_ID:00000000-0000-4000-8000-000000000001}
   seguridad:
     url: ${SEGURIDAD_URL:}
+    clave-apim: ${SEGURIDAD_APIM_KEY:}
     audiencia: ${SEGURIDAD_AUDIENCIA:api-despacho}
     algoritmo: ${SEGURIDAD_ALGORITMO:RS256}
   gateway:
