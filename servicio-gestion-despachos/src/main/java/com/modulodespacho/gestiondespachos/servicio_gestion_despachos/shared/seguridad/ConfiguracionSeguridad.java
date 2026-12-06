@@ -180,8 +180,9 @@ public class ConfiguracionSeguridad {
                                 reglas.requestMatchers(
                                                 HttpMethod.GET,
                                                 "/v3/api-docs/**",
-                                                "/swagger-ui/**",
-                                                "/swagger-ui.html")
+                                                "/v3/api-docs.yaml",
+                                                "/scalar",
+                                                "/scalar/scalar.js")
                                         .permitAll();
                             }
                             reglas.requestMatchers(
