@@ -22,6 +22,7 @@ La revisión de referencia de los contratos y diagramas es [G2-Despacho-Specs `m
 
 ### Corregido
 
+- La documentación interactiva de Gestión y Operación usa Scalar para retirar la versión de DOMPurify incluida en Swagger UI que reportó Dependency-Check. Springdoc conserva los contratos OpenAPI en JSON y YAML.
 - La apertura de jornadas identifica las que bloquean la operación. La asignación conserva la precisión de la carga enviada a Operación.
 - El historial de incidencias muestra la anulación con su motivo. La paginación de flota evita el desbordamiento al calcular el desplazamiento.
 
