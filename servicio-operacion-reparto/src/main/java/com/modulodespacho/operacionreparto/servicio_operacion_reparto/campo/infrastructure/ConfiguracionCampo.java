@@ -1,5 +1,6 @@
 package com.modulodespacho.operacionreparto.servicio_operacion_reparto.campo.infrastructure;
 
+import com.modulodespacho.operacionreparto.servicio_operacion_reparto.shared.seguridad.DestinoSeguridad;
 import com.modulodespacho.operacionreparto.servicio_operacion_reparto.shared.seguridad.ProveedorTokenServicio;
 import java.net.URI;
 import java.net.http.HttpClient;
@@ -18,19 +19,25 @@ public class ConfiguracionCampo {
     @Bean
     GestionHttp gestionCampo(Environment entorno, Clock reloj, JsonMapper json) {
         boolean demo = entorno.getProperty("despacho.demo.sin-autenticacion", Boolean.class, false);
-        java.util.function.Supplier<String> credencial =
-                demo
-                        ? () -> entorno.getProperty("despacho.gestion.token-servicio", "")
-                        : new ProveedorTokenServicio(
-                                cliente(
-                                        entorno.getRequiredProperty("despacho.seguridad.url"),
-                                        Duration.ofSeconds(3)),
-                                entorno.getProperty(
-                                        "despacho.gestion.cliente-id", "modulo-despacho"),
-                                entorno.getProperty("despacho.gestion.cliente-secreto", ""),
-                                "",
-                                () -> entorno.getProperty("despacho.gestion.token-servicio", ""),
-                                reloj);
+        java.util.function.Supplier<String> credencial;
+        if (demo) {
+            credencial = () -> entorno.getProperty("despacho.gestion.token-servicio", "");
+        } else {
+            DestinoSeguridad seguridad =
+                    DestinoSeguridad.desde(
+                            entorno.getRequiredProperty("despacho.seguridad.url"),
+                            entorno.getProperty("despacho.seguridad.clave-apim", ""));
+            credencial =
+                    new ProveedorTokenServicio(
+                            seguridad.crearClienteRest(
+                                    Duration.ofSeconds(2), Duration.ofSeconds(3)),
+                            seguridad.rutaToken(),
+                            entorno.getProperty("despacho.gestion.cliente-id", "modulo-despacho"),
+                            entorno.getProperty("despacho.gestion.cliente-secreto", ""),
+                            "",
+                            () -> entorno.getProperty("despacho.gestion.token-servicio", ""),
+                            reloj);
+        }
         // ES-F03-04 RN-09: la transición responde en menos de 2 s; el plazo acotado evita sostener
         // la solicitud.
         return new GestionHttp(

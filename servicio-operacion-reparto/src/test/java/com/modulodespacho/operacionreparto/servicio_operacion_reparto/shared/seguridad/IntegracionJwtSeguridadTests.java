@@ -55,7 +55,7 @@ class IntegracionJwtSeguridadTests {
                 peticion -> responder(peticion, new JWKSet(clave.toPublicJWK()).toString()));
         servidor.start();
         decodificador =
-                new ConfiguracionSeguridad().decodificadorJwt(origen, "api-despacho", "RS256");
+                new ConfiguracionSeguridad().decodificadorJwt(origen, "", "api-despacho", "RS256");
     }
 
     @AfterEach

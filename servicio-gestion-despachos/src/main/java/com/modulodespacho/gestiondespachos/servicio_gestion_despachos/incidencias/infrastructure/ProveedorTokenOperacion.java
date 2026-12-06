@@ -1,5 +1,6 @@
 package com.modulodespacho.gestiondespachos.servicio_gestion_despachos.incidencias.infrastructure;
 
+import com.modulodespacho.gestiondespachos.servicio_gestion_despachos.shared.seguridad.DestinoSeguridad;
 import java.time.Clock;
 import java.time.DateTimeException;
 import java.time.Instant;
@@ -14,6 +15,7 @@ import org.springframework.web.client.RestClientException;
 public final class ProveedorTokenOperacion implements Supplier<String> {
 
     private final RestClient seguridad;
+    private final String rutaToken;
     private final String idCliente;
     private final Supplier<String> secretoCliente;
     private final Supplier<String> tokenExterno;
@@ -27,7 +29,24 @@ public final class ProveedorTokenOperacion implements Supplier<String> {
             Supplier<String> secretoCliente,
             Supplier<String> tokenExterno,
             Clock reloj) {
+        this(
+                seguridad,
+                DestinoSeguridad.PREFIJO_POR_DEFECTO + "/auth/token",
+                idCliente,
+                secretoCliente,
+                tokenExterno,
+                reloj);
+    }
+
+    public ProveedorTokenOperacion(
+            RestClient seguridad,
+            String rutaToken,
+            String idCliente,
+            Supplier<String> secretoCliente,
+            Supplier<String> tokenExterno,
+            Clock reloj) {
         this.seguridad = seguridad;
+        this.rutaToken = rutaToken;
         this.idCliente = idCliente;
         this.secretoCliente = secretoCliente;
         this.tokenExterno = tokenExterno;
@@ -53,7 +72,7 @@ public final class ProveedorTokenOperacion implements Supplier<String> {
             Respuesta respuesta =
                     seguridad
                             .post()
-                            .uri("/api/v1/auth/token")
+                            .uri(rutaToken)
                             .contentType(MediaType.APPLICATION_FORM_URLENCODED)
                             .body(formulario)
                             .retrieve()

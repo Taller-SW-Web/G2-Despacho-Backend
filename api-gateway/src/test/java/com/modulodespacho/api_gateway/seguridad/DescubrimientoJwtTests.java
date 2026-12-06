@@ -36,7 +36,7 @@ class DescubrimientoJwtTests {
                 () ->
                         new ConfiguracionSeguridad()
                                 .decodificadorJwt(
-                                        WebClient.builder(), " ", "api-despacho", "RS256"));
+                                        WebClient.builder(), " ", "", "api-despacho", "RS256"));
     }
 
     @Test
@@ -47,7 +47,7 @@ class DescubrimientoJwtTests {
                     () ->
                             new ConfiguracionSeguridad()
                                     .decodificadorJwt(
-                                            WebClient.builder(), url, "api-despacho", "RS256"));
+                                            WebClient.builder(), url, "", "api-despacho", "RS256"));
         }
     }
 
@@ -101,6 +101,7 @@ class DescubrimientoJwtTests {
                         .decodificadorJwt(
                                 WebClient.builder(),
                                 "http://127.0.0.1:" + servidor.port(),
+                                "",
                                 "api-despacho",
                                 "RS256");
     }
@@ -248,6 +249,7 @@ class DescubrimientoJwtTests {
                             .decodificadorJwt(
                                     WebClient.builder(),
                                     "http://127.0.0.1:" + origen.port(),
+                                    "",
                                     "api-despacho",
                                     "RS256");
             String token =

@@ -2,7 +2,6 @@ package com.modulodespacho.api_gateway.seguridad;
 
 import com.modulodespacho.api_gateway.transversal.FiltroCorrelacion;
 import com.modulodespacho.api_gateway.transversal.ProblemasGateway;
-import java.net.URI;
 import java.time.Duration;
 import java.util.Arrays;
 import java.util.Map;
@@ -29,6 +28,7 @@ import org.springframework.security.web.server.context.NoOpServerSecurityContext
 import org.springframework.util.Assert;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.reactive.UrlBasedCorsConfigurationSource;
+import org.springframework.web.reactive.function.client.ClientRequest;
 import org.springframework.web.reactive.function.client.WebClient;
 import reactor.core.publisher.Mono;
 
@@ -45,44 +45,48 @@ public class ConfiguracionSeguridad {
     ReactiveJwtDecoder decodificadorJwt(
             WebClient.Builder constructorCliente,
             @Value("${despacho.seguridad.url}") String urlSeguridad,
+            @Value("${despacho.seguridad.clave-apim:}") String claveApim,
             @Value("${despacho.seguridad.audiencia}") String audiencia,
             @Value("${despacho.seguridad.algoritmo}") String algoritmo) {
-        Assert.hasText(
-                urlSeguridad, "Configure SEGURIDAD_URL con el origen del servicio de Seguridad");
-        URI origen = URI.create(urlSeguridad);
-        Assert.isTrue(
-                ("http".equalsIgnoreCase(origen.getScheme())
-                                || "https".equalsIgnoreCase(origen.getScheme()))
-                        && origen.getHost() != null
-                        && origen.getRawUserInfo() == null
-                        && origen.getRawQuery() == null
-                        && origen.getRawFragment() == null
-                        && (origen.getPath().isEmpty() || "/".equals(origen.getPath())),
-                "SEGURIDAD_URL debe ser un origen HTTP(S), sin rutas, credenciales ni parámetros");
+        DestinoSeguridad destino = DestinoSeguridad.desde(urlSeguridad, claveApim);
         SignatureAlgorithm algoritmoFirma = SignatureAlgorithm.from(algoritmo);
         Assert.notNull(algoritmoFirma, "Configure un algoritmo de firma asimétrica válido");
-        WebClient cliente =
-                constructorCliente
-                        .clientConnector(
-                                new ReactorClientHttpConnector(
-                                        reactor.netty.http.client.HttpClient.create()
-                                                .option(
-                                                        io.netty.channel.ChannelOption
-                                                                .CONNECT_TIMEOUT_MILLIS,
-                                                        5000)
-                                                .responseTimeout(Duration.ofSeconds(5))))
-                        .baseUrl(urlSeguridad.replaceAll("/+$", ""))
-                        .build();
+        ReactorClientHttpConnector conector =
+                new ReactorClientHttpConnector(
+                        reactor.netty.http.client.HttpClient.create()
+                                .option(io.netty.channel.ChannelOption.CONNECT_TIMEOUT_MILLIS, 5000)
+                                .responseTimeout(Duration.ofSeconds(5)));
+        WebClient.Builder baseCliente =
+                constructorCliente.clone().clientConnector(conector).baseUrl(destino.origen());
+        if (destino.tieneClaveApim()) {
+            baseCliente.defaultHeader(DestinoSeguridad.CABECERA_CLAVE_APIM, destino.claveApim());
+        }
+        WebClient cliente = baseCliente.build();
 
         WebClient clienteClaves =
-                cliente.mutate()
+                constructorCliente
+                        .clone()
+                        .clientConnector(conector)
+                        .baseUrl(destino.origen())
                         .filter(
                                 (solicitud, siguiente) ->
                                         Mono.defer(
                                                 () -> {
                                                     long inicio = System.nanoTime();
+                                                    ClientRequest saliente =
+                                                            destino.tieneClaveApim()
+                                                                            && destino.mismoOrigen(
+                                                                                    solicitud.url())
+                                                                    ? ClientRequest.from(solicitud)
+                                                                            .header(
+                                                                                    DestinoSeguridad
+                                                                                            .CABECERA_CLAVE_APIM,
+                                                                                    destino
+                                                                                            .claveApim())
+                                                                            .build()
+                                                                    : solicitud;
                                                     return siguiente
-                                                            .exchange(solicitud)
+                                                            .exchange(saliente)
                                                             .flatMap(
                                                                     respuesta ->
                                                                             respuesta
@@ -110,7 +114,7 @@ public class ConfiguracionSeguridad {
                                 () -> {
                                     long inicio = System.nanoTime();
                                     return cliente.get()
-                                            .uri("/api/v1/auth/.well-known/openid-configuration")
+                                            .uri(destino.rutaOpenId())
                                             .retrieve()
                                             .bodyToMono(
                                                     new ParameterizedTypeReference<

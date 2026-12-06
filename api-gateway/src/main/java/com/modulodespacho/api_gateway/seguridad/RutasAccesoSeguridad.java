@@ -11,11 +11,14 @@ import org.springframework.context.annotation.Configuration;
 public class RutasAccesoSeguridad {
     @Bean
     RouteLocator rutasAccesoHumano(
-            RouteLocatorBuilder constructor, @Value("${SEGURIDAD_URL:}") String origen) {
+            RouteLocatorBuilder constructor,
+            @Value("${despacho.seguridad.url:${SEGURIDAD_URL:}}") String urlSeguridad,
+            @Value("${despacho.seguridad.clave-apim:}") String claveApim) {
         var rutas = constructor.routes();
         // La demo sin autenticación puede arrancar sin proveedor de identidad configurado.
         // El modo normal sigue exigiendo SEGURIDAD_URL en ConfiguracionSeguridad.
-        if (!origen.isBlank()) {
+        if (!urlSeguridad.isBlank()) {
+            DestinoSeguridad destino = DestinoSeguridad.desde(urlSeguridad, claveApim);
             rutas.route(
                     "seguridad-acceso",
                     ruta ->
@@ -29,11 +32,26 @@ public class RutasAccesoSeguridad {
                                     // Seguridad puede publicar el mismo CORS que ya añadió el
                                     // Gateway.
                                     .filters(
-                                            filtros ->
-                                                    filtros.dedupeResponseHeader(
-                                                            "Access-Control-Allow-Origin Access-Control-Allow-Credentials",
-                                                            "RETAIN_UNIQUE"))
-                                    .uri(origen));
+                                            filtros -> {
+                                                filtros.dedupeResponseHeader(
+                                                        "Access-Control-Allow-Origin Access-Control-Allow-Credentials",
+                                                        "RETAIN_UNIQUE");
+                                                if (destino.requiereReescritura()) {
+                                                    filtros.rewritePath(
+                                                            "/api/v1/(?<resto>.*)",
+                                                            destino.prefijoApi() + "/${resto}");
+                                                }
+                                                if (destino.tieneClaveApim()) {
+                                                    filtros.setRequestHeader(
+                                                            DestinoSeguridad.CABECERA_CLAVE_APIM,
+                                                            destino.claveApim());
+                                                } else {
+                                                    filtros.removeRequestHeader(
+                                                            DestinoSeguridad.CABECERA_CLAVE_APIM);
+                                                }
+                                                return filtros;
+                                            })
+                                    .uri(destino.origen()));
         }
         return rutas.build();
     }
