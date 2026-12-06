@@ -36,9 +36,12 @@ management:
 springdoc:
   api-docs:
     enabled: ${DOCUMENTACION_HABILITADA:false}
-  swagger-ui:
-    enabled: ${DOCUMENTACION_HABILITADA:false}
-    persist-authorization: false
+
+scalar:
+  enabled: ${DOCUMENTACION_HABILITADA:false}
+  path: /scalar
+  url: /v3/api-docs
+  persist-auth: false
 
 despacho:
   rabbitmq:
