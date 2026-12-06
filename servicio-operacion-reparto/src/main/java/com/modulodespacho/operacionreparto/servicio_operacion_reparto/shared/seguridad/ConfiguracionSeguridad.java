@@ -1,7 +1,6 @@
 package com.modulodespacho.operacionreparto.servicio_operacion_reparto.shared.seguridad;
 
 import com.modulodespacho.operacionreparto.servicio_operacion_reparto.shared.errores.RespuestasSeguridad;
-import java.net.URI;
 import java.net.http.HttpClient;
 import java.time.Duration;
 import java.util.ArrayList;
@@ -50,37 +49,39 @@ public class ConfiguracionSeguridad {
             matchIfMissing = true)
     JwtDecoder decodificadorJwt(
             @Value("${despacho.seguridad.url}") String urlSeguridad,
+            @Value("${despacho.seguridad.clave-apim:}") String claveApim,
             @Value("${despacho.seguridad.audiencia}") String audiencia,
             @Value("${despacho.seguridad.algoritmo}") String algoritmo) {
-        Assert.hasText(
-                urlSeguridad, "Configure SEGURIDAD_URL con el origen del servicio de Seguridad");
-        URI origen = URI.create(urlSeguridad);
-        Assert.isTrue(
-                ("http".equalsIgnoreCase(origen.getScheme())
-                                || "https".equalsIgnoreCase(origen.getScheme()))
-                        && origen.getHost() != null
-                        && origen.getRawUserInfo() == null
-                        && origen.getRawQuery() == null
-                        && origen.getRawFragment() == null
-                        && (origen.getPath().isEmpty() || "/".equals(origen.getPath())),
-                "SEGURIDAD_URL debe ser un origen HTTP(S), sin rutas, credenciales ni parámetros");
+        DestinoSeguridad destino = DestinoSeguridad.desde(urlSeguridad, claveApim);
         SignatureAlgorithm algoritmoFirma = SignatureAlgorithm.from(algoritmo);
         Assert.notNull(algoritmoFirma, "Configure un algoritmo de firma asimétrica válido");
         JdkClientHttpRequestFactory peticiones =
                 new JdkClientHttpRequestFactory(
                         HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5)).build());
         peticiones.setReadTimeout(Duration.ofSeconds(5));
-        RestClient cliente =
-                RestClient.builder()
-                        .requestFactory(peticiones)
-                        .baseUrl(urlSeguridad.replaceAll("/+$", ""))
-                        .build();
+        RestClient cliente = destino.crearClienteRest(Duration.ofSeconds(5), Duration.ofSeconds(5));
+        var clienteClaves = new org.springframework.web.client.RestTemplate(peticiones);
+        if (destino.tieneClaveApim()) {
+            clienteClaves
+                    .getInterceptors()
+                    .add(
+                            (solicitud, cuerpo, ejecucion) -> {
+                                if (destino.mismoOrigen(solicitud.getURI())) {
+                                    solicitud
+                                            .getHeaders()
+                                            .set(
+                                                    DestinoSeguridad.CABECERA_CLAVE_APIM,
+                                                    destino.claveApim());
+                                }
+                                return ejecucion.execute(solicitud, cuerpo);
+                            });
+        }
         JwtDecoder diferido =
                 new SupplierJwtDecoder(
                         () -> {
                             Map<String, Object> configuracion =
                                     cliente.get()
-                                            .uri("/api/v1/auth/.well-known/openid-configuration")
+                                            .uri(destino.rutaOpenId())
                                             .retrieve()
                                             .body(
                                                     new ParameterizedTypeReference<
@@ -94,9 +95,7 @@ public class ConfiguracionSeguridad {
                             NimbusJwtDecoder resultado =
                                     NimbusJwtDecoder.withJwkSetUri(claves)
                                             .jwsAlgorithm(algoritmoFirma)
-                                            .restOperations(
-                                                    new org.springframework.web.client.RestTemplate(
-                                                            peticiones))
+                                            .restOperations(clienteClaves)
                                             .build();
                             var conversorClaims = MappedJwtClaimSetConverter.withDefaults(Map.of());
                             resultado.setClaimSetConverter(
