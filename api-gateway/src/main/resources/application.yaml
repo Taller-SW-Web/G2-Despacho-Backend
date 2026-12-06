@@ -45,6 +45,7 @@ despacho:
     sin-autenticacion: ${DEMO_SIN_AUTENTICACION:false}
   seguridad:
     url: ${SEGURIDAD_URL:}
+    clave-apim: ${SEGURIDAD_APIM_KEY:}
     audiencia: ${SEGURIDAD_AUDIENCIA:api-despacho}
     algoritmo: ${SEGURIDAD_ALGORITMO:RS256}
   cors:
