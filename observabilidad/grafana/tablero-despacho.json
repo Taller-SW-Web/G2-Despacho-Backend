@@ -94,7 +94,7 @@
     {
       "type": "stat",
       "title": "¿Está arriba?",
-      "description": "1 = el scraper de Grafana Cloud pudo leer las métricas del servicio en el último minuto.",
+      "description": "1 = Grafana Cloud recibió métricas del servicio en el último minuto. Si un servicio cae, su recuadro desaparece y salta la alerta ServicioCaido.",
       "id": 3,
       "datasource": {
         "type": "prometheus",
@@ -112,8 +112,8 @@
             "type": "prometheus",
             "uid": "${DS_PROMETHEUS}"
           },
-          "expr": "max by (job) (up{job=~\"despacho-.*\"})",
-          "legendFormat": "{{job}}",
+          "expr": "count by (application) (process_uptime_seconds)",
+          "legendFormat": "{{application}}",
           "refId": "A",
           "range": false,
           "instant": true
@@ -314,7 +314,7 @@
     {
       "type": "timeseries",
       "title": "¿Cuánto tarda? (latencia p95)",
-      "description": "p95 de la ruta más lenta de cada servicio. Línea roja: SLO de 2 s.",
+      "description": "p95 de cada servicio, calculado con el histograma de latencias. Línea roja: SLO de 2 s.",
       "id": 7,
       "datasource": {
         "type": "prometheus",
@@ -332,7 +332,7 @@
             "type": "prometheus",
             "uid": "${DS_PROMETHEUS}"
           },
-          "expr": "max by (application) (http_server_requests_seconds{application=~\"$servicio\",uri!~\"/actuator.*\",quantile=\"0.95\"})",
+          "expr": "histogram_quantile(0.95, sum by (le, application) (rate(http_server_requests_seconds_bucket{application=~\"$servicio\",uri!~\"/actuator.*\"}[5m])))",
           "legendFormat": "{{application}}",
           "refId": "A",
           "range": true,

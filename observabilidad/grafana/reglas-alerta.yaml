@@ -6,15 +6,20 @@ groups:
     interval: 1m
     rules:
       - alert: ServicioCaido
-        # Render Free tarda 1 a 2 minutos en despertar un servicio: se espera 3 minutos.
-        expr: max by (job) (up{job=~"despacho-.*"}) < 1
-        for: 3m
+        # Metrics Endpoint de Grafana Cloud no genera la serie up: se detecta la falta de
+        # métricas durante 3 minutos (Render Free tarda 1 a 2 minutos en despertar).
+        # En Grafana, «No data» = OK: cuando todo está bien la consulta no devuelve nada.
+        expr: >-
+          absent_over_time(process_uptime_seconds{application="api-gateway"}[3m])
+          or absent_over_time(process_uptime_seconds{application="servicio-gestion-despachos"}[3m])
+          or absent_over_time(process_uptime_seconds{application="servicio-operacion-reparto"}[3m])
+        for: 0m
         labels:
           severidad: critica
         annotations:
-          summary: "{{ $labels.job }} no responde desde hace 3 minutos"
+          summary: "{{ $labels.application }} no responde desde hace 3 minutos"
           description: >-
-            Grafana Cloud no puede leer /actuator/prometheus de {{ $labels.job }}.
+            Grafana Cloud no recibe métricas de {{ $labels.application }} desde hace 3 minutos.
             Si es el Gateway, nadie puede usar las apps. Revisar en Render el estado
             del servicio y sus logs; si quedó suspendido o en un despliegue fallido,
             reanudarlo o redesplegar el último commit bueno de main.
@@ -43,7 +48,7 @@ groups:
     interval: 1m
     rules:
       - alert: RespuestaLenta
-        expr: max by (application) (http_server_requests_seconds{uri!~"/actuator.*",quantile="0.95"}) > 2
+        expr: histogram_quantile(0.95, sum by (le, application) (rate(http_server_requests_seconds_bucket{uri!~"/actuator.*"}[5m]))) > 2
         for: 10m
         labels:
           severidad: media
