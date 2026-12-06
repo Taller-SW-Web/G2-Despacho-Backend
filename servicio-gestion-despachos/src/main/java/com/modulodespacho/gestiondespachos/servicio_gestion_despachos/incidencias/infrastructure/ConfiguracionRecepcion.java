@@ -2,6 +2,7 @@ package com.modulodespacho.gestiondespachos.servicio_gestion_despachos.incidenci
 
 import com.modulodespacho.gestiondespachos.servicio_gestion_despachos.incidencias.application.*;
 import com.modulodespacho.gestiondespachos.servicio_gestion_despachos.mensajeria.application.PublicadorInterno;
+import com.modulodespacho.gestiondespachos.servicio_gestion_despachos.shared.seguridad.DestinoSeguridad;
 import com.modulodespacho.gestiondespachos.servicio_gestion_despachos.shared.seguridad.ProveedorTokenServicio;
 import java.net.URI;
 import java.net.http.HttpClient;
@@ -36,9 +37,14 @@ public class ConfiguracionRecepcion {
             ObjectProvider<PublicadorInterno> publicador) {
         var publicacion = publicador.getIfAvailable();
         if (publicacion != null) return new LiberadorCapacidadRabbit(publicacion, json, reloj);
+        DestinoSeguridad seguridad =
+                DestinoSeguridad.desde(
+                        entorno.getRequiredProperty("despacho.seguridad.url"),
+                        entorno.getProperty("despacho.seguridad.clave-apim", ""));
         var token =
                 new ProveedorTokenServicio(
-                        cliente(entorno.getRequiredProperty("despacho.seguridad.url")),
+                        seguridad.crearClienteRest(Duration.ofSeconds(2), Duration.ofSeconds(3)),
+                        seguridad.rutaToken(),
                         entorno.getProperty("despacho.operacion.cliente-id", "modulo-despacho"),
                         entorno.getProperty("despacho.operacion.cliente-secreto", ""),
                         "",

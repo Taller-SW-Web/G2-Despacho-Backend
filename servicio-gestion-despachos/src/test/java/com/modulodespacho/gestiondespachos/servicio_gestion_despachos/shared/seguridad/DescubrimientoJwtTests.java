@@ -53,7 +53,8 @@ class DescubrimientoJwtTests {
                                     .build());
             token.sign(new RSASSASigner(new RSAKeyGenerator(2048).generate()));
             var decodificador =
-                    new ConfiguracionSeguridad().decodificadorJwt(origen, "api-despacho", "RS256");
+                    new ConfiguracionSeguridad()
+                            .decodificadorJwt(origen, "", "api-despacho", "RS256");
             BadJwtException descubrimiento =
                     assertThrows(
                             BadJwtException.class, () -> decodificador.decode(token.serialize()));

@@ -12,6 +12,7 @@ import org.springframework.web.client.RestClient;
 /** Credencial propia hacia Gestión, con renovación; nunca reenvía el JWT del repartidor. */
 public final class ProveedorTokenServicio implements Supplier<String> {
     private final RestClient cliente;
+    private final String rutaToken;
     private final String idCliente;
     private final String secreto;
     private final String scopes;
@@ -27,7 +28,26 @@ public final class ProveedorTokenServicio implements Supplier<String> {
             String scopes,
             Supplier<String> tokenConfigurado,
             Clock reloj) {
+        this(
+                cliente,
+                DestinoSeguridad.PREFIJO_POR_DEFECTO + "/auth/token",
+                idCliente,
+                secreto,
+                scopes,
+                tokenConfigurado,
+                reloj);
+    }
+
+    public ProveedorTokenServicio(
+            RestClient cliente,
+            String rutaToken,
+            String idCliente,
+            String secreto,
+            String scopes,
+            Supplier<String> tokenConfigurado,
+            Clock reloj) {
         this.cliente = cliente;
+        this.rutaToken = rutaToken;
         this.idCliente = idCliente;
         this.secreto = secreto;
         this.scopes = scopes;
@@ -52,7 +72,7 @@ public final class ProveedorTokenServicio implements Supplier<String> {
         try {
             Respuesta respuesta =
                     cliente.post()
-                            .uri("/api/v1/auth/token")
+                            .uri(rutaToken)
                             .contentType(MediaType.APPLICATION_FORM_URLENCODED)
                             .body(formulario)
                             .retrieve()
