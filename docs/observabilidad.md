@@ -8,9 +8,9 @@ Vigilamos lo que siente quien usa el sistema: si responde, si responde bien, si 
 
 | Señal | Pregunta | Métrica | Alerta | Severidad |
 |---|---|---|---|---|
-| Estado | ¿Está arriba? | `up` del scrape de cada servicio | `ServicioCaido`: sin respuesta 3 min | Crítica |
+| Estado | ¿Está arriba? | `process_uptime_seconds` de cada servicio | `ServicioCaido`: 3 min sin recibir métricas | Crítica |
 | Errores | ¿Cuántos fallan? | `http_server_requests_seconds_count{outcome="SERVER_ERROR"}` | `ErroresDelServidorAltos`: más de 5 % de 5xx durante 5 min | Alta |
-| Latencia | ¿Cuánto tarda? | `http_server_requests_seconds{quantile="0.95"}` | `RespuestaLenta`: p95 mayor a 2 s durante 10 min | Media |
+| Latencia | ¿Cuánto tarda? | p95 con `histogram_quantile` sobre `http_server_requests_seconds_bucket` | `RespuestaLenta`: p95 mayor a 2 s durante 10 min | Media |
 | Tráfico | ¿Cuántos piden? | `rate(http_server_requests_seconds_count[5m])` | Sin alerta: en demo el tráfico es irregular | |
 | Saturación | ¿Qué tan lleno está? | heap, `process_cpu_usage`, `hikaricp_connections_active` | Sin alerta: se usa para diagnosticar | |
 | Negocio | ¿Le llegan a Ventas los cambios de estado? | `despacho_eventos_ventas{estado}`, `despacho_eventos_ventas_pendiente_antiguedad_seconds` | `AvisosAVentasFallidos` (alta) y `AvisosAVentasAtrasados` (media) | Alta / media |
@@ -40,7 +40,7 @@ Grafana Cloud · Metrics Endpoint  ──►  Prometheus del stack
                                          └─ reglas de alerta ──► correo
 ```
 
-- **Métricas:** Micrometer con el registro Prometheus. Las métricas HTTP llevan la etiqueta `application` con el nombre del servicio, el p95 por ruta y un bucket en 2 s para el SLO. Gestión publica además los avisos a Ventas sin confirmar, leyendo la bandeja `eventos_salientes` en cada scrape.
+- **Métricas:** Micrometer con el registro Prometheus. Las métricas HTTP llevan la etiqueta `application` con el nombre del servicio y un histograma de latencias (25 ms a 10 s, con un límite exacto en 2 s para el SLO) del que Prometheus calcula el p95. Gestión publica además los avisos a Ventas sin confirmar, leyendo la bandeja `eventos_salientes` en cada scrape.
 - **Logs:** Render guarda los logs de cada servicio. Cada línea tiene nivel, hora y contexto.
 - **Trazas:** el Gateway asigna un `X-Correlation-Id` a cada petición, lo devuelve al cliente y lo reenvía a Gestión y Operación. Hace el papel del trace ID: con ese valor se sigue una petición por los tres servicios. No usamos OpenTelemetry; con tres servicios y un solo salto, el id de correlación alcanza para diagnosticar.
 - **Seguridad:** `/actuator/prometheus` exige la credencial Basic. Sin `METRICAS_CLAVE` el endpoint queda cerrado. Las métricas no incluyen datos personales: las rutas usan su plantilla (`/api/v1/repartidor/despachos/{idDespacho}/entrega`), no los ids reales.
@@ -69,7 +69,7 @@ curl -s -u grafana https://taller-api-gateway.onrender.com/actuator/prometheus |
 
 1. Crear una cuenta gratuita en grafana.com y un stack.
 2. En el stack: **Connections > Add new connection > Metrics Endpoint**.
-3. Crear un scrape job por servicio. El nombre del job es la etiqueta `job` que usan las alertas:
+3. Crear un scrape job por servicio. Las alertas y el tablero usan la etiqueta `application`, no el nombre del job:
 
 | Nombre del job | URL |
 |---|---|
@@ -90,7 +90,7 @@ curl -s -u grafana https://taller-api-gateway.onrender.com/actuator/prometheus |
 1. **Alerting > Contact points**: crear `equipo-despacho` de tipo Email con los correos del equipo. **Test** para confirmar que llega.
 2. **Alerting > Notification policies**: dejar `equipo-despacho` como punto de contacto por defecto.
 3. **Alerting > Alert rules > New alert rule**: crear una regla gestionada por Grafana por cada alerta de [`observabilidad/grafana/reglas-alerta.yaml`](../observabilidad/grafana/reglas-alerta.yaml):
-   - Consulta: el `expr` de la regla, con el Prometheus del stack.
+   - Consulta: el `expr` de la regla, en modo Code, con el Prometheus del stack.
    - Condición: la expresión ya trae su umbral; dejar *Threshold* en «IS ABOVE 0».
    - Carpeta `Despacho` y grupo de evaluación `despacho` cada 1 m.
    - *Pending period*: el `for` de la regla.
@@ -105,7 +105,7 @@ Para toda alerta: abrir el tablero, ubicar el servicio afectado y anotar la hora
 
 ### Servicio caído
 
-**Qué significa:** Grafana Cloud lleva 3 minutos sin poder leer las métricas del servicio. Si es el Gateway, las apps no funcionan.
+**Qué significa:** Grafana Cloud lleva 3 minutos sin recibir métricas del servicio. Si es el Gateway, las apps no funcionan.
 
 1. En Render, abrir el servicio. Ver si está **Suspended**, con un despliegue fallido o reiniciándose.
 2. En **Logs**, buscar el último arranque y la excepción que lo detuvo (`APPLICATION FAILED TO START`, `OutOfMemoryError`, errores de conexión a Supabase).
@@ -127,7 +127,7 @@ Para toda alerta: abrir el tablero, ubicar el servicio afectado y anotar la hora
 
 **Qué significa:** el p95 de alguna ruta supera 2 s durante 10 minutos. El sistema funciona, pero lento.
 
-1. En «¿Cuánto tarda?», identificar el servicio; en Explore, quitar el `max by` para ver qué `uri` es la lenta.
+1. En «¿Cuánto tarda?», identificar el servicio; en Explore, agregar `uri` al `sum by` de la consulta para ver qué ruta es la lenta.
 2. Revisar saturación: un pool de base al 100 % (máximo 2 conexiones en Render) o el heap cerca del límite explican la mayoría de los casos.
 3. Descartar un arranque en frío: justo después de despertar, las primeras peticiones son lentas y el p95 baja solo en unos minutos.
 
@@ -153,9 +153,9 @@ Para toda alerta: abrir el tablero, ubicar el servicio afectado y anotar la hora
 
 Demuestra el ciclo detección, aviso, diagnóstico y recuperación con la alerta `ServicioCaido` sobre Operación, que es el servicio con menos impacto en una demo.
 
-1. Activar los tres scrape jobs y esperar 5 minutos con `¿Está arriba?` en verde.
+1. Activar los tres scrape jobs y esperar 5 minutos con los tres servicios en «¿Está arriba?».
 2. Anotar la hora (UTC) y suspender `taller_servicio-operacion-reparto` en Render (**Settings > Suspend Web Service**).
-3. Esperar: el panel pasa a rojo en 1 a 2 minutos y la regla pasa a *Pending* y luego a *Firing* tras 3 minutos. Llega el correo.
+3. Esperar: el recuadro de Operación desaparece de «¿Está arriba?» y, a los 3 minutos sin métricas, la regla pasa a *Firing*. Llega el correo.
 4. Diagnosticar siguiendo [Servicio caído](#servicio-caído): Render muestra el servicio suspendido.
 5. Reanudar el servicio (**Resume Web Service**) y esperar el correo de resolución.
 6. Registrar los tiempos: MTTD = hora del correo − hora de suspensión; MTTR = hora del correo de resolución − hora de suspensión.
