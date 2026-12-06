@@ -10,7 +10,7 @@ Vigilamos lo que siente quien usa el sistema: si responde, si responde bien, si 
 |---|---|---|---|---|
 | Estado | ¿Está arriba? | `process_uptime_seconds` de cada servicio | `ServicioCaido`: 3 min sin recibir métricas | Crítica |
 | Errores | ¿Cuántos fallan? | `http_server_requests_seconds_count{outcome="SERVER_ERROR"}` | `ErroresDelServidorAltos`: más de 5 % de 5xx durante 5 min | Alta |
-| Latencia | ¿Cuánto tarda? | p95 con `histogram_quantile` sobre `http_server_requests_seconds_bucket` | `RespuestaLenta`: p95 mayor a 2 s durante 10 min | Media |
+| Latencia | ¿Cuánto tarda? | p95 con `histogram_quantile` sobre `http_server_requests_seconds_bucket` | `RespuestaLenta`: p95 mayor a 2 s durante 10 min, con al menos 20 peticiones | Media |
 | Tráfico | ¿Cuántos piden? | `rate(http_server_requests_seconds_count[5m])` | Sin alerta: en demo el tráfico es irregular | |
 | Saturación | ¿Qué tan lleno está? | heap, `process_cpu_usage`, `hikaricp_connections_active` | Sin alerta: se usa para diagnosticar | |
 | Negocio | ¿Le llegan a Ventas los cambios de estado? | `despacho_eventos_ventas{estado}`, `despacho_eventos_ventas_pendiente_antiguedad_seconds` | `AvisosAVentasFallidos` (alta) y `AvisosAVentasAtrasados` (media) | Alta / media |
@@ -79,7 +79,9 @@ curl -s -u grafana https://taller-api-gateway.onrender.com/actuator/prometheus |
 
    Autenticación **Basic** con `grafana` y la clave de Render. Intervalo de 1 minuto. **Test connection** y **Save**.
 
-**Cuidado con las horas de Render Free.** Un scrape por minuto mantiene despiertos los servicios, y tres servicios despiertos todo el mes superan las 750 horas gratuitas del workspace. Activar los scrape jobs solo para QA, capturas y exposiciones, y desactivarlos (interruptor **Enabled** del job) al terminar. Con los jobs pausados las alertas no avisan, porque la regla de caída no trata la falta de datos como alerta.
+**Cuidado con las horas de Render Free.** Un scrape por minuto mantiene despiertos los servicios, y tres servicios despiertos todo el mes superan las 750 horas gratuitas del workspace. Activar los scrape jobs solo para QA, capturas y exposiciones, y desactivarlos (interruptor **Enabled** del job) al terminar.
+
+Al pausar los scrape jobs hay que pausar también la regla `ServicioCaido` (**Alert rules > ServicioCaido > More > Pause evaluation**). Esa regla avisa justamente cuando faltan métricas, así que con los jobs apagados enviaría un correo por cada servicio. Al reactivar los jobs, esperar 5 minutos y reanudar la evaluación.
 
 ### 3. Grafana Cloud: tablero
 
@@ -155,12 +157,13 @@ Demuestra el ciclo detección, aviso, diagnóstico y recuperación con la alerta
 
 1. Activar los tres scrape jobs y esperar 5 minutos con los tres servicios en «¿Está arriba?».
 2. Anotar la hora (UTC) y suspender `taller_servicio-operacion-reparto` en Render (**Settings > Suspend Web Service**).
-3. Esperar: el recuadro de Operación desaparece de «¿Está arriba?» y, a los 3 minutos sin métricas, la regla pasa a *Firing*. Llega el correo.
+3. Esperar: el recuadro de Operación desaparece de «¿Está arriba?» y, a los 3 minutos sin métricas, la regla pasa a *Firing*. El correo llega menos de un minuto después.
 4. Diagnosticar siguiendo [Servicio caído](#servicio-caído): Render muestra el servicio suspendido.
-5. Reanudar el servicio (**Resume Web Service**) y esperar el correo de resolución.
-6. Registrar los tiempos: MTTD = hora del correo − hora de suspensión; MTTR = hora del correo de resolución − hora de suspensión.
+5. Reanudar el servicio (**Resume Web Service**). En Render Free arranca en frío: cuenta unos 2 a 3 minutos hasta que Spring Boot queda listo.
+6. Esperar el correo de resolución. Grafana agrupa las notificaciones cada 5 minutos, así que llega hasta 5 minutos después de que la regla vuelve a *Normal*.
+7. Registrar los tiempos: MTTD = hora del correo de alerta − hora de suspensión; MTTR = hora en que el servicio vuelve a responder − hora de suspensión.
 
-Evidencias que se guardan: la regla configurada, el panel en rojo, el correo de alerta, la vista de Render, el panel de nuevo en verde y el correo de resolución.
+Evidencias que se guardan: la regla configurada, el panel en rojo, el correo de alerta, la vista de Render, el panel de nuevo en verde y el correo de resolución. La ejecución del 6 de diciembre de 2026 está en [evidencias/hito-6-observabilidad](./evidencias/hito-6-observabilidad/README.md).
 
 ### Post-mortem
 
