@@ -1,17 +1,14 @@
 # syntax=docker/dockerfile:1
 
-FROM eclipse-temurin:21-jdk-jammy AS compilacion
+FROM maven:3-eclipse-temurin-21 AS compilacion
 WORKDIR /compilacion
 
-COPY .mvn/ .mvn/
-COPY mvnw pom.xml ./
-# Evita problemas si Windows dejó el Maven Wrapper con finales de línea CRLF.
-RUN sed -i 's/\r$//' mvnw && chmod +x mvnw
-
+COPY pom.xml ./
 COPY src/ src/
-# La imagen se construye sin compilar ni ejecutar pruebas; se verifican por separado.
+# Usa Maven preinstalado en la etapa de compilacion para evitar descargas de mvnw con wget en CI.
+# La imagen final (ejecucion) sigue siendo eclipse-temurin:21-jre-jammy y solo copia el JAR.
 RUN --mount=type=cache,target=/root/.m2 \
-    ./mvnw --batch-mode -Dmaven.test.skip=true package
+    mvn --batch-mode --no-transfer-progress -Dmaven.test.skip=true package
 
 FROM eclipse-temurin:21-jre-jammy AS ejecucion
 WORKDIR /app

@@ -258,7 +258,7 @@ jobs:
         run: |
           set -euo pipefail
           archivo="gitleaks_${VERSION_GITLEAKS}_linux_x64.tar.gz"
-          curl --silent --show-error --fail --location --output "${RUNNER_TEMP}/${archivo}" \
+          curl --silent --show-error --fail --location --retry 3 --retry-delay 5 --retry-all-errors --output "${RUNNER_TEMP}/${archivo}" \
             "https://github.com/gitleaks/gitleaks/releases/download/v${VERSION_GITLEAKS}/${archivo}"
           echo "${SHA256_GITLEAKS}  ${RUNNER_TEMP}/${archivo}" | sha256sum --check --strict
           tar -xzf "${RUNNER_TEMP}/${archivo}" -C "${RUNNER_TEMP}" gitleaks
@@ -421,12 +421,23 @@ jobs:
           repo="${GITHUB_REPOSITORY,,}"
           imagen="ghcr.io/${repo}/${SERVICIO}"
           echo "IMAGEN=${imagen}" >> "$GITHUB_ENV"
-          docker build --pull \
-            --label "org.opencontainers.image.source=${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}" \
-            --label "org.opencontainers.image.revision=${GITHUB_SHA}" \
-            --tag "${imagen}:${GITHUB_SHA}" \
-            --tag "${imagen}:latest" \
-            "./${SERVICIO}"
+          construida=0
+          for intento in 1 2 3; do
+            if docker build --pull \
+              --label "org.opencontainers.image.source=${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}" \
+              --label "org.opencontainers.image.revision=${GITHUB_SHA}" \
+              --tag "${imagen}:${GITHUB_SHA}" \
+              --tag "${imagen}:latest" \
+              "./${SERVICIO}"; then
+              construida=1
+              break
+            fi
+            if [ "${intento}" -lt 3 ]; then
+              echo "::warning::docker build de ${SERVICIO} falló en el intento ${intento} (posible corte transitorio al descargar Maven/paquetes); reintentando en 10 s..."
+              sleep 10
+            fi
+          done
+          [ "${construida}" -eq 1 ] || exit 1
           docker image inspect "${imagen}:${GITHUB_SHA}" --format 'Imagen {{.RepoTags}} · {{.Size}} bytes'
 
       # Revisión de seguridad de la imagen (OWASP Top 10:2025 A03): paquetes del
@@ -436,7 +447,7 @@ jobs:
         run: |
           set -euo pipefail
           archivo="trivy_${VERSION_TRIVY}_Linux-64bit.tar.gz"
-          curl --silent --show-error --fail --location --output "${RUNNER_TEMP}/${archivo}" \
+          curl --silent --show-error --fail --location --retry 3 --retry-delay 5 --retry-all-errors --output "${RUNNER_TEMP}/${archivo}" \
             "https://github.com/aquasecurity/trivy/releases/download/v${VERSION_TRIVY}/${archivo}"
           echo "${SHA256_TRIVY}  ${RUNNER_TEMP}/${archivo}" | sha256sum --check --strict
           tar -xzf "${RUNNER_TEMP}/${archivo}" -C "${RUNNER_TEMP}" trivy
