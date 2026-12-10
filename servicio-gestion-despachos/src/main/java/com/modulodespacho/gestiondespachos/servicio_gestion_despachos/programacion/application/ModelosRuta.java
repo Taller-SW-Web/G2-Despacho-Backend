@@ -26,7 +26,27 @@ public final class ModelosRuta {
             String idPedido,
             String idRepartidor,
             boolean reasignacionEnProceso,
-            boolean cancelacionEnProceso) {}
+            boolean cancelacionEnProceso) {
+        public Parada conPosicion(int nuevaPosicion) {
+            return new Parada(
+                    idDespacho,
+                    codigoOperativo,
+                    codigoRastreoInterno,
+                    estado,
+                    nuevaPosicion,
+                    version,
+                    destinatario,
+                    direccion,
+                    pesoKg,
+                    volumenM3,
+                    cantidadPaquetes,
+                    actualizadoEn,
+                    idPedido,
+                    idRepartidor,
+                    reasignacionEnProceso,
+                    cancelacionEnProceso);
+        }
+    }
 
     public record Ruta(
             String idJornada,

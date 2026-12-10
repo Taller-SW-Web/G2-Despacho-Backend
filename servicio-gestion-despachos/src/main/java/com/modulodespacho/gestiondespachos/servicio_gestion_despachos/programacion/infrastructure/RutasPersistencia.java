@@ -75,9 +75,13 @@ public class RutasPersistencia {
         var actuales = filas(jornada, true);
         if (!version(actuales).equals(version))
             throw conflicto("La ruta cambió. Actualiza antes de guardar");
-        var nuevas = ValidadorSecuencia.validar(actuales, solicitud);
+        var operativas = ordenOperativo(actuales);
+        var nuevas = ValidadorSecuencia.validar(operativas, solicitud);
+        var espacios = actuales.stream().map(Parada::posicion).sorted().toList();
         for (var parada : actuales) {
-            int posicion = nuevas.get(parada.idDespacho());
+            // El ordinal público 1..N se traduce al espacio persistido. Una cancelación
+            // no reescribe posiciones de paradas iniciadas/cerradas ni su historial.
+            int posicion = espacios.get(nuevas.get(parada.idDespacho()) - 1);
             if (posicion == parada.posicion()) continue;
             GuardiaReasignacion.exigirLibre(sql, parada.idDespacho());
             int cambios =
@@ -110,7 +114,7 @@ public class RutasPersistencia {
                                             "posicionNueva",
                                             posicion,
                                             "secuenciaAnterior",
-                                            actuales.stream()
+                                            operativas.stream()
                                                     .map(
                                                             p ->
                                                                     new Posicion(
@@ -169,12 +173,19 @@ public class RutasPersistencia {
     }
 
     private Ruta vista(String jornada, String estado, List<Parada> filas, Instant ahora) {
-        return new Ruta(
-                jornada,
-                estado,
-                filas.stream().sorted(Comparator.comparingInt(Parada::posicion)).toList(),
-                version(filas),
-                ahora);
+        return new Ruta(jornada, estado, ordenOperativo(filas), version(filas), ahora);
+    }
+
+    private List<Parada> ordenOperativo(List<Parada> filas) {
+        var ordenadas =
+                filas.stream()
+                        .sorted(
+                                Comparator.comparingInt(Parada::posicion)
+                                        .thenComparing(Parada::idDespacho))
+                        .toList();
+        return java.util.stream.IntStream.range(0, ordenadas.size())
+                .mapToObj(i -> ordenadas.get(i).conPosicion(i + 1))
+                .toList();
     }
 
     private String version(List<Parada> filas) {

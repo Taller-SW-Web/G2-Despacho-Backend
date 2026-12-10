@@ -48,6 +48,45 @@ def esperar(url):
     raise RuntimeError("El servicio de pruebas no inició: " + url)
 
 
+def verificar_orden_y_detalle(api, gestor, repartidor, ventas, jornada):
+    """Orden continuo por Gateway y convergencia de la proyección real de Operación."""
+    cabeceras = {"Authorization": "Bearer " + gestor}
+    with urllib.request.urlopen(urllib.request.Request(
+            api + "/jornadas/" + jornada + "/ruta", headers=cabeceras), timeout=10) as respuesta:
+        etag = respuesta.headers["ETag"]
+        ruta = json.load(respuesta)
+    retirada = ruta["despachos"][0]
+    solicitar(api + "/despachos/pedidos/" + retirada["idPedido"] + "/cancelacion",
+              {"motivo": "PEDIDO_ANULADO"}, ventas, clave=str(uuid.uuid4()))
+    with urllib.request.urlopen(urllib.request.Request(
+            api + "/jornadas/" + jornada + "/ruta", headers=cabeceras), timeout=10) as respuesta:
+        etag = respuesta.headers["ETag"]
+        ruta = json.load(respuesta)
+    assert retirada["idDespacho"] not in [p["idDespacho"] for p in ruta["despachos"]]
+    assert [p["posicion"] for p in ruta["despachos"]] == list(range(1, len(ruta["despachos"]) + 1))
+    orden = list(reversed(ruta["despachos"]))
+    cuerpo = {"despachos": [{"idDespacho": p["idDespacho"], "posicion": i + 1}
+                            for i, p in enumerate(orden)]}
+    cabeceras.update({"If-Match": etag, "Idempotency-Key": str(uuid.uuid4()),
+                     "Content-Type": "application/json"})
+    peticion = urllib.request.Request(api + "/jornadas/" + jornada + "/secuencia",
+        data=json.dumps(cuerpo).encode(), headers=cabeceras, method="PUT")
+    with urllib.request.urlopen(peticion, timeout=10) as respuesta:
+        guardada = json.load(respuesta)
+    assert [p["idDespacho"] for p in guardada["despachos"]] == [p["idDespacho"] for p in orden]
+    detalle = solicitar(api + "/despachos/" + orden[0]["idDespacho"], token=gestor)
+    assert detalle["despacho"]["idDespacho"] == orden[0]["idDespacho"]
+    assert any(h["tipoOperacion"] == "REORDENAMIENTO" for h in detalle["historial"])
+    for _ in range(40):
+        campo = solicitar(api + "/repartidor/mi-ruta", token=repartidor)["despachos"]
+        if [p["idDespacho"] for p in campo] == [p["idDespacho"] for p in orden]:
+            assert [p["secuenciaRuta"] for p in campo] == list(range(1, len(campo) + 1))
+            print("F02_ORDEN_Y_DETALLE_VERIFICADOS: reordenamiento, historial y convergencia F-03.")
+            return
+        time.sleep(0.5)
+    raise RuntimeError("No convergió el reordenamiento en la ruta propia")
+
+
 def sql(base, sentencia):
     ejecutar(COMPOSE + ["exec", "-T", "postgres", "psql", "-v", "ON_ERROR_STOP=1", "-U", "prueba", "-d", base],
              input=sentencia, text=True, stdout=subprocess.DEVNULL)
@@ -164,7 +203,7 @@ def main():
             base_destino = solicitar(api + "/despachos/simulaciones", {"idZona": zona, "pesoKg": 2, "volumenM3": 0.01}, gestor)
             solicitar(api + "/despachos/" + base_destino["idDespacho"] + "/asignacion",
                       {"idRepartidor": perfil_destino, "idJornada": jornada_destino}, gestor)
-            for _ in range(2):
+            for _ in range(3):
                 despacho = solicitar(api + "/despachos/simulaciones", {"idZona": zona, "pesoKg": 2, "volumenM3": 0.01}, gestor)
                 solicitar(api + "/despachos/" + despacho["idDespacho"] + "/asignacion",
                           {"idRepartidor": perfil, "idJornada": jornada}, gestor)
@@ -178,6 +217,7 @@ def main():
                 time.sleep(0.5)
             else:
                 raise RuntimeError("No convergió la asignación en F-03: " + json.dumps(pasos))
+            verificar_orden_y_detalle(api, gestor, repartidor, ventas, jornada)
             verificar_anulacion_fallido(api, gestor, ventas, perfil, jornada, zona)
             print("F02_RUTAS_VERIFICADO: APIs Gateway, Gestión, Operación y consulta F-03 reales; Seguridad temporal. Navegador no verificado.")
         except BaseException:

@@ -238,7 +238,23 @@ public final class DatosJornada {
             String direccion,
             String distrito,
             String motivoFallo,
-            Hitos hitos) {}
+            Hitos hitos) {
+        public DespachoRuta conSecuenciaOperativa(int posicion) {
+            return new DespachoRuta(
+                    idDespacho,
+                    codigoRastreoInterno,
+                    estado,
+                    posicion,
+                    fechaProgramada,
+                    numeroIntentos,
+                    maximoIntentos,
+                    destinatario,
+                    direccion,
+                    distrito,
+                    motivoFallo,
+                    hitos);
+        }
+    }
 
     public record RutaRepartidor(
             UUID idJornada,

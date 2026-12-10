@@ -70,6 +70,8 @@ El corte de F-03 se activa en Operación con `CORTE_JORNADA_HABILITADO=true`. La
 
 La [guía de pruebas](./docs/pruebas.md) incluye los recorridos F-02 y F-04, el arranque de Gestión para Playwright y cómo distinguir resultados locales de la integración publicada. Para inspeccionar una base local, consultar la [guía de pgAdmin](./servicio-gestion-despachos/docs/conexion-pgadmin-local.md).
 
+F-02 ofrece el detalle administrativo `GET /api/v1/despachos/{idDespacho}` para el gestor, sin exigir una incidencia. Las listas de ruta administrativa y propia presentan ordinales continuos; los espacios persistidos se conservan separados del ordinal visible. El cálculo de fecha programada usa lunes a viernes en Lima, sin feriados ni hora de corte. Los contratos y la evidencia permanecen en Specs.
+
 La administración de distritos de F-01 dispone de un [recorrido aislado por Gateway y navegador](./docs/pruebas.md#administración-de-distritos-navegador-y-gateway-aislados), con base desechable, Seguridad temporal y Productos simulados.
 
 ## Geometrías y mapas administrativos de F-01

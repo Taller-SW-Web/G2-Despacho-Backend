@@ -138,7 +138,7 @@ class CancelacionHttpTests {
         http.perform(get(rutaJornada()).header("Authorization", "Bearer gestor"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.despachos.length()").value(1))
-                .andExpect(jsonPath("$.despachos[0].posicion").value(2));
+                .andExpect(jsonPath("$.despachos[0].posicion").value(1));
         assertThat(numero("SELECT secuencia_ruta FROM despachos WHERE id='" + despacho + "'"))
                 .isEqualTo(1);
         enviar(clave, cuerpo()).andExpect(status().isOk()).andExpect(content().json(respuesta));
