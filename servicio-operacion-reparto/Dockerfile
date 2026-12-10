@@ -14,6 +14,7 @@ FROM eclipse-temurin:21-jre-jammy AS ejecucion
 WORKDIR /app
 
 RUN apt-get update \
+    && DEBIAN_FRONTEND=noninteractive apt-get upgrade -y \
     && apt-get install -y --no-install-recommends curl \
     && rm -rf /var/lib/apt/lists/* \
     && groupadd --gid 10001 despacho \
