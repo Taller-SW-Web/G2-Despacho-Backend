@@ -92,14 +92,22 @@ class IntegracionSeguridadApimGatewayTests {
         var cliente = WebTestClient.bindToServer().baseUrl("http://127.0.0.1:" + puerto).build();
         cliente.post()
                 .uri("/api/v1/auth/login")
+                .header("Origin", "https://despacho-repartidor.vercel.app")
                 .header("Content-Type", "application/json")
                 .header(DestinoSeguridad.CABECERA_CLAVE_APIM, "clave-falsa-del-cliente")
                 .bodyValue("{\"correo\":\"gestor@despacho.pe\"}")
                 .exchange()
                 .expectStatus()
-                .isOk();
+                .isOk()
+                .expectHeader()
+                .valueEquals(
+                        "Access-Control-Allow-Origin", "https://despacho-repartidor.vercel.app");
         assertThat(ULTIMA_SOLICITUD_APIM.get())
-                .contains("POST /seguridad/v1/auth/login", "apim=" + CLAVE_APIM, "interno=null");
+                .contains(
+                        "POST /seguridad/v1/auth/login",
+                        "apim=" + CLAVE_APIM,
+                        "interno=null",
+                        "origin=null");
 
         String jwt = firmarTokenAcceso();
         cliente.get()
@@ -223,7 +231,9 @@ class IntegracionSeguridadApimGatewayTests {
                                         + " interno="
                                         + solicitud
                                                 .getRequestHeaders()
-                                                .getFirst("X-Despacho-Interno"));
+                                                .getFirst("X-Despacho-Interno")
+                                        + " origin="
+                                        + solicitud.getRequestHeaders().getFirst("Origin"));
                         byte[] ok = "{}".getBytes(StandardCharsets.UTF_8);
                         solicitud.getResponseHeaders().set("Content-Type", "application/json");
                         solicitud.sendResponseHeaders(200, ok.length);
