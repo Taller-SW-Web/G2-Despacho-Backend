@@ -1,8 +1,11 @@
 package com.modulodespacho.gestiondespachos.servicio_gestion_despachos.incidencias.api;
 
 import com.modulodespacho.gestiondespachos.servicio_gestion_despachos.incidencias.application.ResultadoRecepcion;
+import com.modulodespacho.gestiondespachos.servicio_gestion_despachos.incidencias.application.SolicitudRecepcion;
 import com.modulodespacho.gestiondespachos.servicio_gestion_despachos.incidencias.infrastructure.RecepcionCentroJdbc;
 import com.modulodespacho.gestiondespachos.servicio_gestion_despachos.shared.errores.ErrorDeNegocio;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.context.annotation.Profile;
 import org.springframework.dao.DataAccessException;
@@ -30,7 +33,16 @@ public class ControladorRecepcionCentro {
     @PreAuthorize("hasRole('GESTOR_DESPACHO')")
     public ResponseEntity<ResultadoRecepcion> confirmar(
             @PathVariable String idDespacho,
-            @RequestBody(required = false) JsonNode cuerpo,
+            @io.swagger.v3.oas.annotations.parameters.RequestBody(
+                            required = true,
+                            content =
+                                    @Content(
+                                            schema =
+                                                    @Schema(
+                                                            implementation =
+                                                                    SolicitudRecepcion.class)))
+                    @RequestBody(required = false)
+                    JsonNode cuerpo,
             @AuthenticationPrincipal Jwt usuario,
             HttpServletRequest peticion) {
         if (!peticion.getParameterMap().isEmpty())

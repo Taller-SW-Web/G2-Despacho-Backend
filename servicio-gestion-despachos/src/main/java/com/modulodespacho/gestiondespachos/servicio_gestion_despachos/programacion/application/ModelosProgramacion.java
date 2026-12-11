@@ -1,5 +1,6 @@
 package com.modulodespacho.gestiondespachos.servicio_gestion_despachos.programacion.application;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
 import java.math.BigDecimal;
@@ -12,12 +13,19 @@ import java.util.UUID;
 public final class ModelosProgramacion {
     private ModelosProgramacion() {}
 
+    @Schema(
+            name = "DestinatarioDespacho",
+            additionalProperties = Schema.AdditionalPropertiesValue.FALSE)
     public record Destinatario(@NotBlank String nombre, @NotBlank String telefono) {}
 
+    @Schema(
+            name = "CoordenadasDespacho",
+            additionalProperties = Schema.AdditionalPropertiesValue.FALSE)
     public record Coordenadas(
             @NotNull @DecimalMin("-90") @DecimalMax("90") BigDecimal latitud,
             @NotNull @DecimalMin("-180") @DecimalMax("180") BigDecimal longitud) {}
 
+    @Schema(name = "DestinoDespacho", additionalProperties = Schema.AdditionalPropertiesValue.FALSE)
     public record Destino(
             @NotBlank String direccion,
             String referencia,
@@ -27,22 +35,35 @@ public final class ModelosProgramacion {
             String codigoPostal,
             @Valid Coordenadas coordenadas) {}
 
+    @Schema(name = "LineaDespacho", additionalProperties = Schema.AdditionalPropertiesValue.FALSE)
     public record Linea(@NotBlank String sku, @NotNull @Positive Integer cantidad) {}
 
+    @Schema(
+            additionalProperties = Schema.AdditionalPropertiesValue.FALSE,
+            example =
+                    """
+                    {"idPedido":"PED-DOC-001","destinatario":{"nombre":"Persona de prueba","telefono":"900000001"},
+                    "destino":{"direccion":"Av. de prueba 123","distrito":"San Borja"},
+                    "lineas":[{"sku":"SKU-DEMO-01","cantidad":1}]}
+                    """)
     public record SolicitudRecepcion(
             @NotBlank String idPedido,
             @NotNull @Valid Destinatario destinatario,
             @NotNull @Valid Destino destino,
             @NotEmpty List<@NotNull @Valid Linea> lineas) {}
 
+    @Schema(additionalProperties = Schema.AdditionalPropertiesValue.FALSE)
     public record SolicitudSimulacion(
             String idZona,
             @Positive BigDecimal pesoKg,
             @Positive BigDecimal volumenM3,
-            String observaciones) {}
+            @Schema(maxLength = 500, nullable = true) String observaciones) {}
 
+    @Schema(additionalProperties = Schema.AdditionalPropertiesValue.FALSE)
     public record SolicitudAsignacion(
-            @NotBlank String idRepartidor, @NotBlank String idJornada, String observacion) {}
+            @NotBlank String idRepartidor,
+            @NotBlank String idJornada,
+            @Schema(maxLength = 500, nullable = true) String observacion) {}
 
     public record RespuestaCreacion(
             String idDespacho,

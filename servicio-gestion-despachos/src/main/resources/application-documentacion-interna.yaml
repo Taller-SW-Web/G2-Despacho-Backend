@@ -1,0 +1,17 @@
+# Perfil optativo para consultar documentación privada en una red local o restringida.
+despacho:
+  documentacion:
+    interna-habilitada: true
+
+scalar:
+  sources:
+    - url: /v3/api-docs/administracion
+      title: Gestión · Administración
+      slug: administracion
+      default: true
+    - url: /v3/api-docs/integraciones
+      title: Gestión · Integraciones externas
+      slug: integraciones
+    - url: /v3/api-docs/interna
+      title: Gestión · API interna
+      slug: interna

@@ -1,7 +1,10 @@
 package com.modulodespacho.gestiondespachos.servicio_gestion_despachos.programacion.api;
 
 import com.modulodespacho.gestiondespachos.servicio_gestion_despachos.programacion.application.CancelarDespacho;
+import com.modulodespacho.gestiondespachos.servicio_gestion_despachos.programacion.application.ModelosCancelacion;
 import com.modulodespacho.gestiondespachos.servicio_gestion_despachos.programacion.application.ModelosCancelacion.Respuesta;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.servlet.http.HttpServletRequest;
 import java.util.UUID;
 import org.springframework.context.annotation.Profile;
@@ -29,7 +32,17 @@ public class ControladorCancelacion {
             consumes = "application/json")
     public ResponseEntity<Respuesta> ejecutar(
             @PathVariable String idPedido,
-            @RequestBody JsonNode cuerpo,
+            @io.swagger.v3.oas.annotations.parameters.RequestBody(
+                            required = true,
+                            content =
+                                    @Content(
+                                            schema =
+                                                    @Schema(
+                                                            implementation =
+                                                                    ModelosCancelacion.Solicitud
+                                                                            .class)))
+                    @RequestBody
+                    JsonNode cuerpo,
             @RequestHeader(value = "Idempotency-Key", required = false) String clave,
             @AuthenticationPrincipal Jwt identidad,
             HttpServletRequest solicitud) {
