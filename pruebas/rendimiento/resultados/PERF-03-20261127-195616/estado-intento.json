@@ -1,0 +1,9 @@
+{
+  "caso": "PERF-03",
+  "resultado": "No concluyente",
+  "motivo": "El controlador de setup repitió autenticación sin llegar al intervalo de cotización; el proceso agotó el máximo de 900 segundos.",
+  "codigoSalida": 143,
+  "atribuibleAlServicioCotizacion": false,
+  "usarComoResultadoDeRendimiento": false,
+  "correccion": "Controlador LoopController identificado explícitamente, continue_forever=false y una sola iteración. Prueba corta posterior y corrida formal nueva conservadas por separado."
+}

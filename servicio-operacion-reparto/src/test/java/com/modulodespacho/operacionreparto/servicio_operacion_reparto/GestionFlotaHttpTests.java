@@ -24,7 +24,7 @@ import org.springframework.security.oauth2.jwt.JwtDecoder;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
-/** PostgreSQL y transacciones reales; únicamente el decodificador JWT se sustituye por un doble. */
+/** PostgreSQL y transacciones reales; JWT y consulta de cuentas de G7 son dobles explícitos. */
 @SpringBootTest(properties = "SEGURIDAD_URL=http://127.0.0.1:1")
 @Import(TestcontainersConfiguration.class)
 @AutoConfigureMockMvc
@@ -49,6 +49,11 @@ class GestionFlotaHttpTests {
     @Autowired GestorFlota gestor;
     @MockitoBean JwtDecoder decodificador;
 
+    @MockitoBean
+    com.modulodespacho.operacionreparto.servicio_operacion_reparto.flota.application
+                    .ConsultaUsuarioSeguridad
+            seguridadUsuarios;
+
     @BeforeEach
     void preparar() {
         sql.sql(
@@ -62,6 +67,65 @@ class GestionFlotaHttpTests {
                 .thenReturn(token("servicio", ACTOR.toString(), List.of("GESTOR_DESPACHO")));
         when(decodificador.decode("sin-identidad"))
                 .thenReturn(token("acceso", "no-es-uuid", List.of("GESTOR_DESPACHO")));
+    }
+
+    @Test
+    void consultaSeguridadFueraDeTransaccionYRepiteSinConsultarNiAuditar() throws Exception {
+        UUID perfil = crearRepartidor();
+        UUID usuario = UUID.randomUUID();
+        org.mockito.Mockito.doAnswer(
+                        invocacion -> {
+                            assertThat(
+                                            org.springframework.transaction.support
+                                                    .TransactionSynchronizationManager
+                                                    .isActualTransactionActive())
+                                    .isFalse();
+                            return null;
+                        })
+                .when(seguridadUsuarios)
+                .exigirActivo(usuario);
+        vincular(perfil, usuario, 204);
+        vincular(perfil, usuario, 204);
+        org.mockito.Mockito.verify(seguridadUsuarios, org.mockito.Mockito.times(1))
+                .exigirActivo(usuario);
+    }
+
+    @Test
+    void falloGlobalNoEscribeVinculoNiAuditoriaYLaBajaConcurrenteSeRevalida() throws Exception {
+        UUID perfil = crearRepartidor();
+        UUID usuario = UUID.randomUUID();
+        long antes =
+                sql.sql("SELECT count(*) FROM auditoria_configuracion").query(Long.class).single();
+        org.mockito.Mockito.doThrow(
+                        new com.modulodespacho.operacionreparto.servicio_operacion_reparto.flota
+                                .domain.ConflictoFlota(
+                                503, "DESP_ERROR_SEGURIDAD_NO_DISPONIBLE", "No disponible"))
+                .when(seguridadUsuarios)
+                .exigirActivo(usuario);
+        vincular(perfil, usuario, 503);
+        assertThat(
+                        sql.sql("SELECT count(*) FROM auditoria_configuracion")
+                                .query(Long.class)
+                                .single())
+                .isEqualTo(antes);
+        assertThat(
+                        sql.sql("SELECT estado_vinculacion FROM repartidores")
+                                .query(String.class)
+                                .single())
+                .isEqualTo("PENDIENTE");
+        org.mockito.Mockito.doAnswer(
+                        invocacion -> {
+                            gestor.darDeBaja(perfil, ACTOR);
+                            return null;
+                        })
+                .when(seguridadUsuarios)
+                .exigirActivo(usuario);
+        vincular(perfil, usuario, 409);
+        assertThat(
+                        sql.sql("SELECT estado_vinculacion FROM repartidores")
+                                .query(String.class)
+                                .single())
+                .isEqualTo("PENDIENTE");
     }
 
     @Test

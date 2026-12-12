@@ -1,0 +1,81 @@
+2026-11-27 20:11:25,985 INFO o.a.j.u.JMeterUtils: Setting Locale to en_EN
+2026-11-27 20:11:26,033 INFO o.a.j.JMeter: Loading user properties from: /tmp/opencode/apache-jmeter-5.6.3/bin/user.properties
+2026-11-27 20:11:26,034 INFO o.a.j.JMeter: Loading system properties from: /tmp/opencode/apache-jmeter-5.6.3/bin/system.properties
+2026-11-27 20:11:26,035 INFO o.a.j.JMeter: Setting JMeter property: caso=PERF-03
+2026-11-27 20:11:26,035 INFO o.a.j.JMeter: Setting JMeter property: hilos=1
+2026-11-27 20:11:26,035 INFO o.a.j.JMeter: Setting JMeter property: rampa=0
+2026-11-27 20:11:26,036 INFO o.a.j.JMeter: Setting JMeter property: duracionTotal=10
+2026-11-27 20:11:26,036 INFO o.a.j.JMeter: Setting JMeter property: calentamiento=2
+2026-11-27 20:11:26,036 INFO o.a.j.JMeter: Setting JMeter property: duracion=8
+2026-11-27 20:11:26,036 INFO o.a.j.JMeter: Setting JMeter property: tasa=1
+2026-11-27 20:11:26,036 INFO o.a.j.JMeter: Setting JMeter property: csv=cotizaciones.csv
+2026-11-27 20:11:26,036 INFO o.a.j.JMeter: Setting JMeter property: reciclar=true
+2026-11-27 20:11:26,037 INFO o.a.j.JMeter: Setting JMeter property: ledger=/tmp/opencode/hito5-smoke-ledger.jsonl
+2026-11-27 20:11:26,037 INFO o.a.j.JMeter: Setting JMeter property: ventanas=/tmp/opencode/hito5-smoke-ventanas.json
+2026-11-27 20:11:26,049 INFO o.a.j.JMeter: Copyright (c) 1998-2024 The Apache Software Foundation
+2026-11-27 20:11:26,049 INFO o.a.j.JMeter: Version 5.6.3
+2026-11-27 20:11:26,049 INFO o.a.j.JMeter: java.version=21.0.13.1
+2026-11-27 20:11:26,049 INFO o.a.j.JMeter: java.vm.name=OpenJDK 64-Bit Server VM
+2026-11-27 20:11:26,050 INFO o.a.j.JMeter: os.name=Linux
+2026-11-27 20:11:26,050 INFO o.a.j.JMeter: os.arch=amd64
+2026-11-27 20:11:26,050 INFO o.a.j.JMeter: os.version=6.18.65-1-cachyos-lts
+2026-11-27 20:11:26,050 INFO o.a.j.JMeter: file.encoding=UTF-8
+2026-11-27 20:11:26,050 INFO o.a.j.JMeter: java.awt.headless=true
+2026-11-27 20:11:26,050 INFO o.a.j.JMeter: Max memory     =1073741824
+2026-11-27 20:11:26,051 INFO o.a.j.JMeter: Available Processors =16
+2026-11-27 20:11:26,072 INFO o.a.j.JMeter: Default Locale=English (EN)
+2026-11-27 20:11:26,072 INFO o.a.j.JMeter: JMeter  Locale=English (EN)
+2026-11-27 20:11:26,073 INFO o.a.j.JMeter: JMeterHome=/tmp/opencode/apache-jmeter-5.6.3
+2026-11-27 20:11:26,073 INFO o.a.j.JMeter: user.dir  =/home/nicolas/Github-repos/Repos/Modulo-Despacho/G2-Despacho-Backend/pruebas/rendimiento
+2026-11-27 20:11:26,073 INFO o.a.j.JMeter: PWD       =/home/nicolas/Github-repos/Repos/Modulo-Despacho/G2-Despacho-Backend/pruebas/rendimiento
+2026-11-27 20:11:26,077 INFO o.a.j.JMeter: IP: 127.0.1.1 Name: cachyos-ideapad-slim3 FullName: cachyos-ideapad-slim3
+2026-11-27 20:11:26,114 INFO o.a.j.s.FileServer: Default base='/home/nicolas/Github-repos/Repos/Modulo-Despacho/G2-Despacho-Backend/pruebas/rendimiento'
+2026-11-27 20:11:26,119 INFO o.a.j.s.FileServer: Set new base='/home/nicolas/Github-repos/Repos/Modulo-Despacho/G2-Despacho-Backend/pruebas/rendimiento'
+2026-11-27 20:11:26,526 INFO o.a.j.s.SaveService: Testplan (JMX) version: 2.2. Testlog (JTL) version: 2.2
+2026-11-27 20:11:26,584 INFO o.a.j.s.SaveService: Using SaveService properties version 5.0
+2026-11-27 20:11:26,588 INFO o.a.j.s.SaveService: Using SaveService properties file encoding UTF-8
+2026-11-27 20:11:26,594 INFO o.a.j.s.SaveService: Loading file: PERF-B.jmx
+2026-11-27 20:11:26,689 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/html is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-11-27 20:11:26,690 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xhtml+xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-11-27 20:11:26,690 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-11-27 20:11:26,690 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-11-27 20:11:26,690 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/vnd.wap.wml is org.apache.jmeter.protocol.http.parser.RegexpHTMLParser
+2026-11-27 20:11:26,690 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/css is org.apache.jmeter.protocol.http.parser.CssParser
+2026-11-27 20:11:26,706 INFO o.a.j.JMeter: Creating summariser <summary>
+2026-11-27 20:11:26,728 INFO o.a.j.e.StandardJMeterEngine: Running the test!
+2026-11-27 20:11:26,729 INFO o.a.j.s.SampleEvent: List of sample_variables: []
+2026-11-27 20:11:26,729 INFO o.a.j.s.SampleEvent: List of sample_variables: []
+2026-11-27 20:11:26,733 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must contain the string: '.functions.'
+2026-11-27 20:11:26,733 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must not contain the string: '.gui.'
+2026-11-27 20:11:27,055 INFO o.a.j.JMeter: Running test (1795828287055)
+2026-11-27 20:11:27,057 INFO o.a.j.e.StandardJMeterEngine: Starting setUp thread groups
+2026-11-27 20:11:27,057 INFO o.a.j.e.StandardJMeterEngine: Starting setUp ThreadGroup: 1 : SETUP-sesion 
+2026-11-27 20:11:27,057 INFO o.a.j.e.StandardJMeterEngine: Starting 1 threads for group SETUP-sesion.
+2026-11-27 20:11:27,058 INFO o.a.j.e.StandardJMeterEngine: Test will stop on error
+2026-11-27 20:11:27,058 INFO o.a.j.t.ThreadGroup: Starting thread group... number=1 threads=1 ramp-up=0 delayedStart=false
+2026-11-27 20:11:27,061 INFO o.a.j.t.ThreadGroup: Started thread group number 1
+2026-11-27 20:11:27,061 INFO o.a.j.e.StandardJMeterEngine: Waiting for all setup thread groups to exit
+2026-11-27 20:11:27,063 INFO o.a.j.t.JMeterThread: Thread started: SETUP-sesion 1-1
+2026-11-27 20:11:27,065 INFO o.a.j.s.SampleResult: Note: Sample TimeStamps are START times
+2026-11-27 20:11:27,065 INFO o.a.j.s.SampleResult: sampleresult.default.encoding is set to UTF-8
+2026-11-27 20:11:27,066 INFO o.a.j.s.SampleResult: sampleresult.useNanoTime=true
+2026-11-27 20:11:27,066 INFO o.a.j.s.SampleResult: sampleresult.nanoThreadSleep=5000
+2026-11-27 20:11:28,910 INFO o.a.j.t.JMeterThread: Thread is done: SETUP-sesion 1-1
+2026-11-27 20:11:28,910 INFO o.a.j.t.JMeterThread: Thread finished: SETUP-sesion 1-1
+2026-11-27 20:11:28,910 INFO o.a.j.e.StandardJMeterEngine: All Setup Threads have ended
+2026-11-27 20:11:28,939 INFO o.a.j.e.StandardJMeterEngine: Starting ThreadGroup: 1 : Carga Persona B
+2026-11-27 20:11:28,940 INFO o.a.j.e.StandardJMeterEngine: Starting 1 threads for group Carga Persona B.
+2026-11-27 20:11:28,940 INFO o.a.j.e.StandardJMeterEngine: Thread will continue on error
+2026-11-27 20:11:28,940 INFO o.a.j.t.ThreadGroup: Starting thread group... number=1 threads=1 ramp-up=0 delayedStart=false
+2026-11-27 20:11:28,941 INFO o.a.j.t.ThreadGroup: Started thread group number 1
+2026-11-27 20:11:28,941 INFO o.a.j.e.StandardJMeterEngine: All thread groups have been started
+2026-11-27 20:11:28,952 INFO o.a.j.t.JMeterThread: Thread started: Carga Persona B 1-1
+2026-11-27 20:11:28,953 INFO o.a.j.s.FileServer: Stored: cotizaciones.csv
+2026-11-27 20:11:29,527 INFO o.a.j.p.h.s.HTTPHCAbstractImpl: Local host = cachyos-ideapad-slim3
+2026-11-27 20:11:29,540 INFO o.a.j.p.h.s.HTTPHC4Impl: HTTP request retry count = 0
+2026-11-27 20:11:31,550 INFO o.a.j.r.Summariser: summary +      2 in 00:00:04 =    0.4/s Avg:  1804 Min:  1766 Max:  1842 Err:     0 (0.00%) Active: 1 Started: 1 Finished: 0
+2026-11-27 20:11:38,607 INFO o.a.j.t.JMeterThread: Thread finished: Carga Persona B 1-1
+2026-11-27 20:11:38,608 INFO o.a.j.e.StandardJMeterEngine: Notifying test listeners of end of test
+2026-11-27 20:11:38,608 INFO o.a.j.s.FileServer: Close: cotizaciones.csv
+2026-11-27 20:11:38,612 INFO o.a.j.r.Summariser: summary +      8 in 00:00:07 =    1.1/s Avg:    49 Min:    35 Max:    99 Err:     0 (0.00%) Active: 0 Started: 1 Finished: 1
+2026-11-27 20:11:38,612 INFO o.a.j.r.Summariser: summary =     10 in 00:00:12 =    0.9/s Avg:   400 Min:    35 Max:  1842 Err:     0 (0.00%)

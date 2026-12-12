@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: com.modulodespacho.pruebas.integracion.f02.RutasRepartidorF02Test
+-------------------------------------------------------------------------------
+Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 38.83 s -- in com.modulodespacho.pruebas.integracion.f02.RutasRepartidorF02Test

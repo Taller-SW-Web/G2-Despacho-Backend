@@ -29,6 +29,11 @@ import org.springframework.test.context.DynamicPropertySource;
 @Import({TestcontainersConfiguration.class, JornadasPostgresTests.RelojPrueba.class})
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class JornadasHeredadasTests {
+    @org.springframework.test.context.bean.override.mockito.MockitoBean
+    com.modulodespacho.operacionreparto.servicio_operacion_reparto.flota.application
+                    .ConsultaUsuarioSeguridad
+            seguridadUsuarios;
+
     @Autowired DataSource origen;
     @Autowired JdbcClient sql;
     @Autowired GestorFlota flota;

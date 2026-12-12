@@ -1,0 +1,17 @@
+Preparando servicios y bases desechables con Seguridad local
+sin_token_401_sin_cambios: APROBADO
+sin_permiso_403_sin_cambios: APROBADO
+sello_omitido_400_sin_cambios: APROBADO
+sello_nulo_400_sin_cambios: APROBADO
+sello_texto_400_sin_cambios: APROBADO
+version_decimal_400_sin_cambios: APROBADO
+campo_ajeno_400_sin_cambios: APROBADO
+observacion_excesiva_400_sin_cambios: APROBADO
+version_obsoleta_409_sin_cambios: APROBADO
+incidencia_ajena_409_sin_cambios: APROBADO
+recepcion_202_sello_false_sin_observacion: APROBADO
+liberacion_real_reserva_original: APROBADO
+repeticion_202_respuesta_original_sin_duplicados: APROBADO
+contenido_distinto_409_sin_sobrescritura: APROBADO
+Resultado: APROBADO
+Informe: /home/nicolas/Github-repos/Repos/Modulo-Despacho/G2-Despacho-Backend/pruebas/resultados/contrato-recepcion-f04.json

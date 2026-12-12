@@ -1,0 +1,572 @@
+[INFO] Scanning for projects...
+[INFO] Loaded 24664 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] -------------------< com.modulodespacho:api-gateway >-------------------
+[INFO] Building  0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-webflux-test/4.1.3/spring-boot-starter-webflux-test-4.1.3.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-webclient/4.1.3/spring-boot-starter-webclient-4.1.3.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/projectreactor/reactor-test/3.8.9/reactor-test-3.8.9.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-webflux-test/4.1.3/spring-boot-starter-webflux-test-4.1.3.pom (3.1 kB at 3.5 kB/s)
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/projectreactor/reactor-test/3.8.9/reactor-test-3.8.9.pom (2.3 kB at 2.6 kB/s)
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-webclient/4.1.3/spring-boot-starter-webclient-4.1.3.pom (2.9 kB at 3.3 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-webflux/4.1.3/spring-boot-starter-webflux-4.1.3.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-webflux-test/4.1.3/spring-boot-webflux-test-4.1.3.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-webtestclient/4.1.3/spring-boot-webtestclient-4.1.3.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-reactor/4.1.3/spring-boot-reactor-4.1.3.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-webclient/4.1.3/spring-boot-webclient-4.1.3.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-webflux-test/4.1.3/spring-boot-webflux-test-4.1.3.pom (2.5 kB at 24 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/projectreactor/netty/reactor-netty-http/1.3.9/reactor-netty-http-1.3.9.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-webtestclient/4.1.3/spring-boot-webtestclient-4.1.3.pom (2.5 kB at 18 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/projectreactor/reactor-core/3.8.9/reactor-core-3.8.9.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-webflux/4.1.3/spring-boot-starter-webflux-4.1.3.pom (2.9 kB at 19 kB/s)
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/projectreactor/netty/reactor-netty-http/1.3.9/reactor-netty-http-1.3.9.pom (3.4 kB at 29 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-webflux/4.1.3/spring-boot-webflux-4.1.3.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-reactor-netty/4.1.3/spring-boot-starter-reactor-netty-4.1.3.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-reactor/4.1.3/spring-boot-reactor-4.1.3.pom (2.2 kB at 8.7 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-http-codec/4.1.3/spring-boot-http-codec-4.1.3.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/projectreactor/reactor-core/3.8.9/reactor-core-3.8.9.pom (2.3 kB at 13 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/spring-webflux/7.0.11/spring-webflux-7.0.11.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-webflux/4.1.3/spring-boot-webflux-4.1.3.pom (2.6 kB at 27 kB/s)
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-reactor-netty/4.1.3/spring-boot-starter-reactor-netty-4.1.3.pom (2.5 kB at 23 kB/s)
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-webclient/4.1.3/spring-boot-webclient-4.1.3.pom (2.6 kB at 8.9 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/projectreactor/addons/reactor-extra/3.6.2/reactor-extra-3.6.2.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/netty/netty-codec-http/4.2.20.Final/netty-codec-http-4.2.20.Final.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/netty/netty-codec-http2/4.2.20.Final/netty-codec-http2-4.2.20.Final.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-http-codec/4.1.3/spring-boot-http-codec-4.1.3.pom (2.2 kB at 23 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/netty/netty-codec-http3/4.2.20.Final/netty-codec-http3-4.2.20.Final.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/spring-webflux/7.0.11/spring-webflux-7.0.11.pom (2.6 kB at 18 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/netty/netty-resolver-dns/4.2.20.Final/netty-resolver-dns-4.2.20.Final.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/netty/netty-codec-http2/4.2.20.Final/netty-codec-http2-4.2.20.Final.pom (7.5 kB at 79 kB/s)
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/projectreactor/addons/reactor-extra/3.6.2/reactor-extra-3.6.2.pom (2.0 kB at 16 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/netty/netty-resolver-dns-native-macos/4.2.20.Final/netty-resolver-dns-native-macos-4.2.20.Final.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/netty/netty-codec-http/4.2.20.Final/netty-codec-http-4.2.20.Final.pom (5.7 kB at 48 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/netty/netty-transport-native-epoll/4.2.20.Final/netty-transport-native-epoll-4.2.20.Final.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/netty/netty-codec-http3/4.2.20.Final/netty-codec-http3-4.2.20.Final.pom (5.5 kB at 55 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/projectreactor/netty/reactor-netty-core/1.3.9/reactor-netty-core-1.3.9.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/netty/netty-resolver-dns/4.2.20.Final/netty-resolver-dns-4.2.20.Final.pom (4.5 kB at 35 kB/s)
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/netty/netty-transport-native-epoll/4.2.20.Final/netty-transport-native-epoll-4.2.20.Final.pom (32 kB at 318 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-reactor-netty/4.1.3/spring-boot-reactor-netty-4.1.3.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/netty/netty-resolver-dns-native-macos/4.2.20.Final/netty-resolver-dns-native-macos-4.2.20.Final.pom (22 kB at 177 kB/s)
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/projectreactor/netty/reactor-netty-core/1.3.9/reactor-netty-core-1.3.9.pom (3.0 kB at 24 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/netty/netty-codec-native-quic/4.2.20.Final/netty-codec-native-quic-4.2.20.Final.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/netty/netty-codec-classes-quic/4.2.20.Final/netty-codec-classes-quic-4.2.20.Final.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-reactor-netty/4.1.3/spring-boot-reactor-netty-4.1.3.pom (2.6 kB at 24 kB/s)
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/netty/netty-codec-native-quic/4.2.20.Final/netty-codec-native-quic-4.2.20.Final.pom (3.6 kB at 36 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/netty/netty-codec-dns/4.2.20.Final/netty-codec-dns-4.2.20.Final.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/netty/netty-resolver-dns-classes-macos/4.2.20.Final/netty-resolver-dns-classes-macos-4.2.20.Final.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/netty/netty-codec-classes-quic/4.2.20.Final/netty-codec-classes-quic-4.2.20.Final.pom (3.5 kB at 28 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/netty/netty-transport-classes-epoll/4.2.20.Final/netty-transport-classes-epoll-4.2.20.Final.pom
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/netty/netty-handler-proxy/4.2.20.Final/netty-handler-proxy-4.2.20.Final.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/netty/netty-codec-dns/4.2.20.Final/netty-codec-dns-4.2.20.Final.pom (3.8 kB at 36 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-netty/4.1.3/spring-boot-netty-4.1.3.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/netty/netty-transport-classes-epoll/4.2.20.Final/netty-transport-classes-epoll-4.2.20.Final.pom (2.9 kB at 23 kB/s)
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/netty/netty-resolver-dns-classes-macos/4.2.20.Final/netty-resolver-dns-classes-macos-4.2.20.Final.pom (2.8 kB at 15 kB/s)
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/netty/netty-handler-proxy/4.2.20.Final/netty-handler-proxy-4.2.20.Final.pom (4.8 kB at 42 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/netty/netty-codec-socks/4.2.20.Final/netty-codec-socks-4.2.20.Final.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-netty/4.1.3/spring-boot-netty-4.1.3.pom (2.2 kB at 21 kB/s)
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/netty/netty-codec-socks/4.2.20.Final/netty-codec-socks-4.2.20.Final.pom (3.7 kB at 36 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-webflux-test/4.1.3/spring-boot-starter-webflux-test-4.1.3.jar
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-webflux-test/4.1.3/spring-boot-starter-webflux-test-4.1.3.jar (4.8 kB at 47 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-webclient/4.1.3/spring-boot-starter-webclient-4.1.3.jar
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/projectreactor/reactor-test/3.8.9/reactor-test-3.8.9.jar
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-webflux/4.1.3/spring-boot-starter-webflux-4.1.3.jar
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-webflux-test/4.1.3/spring-boot-webflux-test-4.1.3.jar
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-webtestclient/4.1.3/spring-boot-webtestclient-4.1.3.jar
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-webclient/4.1.3/spring-boot-starter-webclient-4.1.3.jar (4.8 kB at 35 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-reactor/4.1.3/spring-boot-reactor-4.1.3.jar
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-webflux/4.1.3/spring-boot-starter-webflux-4.1.3.jar (4.8 kB at 34 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-webclient/4.1.3/spring-boot-webclient-4.1.3.jar
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-webflux-test/4.1.3/spring-boot-webflux-test-4.1.3.jar (11 kB at 74 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/projectreactor/netty/reactor-netty-http/1.3.9/reactor-netty-http-1.3.9.jar
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-webtestclient/4.1.3/spring-boot-webtestclient-4.1.3.jar (12 kB at 70 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/projectreactor/reactor-core/3.8.9/reactor-core-3.8.9.jar
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-reactor/4.1.3/spring-boot-reactor-4.1.3.jar (12 kB at 50 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-reactor-netty/4.1.3/spring-boot-starter-reactor-netty-4.1.3.jar
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-webclient/4.1.3/spring-boot-webclient-4.1.3.jar (24 kB at 77 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-webflux/4.1.3/spring-boot-webflux-4.1.3.jar
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-reactor-netty/4.1.3/spring-boot-starter-reactor-netty-4.1.3.jar (4.7 kB at 14 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-http-codec/4.1.3/spring-boot-http-codec-4.1.3.jar
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/projectreactor/reactor-test/3.8.9/reactor-test-3.8.9.jar (144 kB at 376 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/spring-webflux/7.0.11/spring-webflux-7.0.11.jar
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-http-codec/4.1.3/spring-boot-http-codec-4.1.3.jar (20 kB at 45 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/projectreactor/addons/reactor-extra/3.6.2/reactor-extra-3.6.2.jar
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-webflux/4.1.3/spring-boot-webflux-4.1.3.jar (152 kB at 264 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/netty/netty-codec-http/4.2.20.Final/netty-codec-http-4.2.20.Final.jar
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/projectreactor/netty/reactor-netty-http/1.3.9/reactor-netty-http-1.3.9.jar (744 kB at 1.3 MB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/netty/netty-codec-http2/4.2.20.Final/netty-codec-http2-4.2.20.Final.jar
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/projectreactor/addons/reactor-extra/3.6.2/reactor-extra-3.6.2.jar (111 kB at 181 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/netty/netty-codec-http3/4.2.20.Final/netty-codec-http3-4.2.20.Final.jar
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/projectreactor/reactor-core/3.8.9/reactor-core-3.8.9.jar (1.9 MB at 2.8 MB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/netty/netty-resolver-dns/4.2.20.Final/netty-resolver-dns-4.2.20.Final.jar
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/netty/netty-codec-http2/4.2.20.Final/netty-codec-http2-4.2.20.Final.jar (507 kB at 679 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/netty/netty-resolver-dns-native-macos/4.2.20.Final/netty-resolver-dns-native-macos-4.2.20.Final-osx-x86_64.jar
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/spring-webflux/7.0.11/spring-webflux-7.0.11.jar (1.0 MB at 1.3 MB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/netty/netty-transport-native-epoll/4.2.20.Final/netty-transport-native-epoll-4.2.20.Final-linux-x86_64.jar
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/netty/netty-codec-http3/4.2.20.Final/netty-codec-http3-4.2.20.Final.jar (232 kB at 288 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/projectreactor/netty/reactor-netty-core/1.3.9/reactor-netty-core-1.3.9.jar
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/netty/netty-resolver-dns/4.2.20.Final/netty-resolver-dns-4.2.20.Final.jar (181 kB at 222 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-reactor-netty/4.1.3/spring-boot-reactor-netty-4.1.3.jar
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/netty/netty-resolver-dns-native-macos/4.2.20.Final/netty-resolver-dns-native-macos-4.2.20.Final-osx-x86_64.jar (21 kB at 24 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/netty/netty-codec-classes-quic/4.2.20.Final/netty-codec-classes-quic-4.2.20.Final.jar
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/netty/netty-transport-native-epoll/4.2.20.Final/netty-transport-native-epoll-4.2.20.Final-linux-x86_64.jar (43 kB at 48 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/netty/netty-codec-native-quic/4.2.20.Final/netty-codec-native-quic-4.2.20.Final-linux-x86_64.jar
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-reactor-netty/4.1.3/spring-boot-reactor-netty-4.1.3.jar (44 kB at 48 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/netty/netty-codec-native-quic/4.2.20.Final/netty-codec-native-quic-4.2.20.Final-linux-aarch_64.jar
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/netty/netty-codec-http/4.2.20.Final/netty-codec-http-4.2.20.Final.jar (687 kB at 748 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/netty/netty-codec-native-quic/4.2.20.Final/netty-codec-native-quic-4.2.20.Final-osx-x86_64.jar
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/projectreactor/netty/reactor-netty-core/1.3.9/reactor-netty-core-1.3.9.jar (560 kB at 563 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/netty/netty-codec-native-quic/4.2.20.Final/netty-codec-native-quic-4.2.20.Final-osx-aarch_64.jar
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/netty/netty-codec-classes-quic/4.2.20.Final/netty-codec-classes-quic-4.2.20.Final.jar (269 kB at 264 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/netty/netty-codec-native-quic/4.2.20.Final/netty-codec-native-quic-4.2.20.Final-windows-x86_64.jar
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/netty/netty-codec-native-quic/4.2.20.Final/netty-codec-native-quic-4.2.20.Final-linux-aarch_64.jar (2.7 MB at 2.5 MB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/netty/netty-codec-dns/4.2.20.Final/netty-codec-dns-4.2.20.Final.jar
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/netty/netty-codec-native-quic/4.2.20.Final/netty-codec-native-quic-4.2.20.Final-osx-x86_64.jar (2.6 MB at 2.0 MB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/netty/netty-resolver-dns-classes-macos/4.2.20.Final/netty-resolver-dns-classes-macos-4.2.20.Final.jar
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/netty/netty-codec-dns/4.2.20.Final/netty-codec-dns-4.2.20.Final.jar (74 kB at 59 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/netty/netty-transport-classes-epoll/4.2.20.Final/netty-transport-classes-epoll-4.2.20.Final.jar
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/netty/netty-codec-native-quic/4.2.20.Final/netty-codec-native-quic-4.2.20.Final-windows-x86_64.jar (1.6 MB at 1.3 MB/s)
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/netty/netty-codec-native-quic/4.2.20.Final/netty-codec-native-quic-4.2.20.Final-linux-x86_64.jar (2.9 MB at 2.2 MB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/netty/netty-handler-proxy/4.2.20.Final/netty-handler-proxy-4.2.20.Final.jar
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-netty/4.1.3/spring-boot-netty-4.1.3.jar
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/netty/netty-codec-native-quic/4.2.20.Final/netty-codec-native-quic-4.2.20.Final-osx-aarch_64.jar (2.5 MB at 1.9 MB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/io/netty/netty-codec-socks/4.2.20.Final/netty-codec-socks-4.2.20.Final.jar
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-netty/4.1.3/spring-boot-netty-4.1.3.jar (9.8 kB at 6.8 kB/s)
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/netty/netty-resolver-dns-classes-macos/4.2.20.Final/netty-resolver-dns-classes-macos-4.2.20.Final.jar (9.8 kB at 6.8 kB/s)
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/netty/netty-handler-proxy/4.2.20.Final/netty-handler-proxy-4.2.20.Final.jar (27 kB at 19 kB/s)
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/netty/netty-codec-socks/4.2.20.Final/netty-codec-socks-4.2.20.Final.jar (133 kB at 92 kB/s)
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/io/netty/netty-transport-classes-epoll/4.2.20.Final/netty-transport-classes-epoll-4.2.20.Final.jar (160 kB at 110 kB/s)
+[INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ api-gateway ---
+[INFO] Deleting /home/nicolas/Github-repos/Repos/Modulo-Despacho/G2-Despacho-Backend/api-gateway/target
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ api-gateway ---
+[INFO] Copying 2 resources from src/main/resources to target/classes
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ api-gateway ---
+[INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 10 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ api-gateway ---
+[INFO] skip non existing resourceDirectory /home/nicolas/Github-repos/Repos/Modulo-Despacho/G2-Despacho-Backend/api-gateway/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ api-gateway ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 12 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ api-gateway ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.modulodespacho.api_gateway.ApiGatewayApplicationTests
+19:48:45.554 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.modulodespacho.api_gateway.ApiGatewayApplicationTests]: ApiGatewayApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+19:48:45.776 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.modulodespacho.api_gateway.ApiGatewayApplication for test class com.modulodespacho.api_gateway.ApiGatewayApplicationTests
+19:48:45.937 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.modulodespacho.api_gateway.ApiGatewayApplicationTests]: ApiGatewayApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+19:48:45.942 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.modulodespacho.api_gateway.ApiGatewayApplication for test class com.modulodespacho.api_gateway.ApiGatewayApplicationTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.3)
+
+2026-11-27T19:48:47.532-05:00  INFO 83781 --- [api-gateway] [           main] c.m.a.ApiGatewayApplicationTests         : Starting ApiGatewayApplicationTests using Java 21.0.13.1 with PID 83781 (started by nicolas in /home/nicolas/Github-repos/Repos/Modulo-Despacho/G2-Despacho-Backend/api-gateway)
+2026-11-27T19:48:47.535-05:00  INFO 83781 --- [api-gateway] [           main] c.m.a.ApiGatewayApplicationTests         : No active profile set, falling back to 1 default profile: "default"
+2026-11-27T19:48:49.528-05:00  INFO 83781 --- [api-gateway] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=6d17ba74-fc4e-31cc-af20-4acd8dcf045b
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/home/nicolas/.m2/repository/net/bytebuddy/byte-buddy-agent/1.18.17/byte-buddy-agent-1.18.17.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+2026-11-27T19:48:53.020-05:00  WARN 83781 --- [api-gateway] [           main] o.h.v.i.m.a.CascadingMetaDataBuilder     : HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: routes
+2026-11-27T19:48:53.192-05:00  WARN 83781 --- [api-gateway] [           main] o.h.v.i.m.a.CascadingMetaDataBuilder     : HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: filters
+2026-11-27T19:48:53.195-05:00  WARN 83781 --- [api-gateway] [           main] o.h.v.i.m.a.CascadingMetaDataBuilder     : HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: predicates
+2026-11-27T19:48:53.410-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [After]
+2026-11-27T19:48:53.410-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Before]
+2026-11-27T19:48:53.411-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Between]
+2026-11-27T19:48:53.411-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Cookie]
+2026-11-27T19:48:53.412-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Header]
+2026-11-27T19:48:53.412-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Host]
+2026-11-27T19:48:53.412-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Method]
+2026-11-27T19:48:53.412-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Path]
+2026-11-27T19:48:53.413-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Query]
+2026-11-27T19:48:53.413-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [ReadBody]
+2026-11-27T19:48:53.414-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [RemoteAddr]
+2026-11-27T19:48:53.416-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Version]
+2026-11-27T19:48:53.416-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [XForwardedRemoteAddr]
+2026-11-27T19:48:53.417-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Weight]
+2026-11-27T19:48:53.417-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [CloudFoundryRouteService]
+2026-11-27T19:48:53.935-05:00  INFO 83781 --- [api-gateway] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-11-27T19:48:54.473-05:00  INFO 83781 --- [api-gateway] [           main] o.s.boot.reactor.netty.NettyWebServer    : Netty started on port 40137 (http)
+2026-11-27T19:48:54.600-05:00  INFO 83781 --- [api-gateway] [           main] c.m.a.ApiGatewayApplicationTests         : Started ApiGatewayApplicationTests in 7.773 seconds (process running for 10.917)
+2026-11-27T19:48:55.550-05:00  INFO 83781 --- [api-gateway] [     parallel-1] c.m.a.transversal.FiltroCorrelacion      : Solicitud POST /api/v1/cotizaciones finalizada con estado 413 en 248 ms. Correlación: f64cbabf-e7f4-41f2-9cf0-57f39c8639ea CF-Ray: -
+2026-11-27T19:48:55.823-05:00  INFO 83781 --- [api-gateway] [or-http-epoll-5] c.m.a.transversal.FiltroCorrelacion      : Solicitud GET /api/v1/furgonetas finalizada con estado 200 en 101 ms. Correlación: aeed6e61-b493-463f-bbc2-86e12dba79de CF-Ray: -
+2026-11-27T19:48:55.858-05:00  INFO 83781 --- [api-gateway] [or-http-epoll-5] c.m.a.transversal.FiltroCorrelacion      : Solicitud GET /api/v1/repartidor/mi-ruta finalizada con estado 200 en 18 ms. Correlación: 5584248a-29da-4bde-896b-c3ec44ca75da CF-Ray: -
+2026-11-27T19:48:55.891-05:00  INFO 83781 --- [api-gateway] [or-http-epoll-5] c.m.a.transversal.FiltroCorrelacion      : Solicitud GET /api/v1/jornadas/jor-1 finalizada con estado 200 en 19 ms. Correlación: 0dc2eebb-eb8e-461e-a9a4-b4b2b43e53c9 CF-Ray: -
+2026-11-27T19:48:55.947-05:00  INFO 83781 --- [api-gateway] [    parallel-11] c.m.a.transversal.FiltroCorrelacion      : Solicitud GET /internal/v1/capacidad/reservas finalizada con estado 403 en 26 ms. Correlación: 06db97ac-6266-4c96-8f88-fc81dd5f2758 CF-Ray: -
+2026-11-27T19:48:55.965-05:00  INFO 83781 --- [api-gateway] [    parallel-12] c.m.a.transversal.FiltroCorrelacion      : Solicitud GET /actuator/env finalizada con estado 403 en 8 ms. Correlación: 2669e4e9-e1d7-44dd-9e0f-cd87255d05b6 CF-Ray: -
+2026-11-27T19:48:56.072-05:00  INFO 83781 --- [api-gateway] [oundedElastic-4] c.m.a.transversal.FiltroCorrelacion      : Solicitud GET /actuator/health finalizada con estado 200 en 98 ms. Correlación: 46d24451-f070-435b-9312-52ffa383eea4 CF-Ray: -
+2026-11-27T19:48:56.123-05:00  INFO 83781 --- [api-gateway] [r-http-epoll-10] c.m.a.transversal.FiltroCorrelacion      : Solicitud POST /api/v1/cotizaciones finalizada con estado 200 en 22 ms. Correlación: 35ac19fa-4b25-4a98-bbdd-882234ec1a2c CF-Ray: -
+2026-11-27T19:48:56.158-05:00  INFO 83781 --- [api-gateway] [ux-http-epoll-5] c.m.a.transversal.FiltroCorrelacion      : Solicitud OPTIONS /api/v1/jornadas/jor-1/secuencia finalizada con estado 200 en 4 ms. Correlación: ef5b115e-0220-495a-bec4-fa80486a400a CF-Ray: -
+2026-11-27T19:48:56.196-05:00  INFO 83781 --- [api-gateway] [r-http-epoll-10] c.m.a.transversal.FiltroCorrelacion      : Solicitud GET /api/v1/jornadas/jor-1/ruta finalizada con estado 200 en 15 ms. Correlación: 35eb24d2-1975-4eeb-98cf-869772cccf18 CF-Ray: -
+2026-11-27T19:48:56.222-05:00  INFO 83781 --- [api-gateway] [r-http-epoll-10] c.m.a.transversal.FiltroCorrelacion      : Solicitud PUT /api/v1/jornadas/jor-1/secuencia finalizada con estado 200 en 14 ms. Correlación: 5d5192f9-cc55-4201-9a4e-fecf90245760 CF-Ray: -
+2026-11-27T19:48:56.248-05:00  INFO 83781 --- [api-gateway] [ux-http-epoll-7] c.m.a.transversal.FiltroCorrelacion      : Solicitud OPTIONS /api/v1/cotizaciones finalizada con estado 403 en 2 ms. Correlación: cce8944e-8889-45ea-bd38-7beaa69e3d03 CF-Ray: -
+2026-11-27T19:48:56.273-05:00  INFO 83781 --- [api-gateway] [ux-http-epoll-7] c.m.a.transversal.FiltroCorrelacion      : Solicitud OPTIONS /api/v1/cotizaciones finalizada con estado 200 en 2 ms. Correlación: 871f6bfb-c2fd-4d72-8dd7-ec0a4a78691a CF-Ray: -
+2026-11-27T19:48:56.308-05:00  WARN 83781 --- [api-gateway] [     parallel-7] c.m.a.seguridad.ConfiguracionSeguridad   : Autenticación rechazada en Gateway. ruta=/api/v1/cotizaciones estado=401 correlacion=98cda67e-9731-42d7-94f1-bf5ae480c1df etapa=validacion_jwt motivo=token_ausente
+2026-11-27T19:48:56.310-05:00  INFO 83781 --- [api-gateway] [     parallel-7] c.m.a.transversal.FiltroCorrelacion      : Solicitud POST /api/v1/cotizaciones finalizada con estado 401 en 9 ms. Correlación: 98cda67e-9731-42d7-94f1-bf5ae480c1df CF-Ray: -
+2026-11-27T19:48:56.326-05:00  WARN 83781 --- [api-gateway] [ux-http-epoll-7] c.m.a.seguridad.ConfiguracionSeguridad   : Autenticación rechazada en Gateway. ruta=/api/v1/cotizaciones estado=401 correlacion=35ac19fa-4b25-4a98-bbdd-882234ec1a2c etapa=validacion_jwt motivo=token_no_aceptado
+2026-11-27T19:48:56.328-05:00  INFO 83781 --- [api-gateway] [ux-http-epoll-7] c.m.a.transversal.FiltroCorrelacion      : Solicitud POST /api/v1/cotizaciones finalizada con estado 401 en 7 ms. Correlación: 35ac19fa-4b25-4a98-bbdd-882234ec1a2c CF-Ray: 0123456789abcdef-LIM
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 11.26 s -- in com.modulodespacho.api_gateway.ApiGatewayApplicationTests
+[INFO] Running com.modulodespacho.api_gateway.ArranqueSeguridadGatewayTests
+2026-11-27T19:48:56.444-05:00  INFO 83781 --- [api-gateway] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.modulodespacho.api_gateway.ArranqueSeguridadGatewayTests]: ArranqueSeguridadGatewayTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-27T19:48:56.447-05:00  INFO 83781 --- [api-gateway] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.modulodespacho.api_gateway.ApiGatewayApplication for test class com.modulodespacho.api_gateway.ArranqueSeguridadGatewayTests
+2026-11-27T19:48:56.451-05:00  INFO 83781 --- [api-gateway] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.modulodespacho.api_gateway.ArranqueSeguridadGatewayTests]: ArranqueSeguridadGatewayTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-27T19:48:56.452-05:00  INFO 83781 --- [api-gateway] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.modulodespacho.api_gateway.ApiGatewayApplication for test class com.modulodespacho.api_gateway.ArranqueSeguridadGatewayTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.3)
+
+2026-11-27T19:48:56.615-05:00  INFO 83781 --- [api-gateway] [           main] c.m.a.ArranqueSeguridadGatewayTests      : Starting ArranqueSeguridadGatewayTests using Java 21.0.13.1 with PID 83781 (started by nicolas in /home/nicolas/Github-repos/Repos/Modulo-Despacho/G2-Despacho-Backend/api-gateway)
+2026-11-27T19:48:56.615-05:00  INFO 83781 --- [api-gateway] [           main] c.m.a.ArranqueSeguridadGatewayTests      : No active profile set, falling back to 1 default profile: "default"
+2026-11-27T19:48:57.298-05:00  INFO 83781 --- [api-gateway] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=6d17ba74-fc4e-31cc-af20-4acd8dcf045b
+2026-11-27T19:48:57.657-05:00  WARN 83781 --- [api-gateway] [           main] o.h.v.i.m.a.CascadingMetaDataBuilder     : HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: routes
+2026-11-27T19:48:57.696-05:00  WARN 83781 --- [api-gateway] [           main] o.h.v.i.m.a.CascadingMetaDataBuilder     : HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: filters
+2026-11-27T19:48:57.697-05:00  WARN 83781 --- [api-gateway] [           main] o.h.v.i.m.a.CascadingMetaDataBuilder     : HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: predicates
+2026-11-27T19:48:57.745-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [After]
+2026-11-27T19:48:57.746-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Before]
+2026-11-27T19:48:57.746-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Between]
+2026-11-27T19:48:57.746-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Cookie]
+2026-11-27T19:48:57.746-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Header]
+2026-11-27T19:48:57.746-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Host]
+2026-11-27T19:48:57.747-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Method]
+2026-11-27T19:48:57.747-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Path]
+2026-11-27T19:48:57.747-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Query]
+2026-11-27T19:48:57.747-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [ReadBody]
+2026-11-27T19:48:57.747-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [RemoteAddr]
+2026-11-27T19:48:57.747-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Version]
+2026-11-27T19:48:57.747-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [XForwardedRemoteAddr]
+2026-11-27T19:48:57.748-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Weight]
+2026-11-27T19:48:57.748-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [CloudFoundryRouteService]
+2026-11-27T19:48:57.883-05:00  INFO 83781 --- [api-gateway] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-11-27T19:48:57.981-05:00  INFO 83781 --- [api-gateway] [           main] o.s.boot.reactor.netty.NettyWebServer    : Netty started on port 38725 (http)
+2026-11-27T19:48:58.017-05:00  INFO 83781 --- [api-gateway] [           main] c.m.a.ArranqueSeguridadGatewayTests      : Started ArranqueSeguridadGatewayTests in 1.552 seconds (process running for 14.334)
+2026-11-27T19:48:58.051-05:00  INFO 83781 --- [api-gateway] [oundedElastic-3] c.m.a.transversal.FiltroCorrelacion      : Solicitud GET /actuator/health finalizada con estado 200 en 16 ms. Correlación: 5d8e9565-bf73-4996-901d-49c562cb0d29 CF-Ray: -
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.622 s -- in com.modulodespacho.api_gateway.ArranqueSeguridadGatewayTests
+[INFO] Running com.modulodespacho.api_gateway.ModoDemoGatewayTests
+2026-11-27T19:48:58.069-05:00  INFO 83781 --- [api-gateway] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.modulodespacho.api_gateway.ModoDemoGatewayTests]: ModoDemoGatewayTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-27T19:48:58.072-05:00  INFO 83781 --- [api-gateway] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.modulodespacho.api_gateway.ApiGatewayApplication for test class com.modulodespacho.api_gateway.ModoDemoGatewayTests
+2026-11-27T19:48:58.073-05:00  INFO 83781 --- [api-gateway] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.modulodespacho.api_gateway.ModoDemoGatewayTests]: ModoDemoGatewayTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-27T19:48:58.075-05:00  INFO 83781 --- [api-gateway] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.modulodespacho.api_gateway.ApiGatewayApplication for test class com.modulodespacho.api_gateway.ModoDemoGatewayTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.3)
+
+2026-11-27T19:48:58.179-05:00  INFO 83781 --- [api-gateway] [           main] c.m.api_gateway.ModoDemoGatewayTests     : Starting ModoDemoGatewayTests using Java 21.0.13.1 with PID 83781 (started by nicolas in /home/nicolas/Github-repos/Repos/Modulo-Despacho/G2-Despacho-Backend/api-gateway)
+2026-11-27T19:48:58.180-05:00  INFO 83781 --- [api-gateway] [           main] c.m.api_gateway.ModoDemoGatewayTests     : The following 1 profile is active: "render"
+2026-11-27T19:48:58.608-05:00  INFO 83781 --- [api-gateway] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=fc5cf455-30d3-360a-b4dd-b5072c693f5b
+2026-11-27T19:48:58.809-05:00  WARN 83781 --- [api-gateway] [           main] o.h.v.i.m.a.CascadingMetaDataBuilder     : HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: routes
+2026-11-27T19:48:58.837-05:00  WARN 83781 --- [api-gateway] [           main] o.h.v.i.m.a.CascadingMetaDataBuilder     : HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: filters
+2026-11-27T19:48:58.838-05:00  WARN 83781 --- [api-gateway] [           main] o.h.v.i.m.a.CascadingMetaDataBuilder     : HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: predicates
+2026-11-27T19:48:58.876-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [After]
+2026-11-27T19:48:58.876-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Before]
+2026-11-27T19:48:58.877-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Between]
+2026-11-27T19:48:58.877-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Cookie]
+2026-11-27T19:48:58.877-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Header]
+2026-11-27T19:48:58.877-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Host]
+2026-11-27T19:48:58.877-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Method]
+2026-11-27T19:48:58.877-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Path]
+2026-11-27T19:48:58.877-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Query]
+2026-11-27T19:48:58.878-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [ReadBody]
+2026-11-27T19:48:58.878-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [RemoteAddr]
+2026-11-27T19:48:58.878-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Version]
+2026-11-27T19:48:58.878-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [XForwardedRemoteAddr]
+2026-11-27T19:48:58.878-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Weight]
+2026-11-27T19:48:58.878-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [CloudFoundryRouteService]
+2026-11-27T19:48:59.000-05:00  INFO 83781 --- [api-gateway] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-11-27T19:48:59.105-05:00  INFO 83781 --- [api-gateway] [           main] o.s.boot.reactor.netty.NettyWebServer    : Netty started on port 44165 (http)
+2026-11-27T19:48:59.140-05:00  INFO 83781 --- [api-gateway] [           main] c.m.api_gateway.ModoDemoGatewayTests     : Started ModoDemoGatewayTests in 1.031 seconds (process running for 15.457)
+2026-11-27T19:48:59.160-05:00  INFO 83781 --- [api-gateway] [ux-http-epoll-2] c.m.a.transversal.FiltroCorrelacion      : Solicitud OPTIONS /api/v1/zonas finalizada con estado 200 en 3 ms. Correlación: 840448b9-a48b-4763-af40-c3e5e5419a87 CF-Ray: -
+2026-11-27T19:48:59.170-05:00  INFO 83781 --- [api-gateway] [ux-http-epoll-2] c.m.a.transversal.FiltroCorrelacion      : Solicitud OPTIONS /api/v1/zonas finalizada con estado 403 en 1 ms. Correlación: 6513ea0a-361e-4531-b8ec-72ce8ff6f0e0 CF-Ray: -
+2026-11-27T19:48:59.185-05:00  WARN 83781 --- [api-gateway] [     parallel-9] c.m.a.seguridad.ConfiguracionSeguridad   : Autenticación rechazada en Gateway. ruta=/actuator/beans estado=401 correlacion=c3bbd1eb-984d-4668-8cb8-7d34c06b9510 etapa=validacion_jwt motivo=token_ausente
+2026-11-27T19:48:59.191-05:00  INFO 83781 --- [api-gateway] [     parallel-9] c.m.a.transversal.FiltroCorrelacion      : Solicitud GET /actuator/beans finalizada con estado 401 en 12 ms. Correlación: c3bbd1eb-984d-4668-8cb8-7d34c06b9510 CF-Ray: -
+2026-11-27T19:48:59.204-05:00  WARN 83781 --- [api-gateway] [    parallel-10] c.m.a.seguridad.ConfiguracionSeguridad   : Autenticación rechazada en Gateway. ruta=/internal/v1/operacion/consulta-incidencias estado=401 correlacion=5e5afbd3-cb30-4675-8065-ab026dcee830 etapa=validacion_jwt motivo=token_ausente
+2026-11-27T19:48:59.205-05:00  INFO 83781 --- [api-gateway] [    parallel-10] c.m.a.transversal.FiltroCorrelacion      : Solicitud POST /internal/v1/operacion/consulta-incidencias finalizada con estado 401 en 4 ms. Correlación: 5e5afbd3-cb30-4675-8065-ab026dcee830 CF-Ray: -
+2026-11-27T19:48:59.304-05:00  INFO 83781 --- [api-gateway] [r-http-epoll-16] c.m.a.transversal.FiltroCorrelacion      : Solicitud GET /api/v1/zonas finalizada con estado 200 en 74 ms. Correlación: f7946cc8-8cf0-471c-aa7d-23b5d21a9e44 CF-Ray: -
+2026-11-27T19:48:59.367-05:00  INFO 83781 --- [api-gateway] [r-http-epoll-16] c.m.a.transversal.FiltroCorrelacion      : Solicitud GET /api/v1/distritos finalizada con estado 200 en 54 ms. Correlación: 95ff79cd-407d-408d-a730-43e40b78ec3b CF-Ray: -
+2026-11-27T19:48:59.429-05:00  INFO 83781 --- [api-gateway] [r-http-epoll-16] c.m.a.transversal.FiltroCorrelacion      : Solicitud GET /api/v1/repartidores finalizada con estado 200 en 52 ms. Correlación: 34dbb46a-0206-4045-b662-fad6f63add63 CF-Ray: -
+2026-11-27T19:48:59.508-05:00  INFO 83781 --- [api-gateway] [r-http-epoll-16] c.m.a.transversal.FiltroCorrelacion      : Solicitud GET /api/v1/zonas finalizada con estado 200 en 52 ms. Correlación: b6040eb0-a880-42bd-88a1-f080832c77d7 CF-Ray: -
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.451 s -- in com.modulodespacho.api_gateway.ModoDemoGatewayTests
+[INFO] Running com.modulodespacho.api_gateway.RutaFallidosGatewayTests
+2026-11-27T19:48:59.524-05:00  INFO 83781 --- [api-gateway] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.modulodespacho.api_gateway.RutaFallidosGatewayTests]: RutaFallidosGatewayTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-27T19:48:59.528-05:00  INFO 83781 --- [api-gateway] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.modulodespacho.api_gateway.ApiGatewayApplication for test class com.modulodespacho.api_gateway.RutaFallidosGatewayTests
+2026-11-27T19:48:59.530-05:00  INFO 83781 --- [api-gateway] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.modulodespacho.api_gateway.RutaFallidosGatewayTests]: RutaFallidosGatewayTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-27T19:48:59.531-05:00  INFO 83781 --- [api-gateway] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.modulodespacho.api_gateway.ApiGatewayApplication for test class com.modulodespacho.api_gateway.RutaFallidosGatewayTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.3)
+
+2026-11-27T19:48:59.600-05:00  INFO 83781 --- [api-gateway] [           main] c.m.a.RutaFallidosGatewayTests           : Starting RutaFallidosGatewayTests using Java 21.0.13.1 with PID 83781 (started by nicolas in /home/nicolas/Github-repos/Repos/Modulo-Despacho/G2-Despacho-Backend/api-gateway)
+2026-11-27T19:48:59.601-05:00  INFO 83781 --- [api-gateway] [           main] c.m.a.RutaFallidosGatewayTests           : No active profile set, falling back to 1 default profile: "default"
+2026-11-27T19:48:59.947-05:00  INFO 83781 --- [api-gateway] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=6d17ba74-fc4e-31cc-af20-4acd8dcf045b
+2026-11-27T19:49:00.145-05:00  WARN 83781 --- [api-gateway] [           main] o.h.v.i.m.a.CascadingMetaDataBuilder     : HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: routes
+2026-11-27T19:49:00.167-05:00  WARN 83781 --- [api-gateway] [           main] o.h.v.i.m.a.CascadingMetaDataBuilder     : HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: filters
+2026-11-27T19:49:00.168-05:00  WARN 83781 --- [api-gateway] [           main] o.h.v.i.m.a.CascadingMetaDataBuilder     : HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: predicates
+2026-11-27T19:49:00.211-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [After]
+2026-11-27T19:49:00.212-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Before]
+2026-11-27T19:49:00.212-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Between]
+2026-11-27T19:49:00.212-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Cookie]
+2026-11-27T19:49:00.213-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Header]
+2026-11-27T19:49:00.213-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Host]
+2026-11-27T19:49:00.214-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Method]
+2026-11-27T19:49:00.214-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Path]
+2026-11-27T19:49:00.214-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Query]
+2026-11-27T19:49:00.214-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [ReadBody]
+2026-11-27T19:49:00.214-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [RemoteAddr]
+2026-11-27T19:49:00.215-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Version]
+2026-11-27T19:49:00.215-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [XForwardedRemoteAddr]
+2026-11-27T19:49:00.215-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Weight]
+2026-11-27T19:49:00.215-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [CloudFoundryRouteService]
+2026-11-27T19:49:00.337-05:00  INFO 83781 --- [api-gateway] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-11-27T19:49:00.476-05:00  INFO 83781 --- [api-gateway] [           main] o.s.boot.reactor.netty.NettyWebServer    : Netty started on port 36721 (http)
+2026-11-27T19:49:00.524-05:00  INFO 83781 --- [api-gateway] [           main] c.m.a.RutaFallidosGatewayTests           : Started RutaFallidosGatewayTests in 0.98 seconds (process running for 16.841)
+2026-11-27T19:49:00.559-05:00  INFO 83781 --- [api-gateway] [or-http-epoll-4] c.m.a.transversal.FiltroCorrelacion      : Solicitud GET /api/v1/despachos/fallidos finalizada con estado 200 en 15 ms. Correlación: 4deaa02e-eebb-4b16-bf0c-0cbef536ceaa CF-Ray: -
+2026-11-27T19:49:00.619-05:00  INFO 83781 --- [api-gateway] [or-http-epoll-4] c.m.a.transversal.FiltroCorrelacion      : Solicitud GET /api/v1/catalogos/motivos-fallo finalizada con estado 200 en 52 ms. Correlación: 3c4ba9e5-8242-43ae-95a9-b6df16cbec6d CF-Ray: -
+2026-11-27T19:49:00.635-05:00  WARN 83781 --- [api-gateway] [    parallel-13] c.m.a.seguridad.ConfiguracionSeguridad   : Autenticación rechazada en Gateway. ruta=/api/v1/despachos/fallidos estado=401 correlacion=a60e5314-62d4-46ba-ba07-617e580c2f12 etapa=validacion_jwt motivo=token_ausente
+2026-11-27T19:49:00.640-05:00  INFO 83781 --- [api-gateway] [    parallel-13] c.m.a.transversal.FiltroCorrelacion      : Solicitud GET /api/v1/despachos/fallidos finalizada con estado 401 en 8 ms. Correlación: a60e5314-62d4-46ba-ba07-617e580c2f12 CF-Ray: -
+2026-11-27T19:49:00.649-05:00  INFO 83781 --- [api-gateway] [    parallel-14] c.m.a.transversal.FiltroCorrelacion      : Solicitud POST /internal/v1/operacion/consulta-incidencias finalizada con estado 403 en 4 ms. Correlación: ab40063d-ab7d-425a-a8ae-96caf40a2de3 CF-Ray: -
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.136 s -- in com.modulodespacho.api_gateway.RutaFallidosGatewayTests
+[INFO] Running com.modulodespacho.api_gateway.RutaFlotaGatewayTests
+2026-11-27T19:49:00.662-05:00  INFO 83781 --- [api-gateway] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.modulodespacho.api_gateway.RutaFlotaGatewayTests]: RutaFlotaGatewayTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-27T19:49:00.664-05:00  INFO 83781 --- [api-gateway] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.modulodespacho.api_gateway.ApiGatewayApplication for test class com.modulodespacho.api_gateway.RutaFlotaGatewayTests
+2026-11-27T19:49:00.666-05:00  INFO 83781 --- [api-gateway] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.modulodespacho.api_gateway.RutaFlotaGatewayTests]: RutaFlotaGatewayTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-27T19:49:00.667-05:00  INFO 83781 --- [api-gateway] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.modulodespacho.api_gateway.ApiGatewayApplication for test class com.modulodespacho.api_gateway.RutaFlotaGatewayTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.3)
+
+2026-11-27T19:49:00.724-05:00  INFO 83781 --- [api-gateway] [           main] c.m.api_gateway.RutaFlotaGatewayTests    : Starting RutaFlotaGatewayTests using Java 21.0.13.1 with PID 83781 (started by nicolas in /home/nicolas/Github-repos/Repos/Modulo-Despacho/G2-Despacho-Backend/api-gateway)
+2026-11-27T19:49:00.724-05:00  INFO 83781 --- [api-gateway] [           main] c.m.api_gateway.RutaFlotaGatewayTests    : The following 1 profile is active: "render"
+2026-11-27T19:49:01.018-05:00  INFO 83781 --- [api-gateway] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=6d17ba74-fc4e-31cc-af20-4acd8dcf045b
+2026-11-27T19:49:01.191-05:00  WARN 83781 --- [api-gateway] [           main] o.h.v.i.m.a.CascadingMetaDataBuilder     : HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: routes
+2026-11-27T19:49:01.208-05:00  WARN 83781 --- [api-gateway] [           main] o.h.v.i.m.a.CascadingMetaDataBuilder     : HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: filters
+2026-11-27T19:49:01.209-05:00  WARN 83781 --- [api-gateway] [           main] o.h.v.i.m.a.CascadingMetaDataBuilder     : HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: predicates
+2026-11-27T19:49:01.238-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [After]
+2026-11-27T19:49:01.239-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Before]
+2026-11-27T19:49:01.239-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Between]
+2026-11-27T19:49:01.239-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Cookie]
+2026-11-27T19:49:01.239-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Header]
+2026-11-27T19:49:01.239-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Host]
+2026-11-27T19:49:01.239-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Method]
+2026-11-27T19:49:01.239-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Path]
+2026-11-27T19:49:01.239-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Query]
+2026-11-27T19:49:01.239-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [ReadBody]
+2026-11-27T19:49:01.240-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [RemoteAddr]
+2026-11-27T19:49:01.240-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Version]
+2026-11-27T19:49:01.240-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [XForwardedRemoteAddr]
+2026-11-27T19:49:01.240-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Weight]
+2026-11-27T19:49:01.240-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [CloudFoundryRouteService]
+2026-11-27T19:49:01.326-05:00  INFO 83781 --- [api-gateway] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-11-27T19:49:01.401-05:00  INFO 83781 --- [api-gateway] [           main] o.s.boot.reactor.netty.NettyWebServer    : Netty started on port 46731 (http)
+2026-11-27T19:49:01.427-05:00  INFO 83781 --- [api-gateway] [           main] c.m.api_gateway.RutaFlotaGatewayTests    : Started RutaFlotaGatewayTests in 0.751 seconds (process running for 17.744)
+2026-11-27T19:49:01.457-05:00  INFO 83781 --- [api-gateway] [or-http-epoll-6] c.m.a.transversal.FiltroCorrelacion      : Solicitud GET /api/v1/flota/monitoreo finalizada con estado 200 en 17 ms. Correlación: 9a6b97db-9965-4288-b618-2d60d9b9cede CF-Ray: -
+2026-11-27T19:49:01.514-05:00  INFO 83781 --- [api-gateway] [or-http-epoll-6] c.m.a.transversal.FiltroCorrelacion      : Solicitud GET /api/v1/repartidores/disponibles finalizada con estado 200 en 50 ms. Correlación: dec1d8d8-deb3-4965-a2c7-a1aa8c4ccfd0 CF-Ray: -
+2026-11-27T19:49:01.572-05:00  INFO 83781 --- [api-gateway] [or-http-epoll-6] c.m.a.transversal.FiltroCorrelacion      : Solicitud GET /api/v1/jornadas/jornada-prueba finalizada con estado 200 en 49 ms. Correlación: e37ed464-fb3e-42d7-a5b3-e8d7970f14dd CF-Ray: -
+2026-11-27T19:49:01.631-05:00  INFO 83781 --- [api-gateway] [or-http-epoll-6] c.m.a.transversal.FiltroCorrelacion      : Solicitud GET /api/v1/repartidor/jornada finalizada con estado 200 en 50 ms. Correlación: 40e106b2-46f7-41ce-a888-dc011941a3dc CF-Ray: -
+2026-11-27T19:49:01.692-05:00  INFO 83781 --- [api-gateway] [or-http-epoll-6] c.m.a.transversal.FiltroCorrelacion      : Solicitud POST /api/v1/jornadas finalizada con estado 200 en 52 ms. Correlación: b1eea4cc-1ba1-48a9-9534-380ae3ee6016 CF-Ray: -
+2026-11-27T19:49:01.708-05:00  INFO 83781 --- [api-gateway] [    parallel-14] c.m.a.transversal.FiltroCorrelacion      : Solicitud POST /internal/v1/capacidad/reservas finalizada con estado 403 en 8 ms. Correlación: 04531388-58bc-46e0-a786-3ad6a2195dc7 CF-Ray: -
+2026-11-27T19:49:01.724-05:00  INFO 83781 --- [api-gateway] [ux-http-epoll-7] c.m.a.transversal.FiltroCorrelacion      : Solicitud OPTIONS /api/v1/repartidores finalizada con estado 200 en 1 ms. Correlación: e6279a43-21b9-47ff-90ef-e567ce9d94ad CF-Ray: -
+2026-11-27T19:49:01.731-05:00  INFO 83781 --- [api-gateway] [ux-http-epoll-7] c.m.a.transversal.FiltroCorrelacion      : Solicitud OPTIONS /api/v1/repartidores finalizada con estado 200 en 1 ms. Correlación: 35afe227-4323-4228-ab7a-560db934f215 CF-Ray: -
+2026-11-27T19:49:01.738-05:00  INFO 83781 --- [api-gateway] [ux-http-epoll-7] c.m.a.transversal.FiltroCorrelacion      : Solicitud OPTIONS /api/v1/repartidores finalizada con estado 403 en 1 ms. Correlación: 9bff70a5-3bee-4deb-851d-abb76a415058 CF-Ray: -
+2026-11-27T19:49:01.752-05:00  INFO 83781 --- [api-gateway] [or-http-epoll-6] c.m.a.transversal.FiltroCorrelacion      : Solicitud GET /api/v1/repartidores finalizada con estado 200 en 8 ms. Correlación: c64e9be7-9bb2-4376-b191-3248e50364a5 CF-Ray: -
+2026-11-27T19:49:01.807-05:00  INFO 83781 --- [api-gateway] [or-http-epoll-6] c.m.a.transversal.FiltroCorrelacion      : Solicitud POST /api/v1/furgonetas/identificador/estado finalizada con estado 200 en 49 ms. Correlación: dc4273ce-cd56-4fef-a642-6b72c38e69c3 CF-Ray: -
+2026-11-27T19:49:01.862-05:00  INFO 83781 --- [api-gateway] [or-http-epoll-6] c.m.a.transversal.FiltroCorrelacion      : Solicitud PUT /api/v1/furgonetas/identificador/estado finalizada con estado 200 en 48 ms. Correlación: a9aad883-bda7-427e-ae09-8d67932470e3 CF-Ray: -
+2026-11-27T19:49:01.914-05:00  INFO 83781 --- [api-gateway] [or-http-epoll-6] c.m.a.transversal.FiltroCorrelacion      : Solicitud PATCH /api/v1/furgonetas/identificador/estado finalizada con estado 200 en 47 ms. Correlación: bd8b0fbc-3459-4490-8600-8baf70cb3afd CF-Ray: -
+2026-11-27T19:49:01.932-05:00  WARN 83781 --- [api-gateway] [    parallel-11] c.m.a.seguridad.ConfiguracionSeguridad   : Autenticación rechazada en Gateway. ruta=/api/v1/repartidores estado=401 correlacion=83cd11f9-d9f7-4511-b8e4-629ee61cfc12 etapa=validacion_jwt motivo=token_ausente
+2026-11-27T19:49:01.933-05:00  INFO 83781 --- [api-gateway] [    parallel-11] c.m.a.transversal.FiltroCorrelacion      : Solicitud GET /api/v1/repartidores finalizada con estado 401 en 3 ms. Correlación: 83cd11f9-d9f7-4511-b8e4-629ee61cfc12 CF-Ray: -
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.277 s -- in com.modulodespacho.api_gateway.RutaFlotaGatewayTests
+[INFO] Running com.modulodespacho.api_gateway.RutasProgramacionRenderTests
+2026-11-27T19:49:01.939-05:00  INFO 83781 --- [api-gateway] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.modulodespacho.api_gateway.RutasProgramacionRenderTests]: RutasProgramacionRenderTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-27T19:49:01.940-05:00  INFO 83781 --- [api-gateway] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.modulodespacho.api_gateway.ApiGatewayApplication for test class com.modulodespacho.api_gateway.RutasProgramacionRenderTests
+2026-11-27T19:49:01.941-05:00  INFO 83781 --- [api-gateway] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.modulodespacho.api_gateway.RutasProgramacionRenderTests]: RutasProgramacionRenderTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-27T19:49:01.941-05:00  INFO 83781 --- [api-gateway] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.modulodespacho.api_gateway.ApiGatewayApplication for test class com.modulodespacho.api_gateway.RutasProgramacionRenderTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.3)
+
+2026-11-27T19:49:01.971-05:00  INFO 83781 --- [api-gateway] [           main] c.m.a.RutasProgramacionRenderTests       : Starting RutasProgramacionRenderTests using Java 21.0.13.1 with PID 83781 (started by nicolas in /home/nicolas/Github-repos/Repos/Modulo-Despacho/G2-Despacho-Backend/api-gateway)
+2026-11-27T19:49:01.971-05:00  INFO 83781 --- [api-gateway] [           main] c.m.a.RutasProgramacionRenderTests       : The following 1 profile is active: "render"
+2026-11-27T19:49:02.238-05:00  INFO 83781 --- [api-gateway] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=6d17ba74-fc4e-31cc-af20-4acd8dcf045b
+2026-11-27T19:49:02.401-05:00  WARN 83781 --- [api-gateway] [           main] o.h.v.i.m.a.CascadingMetaDataBuilder     : HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: routes
+2026-11-27T19:49:02.417-05:00  WARN 83781 --- [api-gateway] [           main] o.h.v.i.m.a.CascadingMetaDataBuilder     : HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: filters
+2026-11-27T19:49:02.418-05:00  WARN 83781 --- [api-gateway] [           main] o.h.v.i.m.a.CascadingMetaDataBuilder     : HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: predicates
+2026-11-27T19:49:02.452-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [After]
+2026-11-27T19:49:02.452-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Before]
+2026-11-27T19:49:02.453-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Between]
+2026-11-27T19:49:02.453-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Cookie]
+2026-11-27T19:49:02.453-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Header]
+2026-11-27T19:49:02.453-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Host]
+2026-11-27T19:49:02.453-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Method]
+2026-11-27T19:49:02.453-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Path]
+2026-11-27T19:49:02.453-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Query]
+2026-11-27T19:49:02.453-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [ReadBody]
+2026-11-27T19:49:02.453-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [RemoteAddr]
+2026-11-27T19:49:02.453-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Version]
+2026-11-27T19:49:02.453-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [XForwardedRemoteAddr]
+2026-11-27T19:49:02.453-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Weight]
+2026-11-27T19:49:02.453-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [CloudFoundryRouteService]
+2026-11-27T19:49:02.540-05:00  INFO 83781 --- [api-gateway] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-11-27T19:49:02.610-05:00  INFO 83781 --- [api-gateway] [           main] o.s.boot.reactor.netty.NettyWebServer    : Netty started on port 44235 (http)
+2026-11-27T19:49:02.632-05:00  INFO 83781 --- [api-gateway] [           main] c.m.a.RutasProgramacionRenderTests       : Started RutasProgramacionRenderTests in 0.686 seconds (process running for 18.949)
+2026-11-27T19:49:02.646-05:00  INFO 83781 --- [api-gateway] [ux-http-epoll-2] c.m.a.transversal.FiltroCorrelacion      : Solicitud OPTIONS /api/v1/jornadas/jornada/secuencia finalizada con estado 200 en 2 ms. Correlación: 001b9c6a-c9c8-4dcc-b87e-ef0cfb41be1e CF-Ray: -
+2026-11-27T19:49:02.670-05:00  INFO 83781 --- [api-gateway] [or-http-epoll-1] c.m.a.transversal.FiltroCorrelacion      : Solicitud GET /api/v1/jornadas/jornada/ruta finalizada con estado 200 en 17 ms. Correlación: 5db5b16d-d456-4cfd-884c-2ecf1f46ee63 CF-Ray: -
+2026-11-27T19:49:02.741-05:00  INFO 83781 --- [api-gateway] [or-http-epoll-1] c.m.a.transversal.FiltroCorrelacion      : Solicitud PUT /api/v1/jornadas/jornada/secuencia finalizada con estado 200 en 51 ms. Correlación: 4d03d263-c26c-4321-9faf-2900c2015ced CF-Ray: -
+2026-11-27T19:49:02.799-05:00  INFO 83781 --- [api-gateway] [or-http-epoll-1] c.m.a.transversal.FiltroCorrelacion      : Solicitud POST /api/v1/despachos/despacho/reasignacion finalizada con estado 200 en 50 ms. Correlación: 7d7e0608-e463-40b4-a9a7-3f0977c23324 CF-Ray: -
+2026-11-27T19:49:02.819-05:00  INFO 83781 --- [api-gateway] [or-http-epoll-4] c.m.a.transversal.FiltroCorrelacion      : Solicitud GET /api/v1/jornadas/jornada finalizada con estado 200 en 12 ms. Correlación: 3b915e75-5f41-4278-891b-3ab120515c0f CF-Ray: -
+2026-11-27T19:49:02.829-05:00  WARN 83781 --- [api-gateway] [     parallel-8] c.m.a.seguridad.ConfiguracionSeguridad   : Autenticación rechazada en Gateway. ruta=/api/v1/jornadas/jornada/ruta estado=401 correlacion=5b29d1fa-b9ff-40d1-a246-38d687c1ef1c etapa=validacion_jwt motivo=token_ausente
+2026-11-27T19:49:02.832-05:00  INFO 83781 --- [api-gateway] [     parallel-8] c.m.a.transversal.FiltroCorrelacion      : Solicitud GET /api/v1/jornadas/jornada/ruta finalizada con estado 401 en 7 ms. Correlación: 5b29d1fa-b9ff-40d1-a246-38d687c1ef1c CF-Ray: -
+2026-11-27T19:49:02.840-05:00  WARN 83781 --- [api-gateway] [     parallel-9] c.m.a.seguridad.ConfiguracionSeguridad   : Autenticación rechazada en Gateway. ruta=/api/v1/jornadas/jornada/secuencia estado=401 correlacion=3e9d53e4-924a-49dc-aa47-041c3e0bc96e etapa=validacion_jwt motivo=token_ausente
+2026-11-27T19:49:02.841-05:00  INFO 83781 --- [api-gateway] [     parallel-9] c.m.a.transversal.FiltroCorrelacion      : Solicitud PUT /api/v1/jornadas/jornada/secuencia finalizada con estado 401 en 4 ms. Correlación: 3e9d53e4-924a-49dc-aa47-041c3e0bc96e CF-Ray: -
+2026-11-27T19:49:02.849-05:00  INFO 83781 --- [api-gateway] [    parallel-10] c.m.a.transversal.FiltroCorrelacion      : Solicitud POST /internal/v1/capacidad/transferencias finalizada con estado 403 en 3 ms. Correlación: 7e65f253-a2c7-460e-9fe3-e9b235214ece CF-Ray: -
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.918 s -- in com.modulodespacho.api_gateway.RutasProgramacionRenderTests
+[INFO] Running com.modulodespacho.api_gateway.RutasSesionRenderTests
+2026-11-27T19:49:02.859-05:00  INFO 83781 --- [api-gateway] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.modulodespacho.api_gateway.RutasSesionRenderTests]: RutasSesionRenderTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-27T19:49:02.861-05:00  INFO 83781 --- [api-gateway] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.modulodespacho.api_gateway.ApiGatewayApplication for test class com.modulodespacho.api_gateway.RutasSesionRenderTests
+2026-11-27T19:49:02.862-05:00  INFO 83781 --- [api-gateway] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.modulodespacho.api_gateway.RutasSesionRenderTests]: RutasSesionRenderTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-27T19:49:02.864-05:00  INFO 83781 --- [api-gateway] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.modulodespacho.api_gateway.ApiGatewayApplication for test class com.modulodespacho.api_gateway.RutasSesionRenderTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.3)
+
+2026-11-27T19:49:02.936-05:00  INFO 83781 --- [api-gateway] [           main] c.m.api_gateway.RutasSesionRenderTests   : Starting RutasSesionRenderTests using Java 21.0.13.1 with PID 83781 (started by nicolas in /home/nicolas/Github-repos/Repos/Modulo-Despacho/G2-Despacho-Backend/api-gateway)
+2026-11-27T19:49:02.936-05:00  INFO 83781 --- [api-gateway] [           main] c.m.api_gateway.RutasSesionRenderTests   : The following 1 profile is active: "render"
+2026-11-27T19:49:03.221-05:00  INFO 83781 --- [api-gateway] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=6d17ba74-fc4e-31cc-af20-4acd8dcf045b
+2026-11-27T19:49:03.379-05:00  WARN 83781 --- [api-gateway] [           main] o.h.v.i.m.a.CascadingMetaDataBuilder     : HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: routes
+2026-11-27T19:49:03.394-05:00  WARN 83781 --- [api-gateway] [           main] o.h.v.i.m.a.CascadingMetaDataBuilder     : HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: filters
+2026-11-27T19:49:03.395-05:00  WARN 83781 --- [api-gateway] [           main] o.h.v.i.m.a.CascadingMetaDataBuilder     : HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: predicates
+2026-11-27T19:49:03.421-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [After]
+2026-11-27T19:49:03.421-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Before]
+2026-11-27T19:49:03.422-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Between]
+2026-11-27T19:49:03.422-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Cookie]
+2026-11-27T19:49:03.422-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Header]
+2026-11-27T19:49:03.422-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Host]
+2026-11-27T19:49:03.422-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Method]
+2026-11-27T19:49:03.422-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Path]
+2026-11-27T19:49:03.422-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Query]
+2026-11-27T19:49:03.422-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [ReadBody]
+2026-11-27T19:49:03.422-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [RemoteAddr]
+2026-11-27T19:49:03.422-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Version]
+2026-11-27T19:49:03.422-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [XForwardedRemoteAddr]
+2026-11-27T19:49:03.422-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Weight]
+2026-11-27T19:49:03.422-05:00  INFO 83781 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [CloudFoundryRouteService]
+2026-11-27T19:49:03.500-05:00  INFO 83781 --- [api-gateway] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-11-27T19:49:03.569-05:00  INFO 83781 --- [api-gateway] [           main] o.s.boot.reactor.netty.NettyWebServer    : Netty started on port 41441 (http)
+2026-11-27T19:49:03.592-05:00  INFO 83781 --- [api-gateway] [           main] c.m.api_gateway.RutasSesionRenderTests   : Started RutasSesionRenderTests in 0.711 seconds (process running for 19.908)
+2026-11-27T19:49:03.607-05:00  INFO 83781 --- [api-gateway] [ux-http-epoll-2] c.m.a.transversal.FiltroCorrelacion      : Solicitud OPTIONS /api/v1/auth/login finalizada con estado 200 en 2 ms. Correlación: 2dd3edc5-a9e0-484b-ac5b-c2dbc2c42324 CF-Ray: -
+2026-11-27T19:49:03.613-05:00  INFO 83781 --- [api-gateway] [ux-http-epoll-2] c.m.a.transversal.FiltroCorrelacion      : Solicitud OPTIONS /api/v1/auth/login finalizada con estado 200 en 1 ms. Correlación: a41ab226-b836-4d39-add4-1e3b0eca41f7 CF-Ray: -
+2026-11-27T19:49:03.619-05:00  INFO 83781 --- [api-gateway] [ux-http-epoll-2] c.m.a.transversal.FiltroCorrelacion      : Solicitud OPTIONS /api/v1/auth/login finalizada con estado 403 en 1 ms. Correlación: d6fa9c1d-f6b8-4f58-9ba9-4c27fd1c5c5c CF-Ray: -
+2026-11-27T19:49:03.626-05:00  INFO 83781 --- [api-gateway] [ux-http-epoll-2] c.m.a.transversal.FiltroCorrelacion      : Solicitud POST /api/v1/auth/login finalizada con estado 403 en 1 ms. Correlación: b07371ea-dbfa-4f2a-934e-bdf7ece66900 CF-Ray: -
+2026-11-27T19:49:03.660-05:00  INFO 83781 --- [api-gateway] [or-http-epoll-6] c.m.a.transversal.FiltroCorrelacion      : Solicitud POST /api/v1/auth/login finalizada con estado 202 en 18 ms. Correlación: 1fde48d6-693e-4e42-b54a-7f753e6b86a8 CF-Ray: -
+2026-11-27T19:49:03.674-05:00  INFO 83781 --- [api-gateway] [or-http-epoll-6] c.m.a.transversal.FiltroCorrelacion      : Solicitud POST /api/v1/auth/login finalizada con estado 204 en 8 ms. Correlación: ace53224-c21b-44d4-a30a-5671897320e5 CF-Ray: -
+2026-11-27T19:49:03.730-05:00  INFO 83781 --- [api-gateway] [or-http-epoll-6] c.m.a.transversal.FiltroCorrelacion      : Solicitud POST /api/v1/auth/login finalizada con estado 401 en 49 ms. Correlación: ad7f7551-4230-40d6-997c-5924588deec3 CF-Ray: -
+2026-11-27T19:49:03.784-05:00  INFO 83781 --- [api-gateway] [or-http-epoll-6] c.m.a.transversal.FiltroCorrelacion      : Solicitud POST /api/v1/auth/login finalizada con estado 429 en 47 ms. Correlación: 714148e9-a216-4894-98ec-cc15cb680697 CF-Ray: -
+2026-11-27T19:49:03.839-05:00  INFO 83781 --- [api-gateway] [or-http-epoll-6] c.m.a.transversal.FiltroCorrelacion      : Solicitud POST /api/v1/auth/login finalizada con estado 503 en 48 ms. Correlación: 9e3622e0-7197-425f-9a6d-4fe5ad4f7f0e CF-Ray: -
+2026-11-27T19:49:03.894-05:00  INFO 83781 --- [api-gateway] [or-http-epoll-6] c.m.a.transversal.FiltroCorrelacion      : Solicitud POST /api/v1/auth/login finalizada con estado 202 en 48 ms. Correlación: bb769a8e-8133-435c-9639-0d462f3f33a0 CF-Ray: -
+2026-11-27T19:49:03.907-05:00  INFO 83781 --- [api-gateway] [or-http-epoll-6] c.m.a.transversal.FiltroCorrelacion      : Solicitud POST /api/v1/auth/login finalizada con estado 204 en 7 ms. Correlación: 2bf057f0-5e20-4226-820b-c24738ae02f4 CF-Ray: -
+2026-11-27T19:49:03.960-05:00  INFO 83781 --- [api-gateway] [or-http-epoll-6] c.m.a.transversal.FiltroCorrelacion      : Solicitud POST /api/v1/auth/login finalizada con estado 401 en 48 ms. Correlación: ec8db866-7262-4d51-ab24-ded27cc7c3da CF-Ray: -
+2026-11-27T19:49:04.014-05:00  INFO 83781 --- [api-gateway] [or-http-epoll-6] c.m.a.transversal.FiltroCorrelacion      : Solicitud POST /api/v1/auth/login finalizada con estado 429 en 48 ms. Correlación: 8c8f44e9-821c-4faf-94d3-c867b411467d CF-Ray: -
+2026-11-27T19:49:04.068-05:00  INFO 83781 --- [api-gateway] [or-http-epoll-6] c.m.a.transversal.FiltroCorrelacion      : Solicitud POST /api/v1/auth/login finalizada con estado 503 en 48 ms. Correlación: 8b109e33-1d70-4556-b330-10aed748f3c2 CF-Ray: -
+2026-11-27T19:49:04.130-05:00  INFO 83781 --- [api-gateway] [or-http-epoll-6] c.m.a.transversal.FiltroCorrelacion      : Solicitud POST /api/v1/auth/login finalizada con estado 200 en 48 ms. Correlación: 1fb06238-8231-4023-b635-e3b33eb0964c CF-Ray: -
+2026-11-27T19:49:04.185-05:00  INFO 83781 --- [api-gateway] [or-http-epoll-6] c.m.a.transversal.FiltroCorrelacion      : Solicitud POST /api/v1/auth/otp/solicitar finalizada con estado 200 en 48 ms. Correlación: 2ffc823a-473f-4425-97bb-f7d2bc490a4b CF-Ray: -
+2026-11-27T19:49:04.238-05:00  INFO 83781 --- [api-gateway] [or-http-epoll-6] c.m.a.transversal.FiltroCorrelacion      : Solicitud POST /api/v1/auth/otp/verificar finalizada con estado 200 en 47 ms. Correlación: 1626dc72-cbcf-480d-b004-ddca63b1080a CF-Ray: -
+2026-11-27T19:49:04.290-05:00  INFO 83781 --- [api-gateway] [or-http-epoll-6] c.m.a.transversal.FiltroCorrelacion      : Solicitud POST /api/v1/auth/refresh finalizada con estado 200 en 47 ms. Correlación: 1dbdbfa5-1f0c-42b0-9fe6-eae68950231c CF-Ray: -
+2026-11-27T19:49:04.340-05:00  INFO 83781 --- [api-gateway] [or-http-epoll-6] c.m.a.transversal.FiltroCorrelacion      : Solicitud POST /api/v1/auth/logout finalizada con estado 200 en 45 ms. Correlación: c046235d-2a66-4aa6-b561-5e4c1ca68685 CF-Ray: -
+2026-11-27T19:49:04.388-05:00  INFO 83781 --- [api-gateway] [or-http-epoll-6] c.m.a.transversal.FiltroCorrelacion      : Solicitud POST /api/v1/auth/login finalizada con estado 200 en 44 ms. Correlación: bf74b753-23f6-4f0c-9c6d-e9ac7100e034 CF-Ray: -
+2026-11-27T19:49:04.437-05:00  INFO 83781 --- [api-gateway] [or-http-epoll-6] c.m.a.transversal.FiltroCorrelacion      : Solicitud POST /api/v1/auth/otp/solicitar finalizada con estado 200 en 44 ms. Correlación: eab86d58-a615-4262-b98e-4bac08bd06e3 CF-Ray: -
+2026-11-27T19:49:04.486-05:00  INFO 83781 --- [api-gateway] [or-http-epoll-6] c.m.a.transversal.FiltroCorrelacion      : Solicitud POST /api/v1/auth/otp/verificar finalizada con estado 200 en 45 ms. Correlación: ec99f279-3730-4730-baa3-a87eee607eab CF-Ray: -
+2026-11-27T19:49:04.535-05:00  INFO 83781 --- [api-gateway] [or-http-epoll-6] c.m.a.transversal.FiltroCorrelacion      : Solicitud POST /api/v1/auth/refresh finalizada con estado 200 en 45 ms. Correlación: b7d16694-0820-4391-9b08-6931645d6a32 CF-Ray: -
+2026-11-27T19:49:04.583-05:00  INFO 83781 --- [api-gateway] [or-http-epoll-6] c.m.a.transversal.FiltroCorrelacion      : Solicitud POST /api/v1/auth/logout finalizada con estado 200 en 44 ms. Correlación: be94f172-a8ff-445c-ae36-5fc6b1784b42 CF-Ray: -
+2026-11-27T19:49:04.637-05:00  INFO 83781 --- [api-gateway] [or-http-epoll-6] c.m.a.transversal.FiltroCorrelacion      : Solicitud POST /api/v1/auth/login finalizada con estado 200 en 46 ms. Correlación: d1b48f9b-94fb-4dfc-846f-b518849abc86 CF-Ray: -
+2026-11-27T19:49:04.688-05:00  INFO 83781 --- [api-gateway] [or-http-epoll-6] c.m.a.transversal.FiltroCorrelacion      : Solicitud POST /api/v1/auth/otp/solicitar finalizada con estado 200 en 45 ms. Correlación: 44cb461f-7baa-45e1-942e-ef74157bbdaa CF-Ray: -
+2026-11-27T19:49:04.737-05:00  INFO 83781 --- [api-gateway] [or-http-epoll-6] c.m.a.transversal.FiltroCorrelacion      : Solicitud POST /api/v1/auth/otp/verificar finalizada con estado 200 en 44 ms. Correlación: b51c79ad-d547-48c4-acd7-772a25b91132 CF-Ray: -
+2026-11-27T19:49:04.787-05:00  INFO 83781 --- [api-gateway] [or-http-epoll-6] c.m.a.transversal.FiltroCorrelacion      : Solicitud POST /api/v1/auth/refresh finalizada con estado 200 en 45 ms. Correlación: 3a6efdff-b246-408b-9b3b-ac73a931a38c CF-Ray: -
+2026-11-27T19:49:04.839-05:00  INFO 83781 --- [api-gateway] [or-http-epoll-6] c.m.a.transversal.FiltroCorrelacion      : Solicitud POST /api/v1/auth/logout finalizada con estado 200 en 46 ms. Correlación: b51e145e-c0e8-4550-83a7-ac48e113e274 CF-Ray: -
+2026-11-27T19:49:04.845-05:00  WARN 83781 --- [api-gateway] [     parallel-6] c.m.a.seguridad.ConfiguracionSeguridad   : Autenticación rechazada en Gateway. ruta=/api/v1/auth/me estado=401 correlacion=891fdab9-19d9-4de1-9333-4525d88ff471 etapa=validacion_jwt motivo=token_ausente
+2026-11-27T19:49:04.848-05:00  INFO 83781 --- [api-gateway] [     parallel-6] c.m.a.transversal.FiltroCorrelacion      : Solicitud GET /api/v1/auth/me finalizada con estado 401 en 4 ms. Correlación: 891fdab9-19d9-4de1-9333-4525d88ff471 CF-Ray: -
+2026-11-27T19:49:04.897-05:00  INFO 83781 --- [api-gateway] [or-http-epoll-6] c.m.a.transversal.FiltroCorrelacion      : Solicitud GET /api/v1/auth/me finalizada con estado 200 en 46 ms. Correlación: 2e920e7d-e3aa-4a26-b3ec-e325482ad4c5 CF-Ray: -
+2026-11-27T19:49:04.904-05:00  WARN 83781 --- [api-gateway] [    parallel-10] c.m.a.seguridad.ConfiguracionSeguridad   : Autenticación rechazada en Gateway. ruta=/api/v1/auth/token estado=401 correlacion=4a8fea73-93a0-4271-90fd-641dd8af37b4 etapa=validacion_jwt motivo=token_ausente
+2026-11-27T19:49:04.904-05:00  INFO 83781 --- [api-gateway] [    parallel-10] c.m.a.transversal.FiltroCorrelacion      : Solicitud POST /api/v1/auth/token finalizada con estado 401 en 2 ms. Correlación: 4a8fea73-93a0-4271-90fd-641dd8af37b4 CF-Ray: -
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.052 s -- in com.modulodespacho.api_gateway.RutasSesionRenderTests
+[INFO] Running com.modulodespacho.api_gateway.seguridad.DescubrimientoJwtTests
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.428 s -- in com.modulodespacho.api_gateway.seguridad.DescubrimientoJwtTests
+[INFO] Running com.modulodespacho.api_gateway.seguridad.ValidadorTokenDespachoTests
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in com.modulodespacho.api_gateway.seguridad.ValidadorTokenDespachoTests
+[INFO] Running com.modulodespacho.api_gateway.transversal.FiltroCabeceraInternaTests
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.048 s -- in com.modulodespacho.api_gateway.transversal.FiltroCabeceraInternaTests
+[INFO] Running com.modulodespacho.api_gateway.transversal.FiltroTamanoSolicitudTests
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.067 s -- in com.modulodespacho.api_gateway.transversal.FiltroTamanoSolicitudTests
+[INFO] Running com.modulodespacho.api_gateway.transversal.ManejadorErroresGatewayTests
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.026 s -- in com.modulodespacho.api_gateway.transversal.ManejadorErroresGatewayTests
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 40, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.5.1:jar (default-jar) @ api-gateway ---
+[INFO] Building jar: /home/nicolas/Github-repos/Repos/Modulo-Despacho/G2-Despacho-Backend/api-gateway/target/api-gateway-0.0.1-SNAPSHOT.jar
+[INFO] 
+[INFO] --- spring-boot:4.1.3:repackage (repackage) @ api-gateway ---
+[INFO] Loaded 50 auto-discovered prefixes for remote repository ow2-snapshot (prefixes-ow2-snapshot.txt)
+[INFO] Replacing main artifact /home/nicolas/Github-repos/Repos/Modulo-Despacho/G2-Despacho-Backend/api-gateway/target/api-gateway-0.0.1-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to /home/nicolas/Github-repos/Repos/Modulo-Despacho/G2-Despacho-Backend/api-gateway/target/api-gateway-0.0.1-SNAPSHOT.jar.original
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  51.572 s
+[INFO] Finished at: 2026-11-27T19:49:22-05:00
+[INFO] ------------------------------------------------------------------------

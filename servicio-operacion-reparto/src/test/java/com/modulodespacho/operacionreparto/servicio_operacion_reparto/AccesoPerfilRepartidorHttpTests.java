@@ -30,6 +30,11 @@ import org.springframework.web.bind.annotation.RestController;
 })
 @AutoConfigureMockMvc
 class AccesoPerfilRepartidorHttpTests {
+    @org.springframework.test.context.bean.override.mockito.MockitoBean
+    com.modulodespacho.operacionreparto.servicio_operacion_reparto.flota.application
+                    .ConsultaUsuarioSeguridad
+            seguridadUsuarios;
+
     static final String RUTA = "/api/v1/repartidor/prueba-perfil";
     @Autowired MockMvc http;
     @Autowired JdbcClient sql;

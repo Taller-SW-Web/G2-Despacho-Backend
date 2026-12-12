@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: com.modulodespacho.gestiondespachos.servicio_gestion_despachos.cotizacion.api.LimiteCotizacionesHttpTests
+-------------------------------------------------------------------------------
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.655 s -- in com.modulodespacho.gestiondespachos.servicio_gestion_despachos.cotizacion.api.LimiteCotizacionesHttpTests

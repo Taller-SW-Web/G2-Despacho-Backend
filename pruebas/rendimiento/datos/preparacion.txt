@@ -1,0 +1,5 @@
+proyecto=hito5-a-verificacion
+fecha=2026-11-28T01:43:18.953766208Z
+repartidores=30
+despachosPorJornada=10
+idZona=b030e177-0614-4d36-9dc5-9a5561d07379

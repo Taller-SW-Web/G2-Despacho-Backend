@@ -40,7 +40,8 @@ public final class EmisorSeguridadLocal implements AutoCloseable {
                             List.of("despachos:crear", "despachos:cancelar", "seguimientos:leer"),
                     // Las rutas internas de Despacho no usan scopes: modulo-despacho se identifica
                     // solo por su token de servicio. Solo pide un scope para notificar a Ventas.
-                    "modulo-despacho", List.of(EmisorSeguridadLocal.SCOPE_VENTAS));
+                    "modulo-despacho", List.of(EmisorSeguridadLocal.SCOPE_VENTAS, "usuarios:leer"));
+    private final Map<String, Long> tokensConsultaUsuarios = new java.util.concurrent.ConcurrentHashMap<>();
     // Un scope de otra API cambia la audiencia del token (§7.3: aud=api-ventas) y no se
     // concede por omisión ni junto con scopes de Despacho.
     static final String SCOPE_VENTAS = "ventas:pedidos:estado";
@@ -216,9 +217,10 @@ public final class EmisorSeguridadLocal implements AutoCloseable {
                 case PREFIJO + "/me" -> consultarPerfil(intercambio);
                 case "/pruebas/token-usuario" -> emitirUsuario(intercambio);
                 case "/pruebas/codigo-otp" -> consultarCodigoLocal(intercambio);
-                default ->
-                        throw new SolicitudInvalida(
-                                404, "NO_ENCONTRADO", "Ruta de prueba inexistente");
+                default -> {
+                    if (ruta.startsWith("/api/v1/usuarios/")) consultarUsuarioServicio(intercambio, ruta.substring("/api/v1/usuarios/".length()));
+                    else throw new SolicitudInvalida(404, "NO_ENCONTRADO", "Ruta de prueba inexistente");
+                }
             }
         } catch (SolicitudInvalida error) {
             Map<String, Object> problema =
@@ -275,26 +277,30 @@ public final class EmisorSeguridadLocal implements AutoCloseable {
         String scope = formulario.getOrDefault("scope", "").trim();
         List<String> solicitados =
                 scope.isEmpty()
-                        ? permitidos.stream().filter(s -> !SCOPE_VENTAS.equals(s)).toList()
+                         ? permitidos.stream().filter(s -> !SCOPE_VENTAS.equals(s) && !"usuarios:leer".equals(s)).toList()
                         : List.copyOf(new LinkedHashSet<>(Arrays.asList(scope.split("\\s+"))));
         if (!permitidos.containsAll(solicitados)) {
             throw new SolicitudInvalida(
                     403, "SCOPE_INSUFICIENTE", "El cliente local no tiene esos scopes de prueba");
         }
         boolean haciaVentas = solicitados.contains(SCOPE_VENTAS);
-        if (haciaVentas && solicitados.size() > 1) {
+        boolean haciaUsuarios = solicitados.contains("usuarios:leer");
+        if ((haciaVentas || haciaUsuarios) && solicitados.size() > 1) {
             throw new SolicitudInvalida(
                     400, "SOLICITUD_INVALIDA", "Pedir el scope de Ventas en un token separado");
         }
         Map<String, Object> claims = claims(cliente, "servicio", 3600);
-        claims.put("aud", List.of(haciaVentas ? "api-ventas" : "api-despacho"));
+        claims.put("aud", List.of(haciaVentas ? "api-ventas" : haciaUsuarios ? "api-seguridad" : "api-despacho"));
         claims.put("scope", String.join(" ", solicitados));
+        String tokenEmitido = firmar(claims);
+        tokensConsultaUsuarios.values().removeIf(vence -> vence <= Instant.now().getEpochSecond());
+        if (haciaUsuarios) tokensConsultaUsuarios.put(tokenEmitido, Instant.now().getEpochSecond() + 3600);
         responder(
                 intercambio,
                 200,
                 Map.of(
                         "accessToken",
-                        firmar(claims),
+                        tokenEmitido,
                         "tokenType",
                         "Bearer",
                         "expiresIn",
@@ -590,6 +596,19 @@ public final class EmisorSeguridadLocal implements AutoCloseable {
         perfil.put("celular", null);
         perfil.put("fechaNacimiento", null);
         responder(intercambio, 200, perfil);
+    }
+
+    private void consultarUsuarioServicio(HttpExchange intercambio, String id) throws IOException {
+        exigirMetodo(intercambio, "GET");
+        String autorizacion = intercambio.getRequestHeaders().getFirst("Authorization");
+        Long vence = autorizacion != null && autorizacion.startsWith("Bearer ")
+                ? tokensConsultaUsuarios.get(autorizacion.substring(7)) : null;
+        if (vence == null || vence <= Instant.now().getEpochSecond())
+            throw new SolicitudInvalida(401, "TOKEN_INVALIDO", "Token local no aceptado");
+        Perfil perfil = PERFILES.values().stream().filter(p -> p.sujeto().equals(id)).findFirst()
+                .orElseThrow(() -> new SolicitudInvalida(404, "NO_ENCONTRADO", "Cuenta no disponible"));
+        responder(intercambio, 200, Map.of("id", perfil.sujeto(), "estado", "ACTIVO",
+                "roles", perfil.roles(), "entorno", "simulado-local"));
     }
 
     private void depurarSesiones() {

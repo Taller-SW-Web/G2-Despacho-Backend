@@ -29,6 +29,11 @@ public class RutasAccesoSeguridad {
                                             "/api/v1/auth/refresh",
                                             "/api/v1/auth/logout",
                                             "/api/v1/auth/me")
+                                    .or()
+                                    .path(
+                                            "/api/v1/password/politica",
+                                            "/api/v1/password/recuperar",
+                                            "/api/v1/password/cambiar")
                                     // Seguridad puede publicar el mismo CORS que ya añadió el
                                     // Gateway.
                                     .filters(

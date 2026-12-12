@@ -1,0 +1,38 @@
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+Creating summariser <summary>
+Created the tree successfully using PERF-06.jmx
+Starting standalone test @ 2026 Nov 27 20:49:30 PET (1795830570578)
+Waiting for possible Shutdown/StopTestNow/HeapDump/ThreadDump message on port 4445
+summary +      1 in 00:00:03 =    0.3/s Avg:  3380 Min:  3380 Max:  3380 Err:     0 (0.00%) Active: 1 Started: 1 Finished: 0
+summary +     77 in 00:00:26 =    3.0/s Avg:     9 Min:     6 Max:    67 Err:     0 (0.00%) Active: 26 Started: 26 Finished: 0
+summary =     78 in 00:00:29 =    2.7/s Avg:    52 Min:     6 Max:  3380 Err:     0 (0.00%)
+summary +     90 in 00:00:30 =    3.0/s Avg:    10 Min:     8 Max:    17 Err:     0 (0.00%) Active: 30 Started: 30 Finished: 0
+summary =    168 in 00:00:59 =    2.8/s Avg:    30 Min:     6 Max:  3380 Err:     0 (0.00%)
+summary +     90 in 00:00:30 =    3.0/s Avg:     9 Min:     6 Max:    12 Err:     0 (0.00%) Active: 30 Started: 30 Finished: 0
+summary =    258 in 00:01:29 =    2.9/s Avg:    23 Min:     6 Max:  3380 Err:     0 (0.00%)
+summary +     90 in 00:00:30 =    3.0/s Avg:     8 Min:     6 Max:    14 Err:     0 (0.00%) Active: 30 Started: 30 Finished: 0
+summary =    348 in 00:01:59 =    2.9/s Avg:    19 Min:     6 Max:  3380 Err:     0 (0.00%)
+summary +     90 in 00:00:30 =    3.0/s Avg:     8 Min:     6 Max:    11 Err:     0 (0.00%) Active: 30 Started: 30 Finished: 0
+summary =    438 in 00:02:29 =    2.9/s Avg:    16 Min:     6 Max:  3380 Err:     0 (0.00%)
+summary +     90 in 00:00:30 =    3.0/s Avg:     7 Min:     6 Max:    12 Err:     0 (0.00%) Active: 30 Started: 30 Finished: 0
+summary =    528 in 00:02:59 =    2.9/s Avg:    15 Min:     6 Max:  3380 Err:     0 (0.00%)
+summary +    265 in 00:00:30 =    8.9/s Avg:     6 Min:     5 Max:    13 Err:     0 (0.00%) Active: 30 Started: 30 Finished: 0
+summary =    793 in 00:03:29 =    3.8/s Avg:    12 Min:     5 Max:  3380 Err:     0 (0.00%)
+summary +    125 in 00:00:30 =    4.1/s Avg:     7 Min:     5 Max:    85 Err:     0 (0.00%) Active: 30 Started: 30 Finished: 0
+summary =    918 in 00:03:59 =    3.8/s Avg:    11 Min:     5 Max:  3380 Err:     0 (0.00%)
+summary +     90 in 00:00:30 =    3.0/s Avg:     8 Min:     6 Max:    11 Err:     0 (0.00%) Active: 13 Started: 30 Finished: 17
+summary =   1008 in 00:04:29 =    3.7/s Avg:    11 Min:     5 Max:  3380 Err:     0 (0.00%)
+summary +     12 in 00:00:04 =    3.0/s Avg:     8 Min:     7 Max:    11 Err:     0 (0.00%) Active: 0 Started: 30 Finished: 30
+summary =   1020 in 00:04:33 =    3.7/s Avg:    11 Min:     5 Max:  3380 Err:     0 (0.00%)
+Tidying up ...    @ 2026 Nov 27 20:54:04 PET (1795830844315)
+... end of run
+Fase                               Muestras  Tasa/s   p50   p95   p99   Err%  Resultado
+RUTA-BASE                               360     3.0     8    11    12    0.0  Aprobado 
+RUTA-PICO                               300    10.0     6     8     9    0.0  Aprobado 
+RUTA-RECUPERACION                       179   2.983     8    10    11    0.0  Aprobado 
+RUTA-RECUPERACION@ultimos30              89   2.967     9    10    11    0.0  Aprobado 
+Resultado: Aprobado
+Evidencia en resultados/PERF-06-20261127-204927

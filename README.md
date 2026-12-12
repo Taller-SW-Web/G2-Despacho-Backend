@@ -52,6 +52,8 @@ El volumen local se reutiliza entre arranques. Para bases persistentes y ajustes
 
 ## Seguridad temporal y pruebas manuales
 
+El Gateway enruta política, recuperación y cambio de contraseña hacia G7; el cambio exige JWT humano. El restablecimiento se realiza en la pantalla existente de G7 mediante su enlace de correo y no pasa por Gestión/Operación. Se reutilizan `SEGURIDAD_URL` y `SEGURIDAD_APIM_KEY`. El emisor temporal local no implementa estos flujos de contraseña.
+
 El emisor local usa cuentas ficticias y firma JWT de prueba. El gestor `gestor@despacho.pe` accede con MFA y el buzón simulado de Vite. Los repartidores `gerardo@despacho.pe` y `kevin@despacho.pe` necesitan un perfil activo vinculado y una jornada. La clave local de las tres cuentas es `Ruta2026!`.
 
 - **Recorrido operativo:** registrar zona, repartidor y vehículo, abrir una jornada y asignar un despacho simulado. El cierre de jornada registra los pendientes como `FALLIDO` con motivo `NO_INTENTADO`. En F-04 se puede confirmar su recepción y cerrarlo como `DEVUELTO_A_ORIGEN`. Para los pasos y datos, consultar la [guía de pruebas](./docs/pruebas.md#recorrido-local-desde-las-apps).
@@ -63,6 +65,14 @@ El emisor local usa cuentas ficticias y firma JWT de prueba. El gestor `gestor@d
 - Para activar la **contingencia de Productos**, configurar `PRODUCTOS_RESPALDO_TEMPORAL_HABILITADO=true` en el entorno de Gestión. Con Compose se configura en el `.env` raíz y se vuelve a levantar Gestión con `docker compose up -d --build servicio-gestion-despachos`. La cotización y la recepción de despachos usan `1 kg` y `20 × 15 × 10 cm` por unidad para cada SKU que Productos reporte en `noEncontrados` o para todo el lote ante un timeout, fallo de conexión o respuesta HTTP `5xx`. Gestión registra el uso del respaldo y marca las cotizaciones afectadas con `es_simulado=true`. El valor por defecto es `false`.
 
 ## Pruebas y contratos
+
+La vinculación nueva de repartidores consulta la cuenta en Seguridad y exige `ACTIVO`.
+Configurar `SEGURIDAD_USUARIOS_CLIENT_ID` (por defecto `modulo-despacho`) y
+`SEGURIDAD_USUARIOS_CLIENT_SECRET` en Operación, con grant `usuarios:leer`.
+Se reutilizan `SEGURIDAD_URL` y `SEGURIDAD_APIM_KEY`; no se reenvía el JWT del gestor.
+Compose usa el secreto ficticio del emisor local, que solo reconoce sus cuentas sintéticas.
+Sin credencial o con Seguridad no disponible, la nueva vinculación rechaza; repetir un
+vínculo confirmado sigue siendo idempotente sin consultar G7. No hay cambios en jornadas/entregas.
 
 Con Java 21, ejecutar `.\mvnw.cmd clean verify` en cada servicio afectado en Windows, o `./mvnw clean verify` en Linux. Las pruebas de integración requieren Docker y crean bases desechables con Testcontainers. El arranque de Compose construye las imágenes, mientras que Maven Wrapper ejecuta las suites.
 

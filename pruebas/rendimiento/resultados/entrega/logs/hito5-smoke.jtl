@@ -1,0 +1,11 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
+1795828287066,1842,SETUP-token,200,Credencial local preparada,SETUP-sesion 1-1,text,true,,0,0,1,1,null,0,0,0
+1795828289634,1766,COTIZACION-CALENTAMIENTO,200,OK,Carga Persona B 1-1,text,true,,819,1174,1,1,http://127.0.0.1:18080/api/v1/cotizaciones,1766,0,30
+1795828291558,99,COTIZACION-CARGA,200,OK,Carga Persona B 1-1,text,true,,819,1174,1,1,http://127.0.0.1:18080/api/v1/cotizaciones,98,0,2
+1795828292558,35,COTIZACION-CARGA,200,OK,Carga Persona B 1-1,text,true,,819,1174,1,1,http://127.0.0.1:18080/api/v1/cotizaciones,35,0,1
+1795828293558,38,COTIZACION-CARGA,200,OK,Carga Persona B 1-1,text,true,,819,1174,1,1,http://127.0.0.1:18080/api/v1/cotizaciones,37,0,1
+1795828294558,60,COTIZACION-CARGA,200,OK,Carga Persona B 1-1,text,true,,819,1174,1,1,http://127.0.0.1:18080/api/v1/cotizaciones,60,0,1
+1795828295558,42,COTIZACION-CARGA,200,OK,Carga Persona B 1-1,text,true,,819,1174,1,1,http://127.0.0.1:18080/api/v1/cotizaciones,41,0,1
+1795828296558,39,COTIZACION-CARGA,200,OK,Carga Persona B 1-1,text,true,,819,1174,1,1,http://127.0.0.1:18080/api/v1/cotizaciones,39,0,1
+1795828297558,38,COTIZACION-CARGA,200,OK,Carga Persona B 1-1,text,true,,819,1174,1,1,http://127.0.0.1:18080/api/v1/cotizaciones,38,0,1
+1795828298558,45,COTIZACION-CARGA,200,OK,Carga Persona B 1-1,text,true,,819,1174,1,1,http://127.0.0.1:18080/api/v1/cotizaciones,44,0,1

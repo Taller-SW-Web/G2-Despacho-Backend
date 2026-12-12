@@ -103,6 +103,9 @@ despacho:
     bucket: ${EVIDENCIAS_BUCKET:}
     clave-servicio: ${EVIDENCIAS_CLAVE_SERVICIO:}
   seguridad:
+    usuarios:
+      cliente-id: ${SEGURIDAD_USUARIOS_CLIENT_ID:modulo-despacho}
+      cliente-secreto: ${SEGURIDAD_USUARIOS_CLIENT_SECRET:}
     url: ${SEGURIDAD_URL:}
     clave-apim: ${SEGURIDAD_APIM_KEY:}
     audiencia: ${SEGURIDAD_AUDIENCIA:api-despacho}
