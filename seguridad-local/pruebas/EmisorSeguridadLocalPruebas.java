@@ -55,6 +55,21 @@ public final class EmisorSeguridadLocalPruebas {
                                                     entero(jwks.body(), "e")));
 
             String rutaToken = origen + "/api/v1/auth/token";
+            var tokenUsuarios = enviar(cliente, rutaToken, formulario(Map.of(
+                    "grant_type", "client_credentials", "client_id", "modulo-despacho",
+                    "client_secret", EmisorSeguridadLocal.SECRETO_PRUEBA, "scope", "usuarios:leer")));
+            comprobar(tokenUsuarios.statusCode() == 200, "Grant local usuarios:leer");
+            String accesoUsuarios = extraer(tokenUsuarios.body(), "accessToken");
+            var cuentaConsultada = cliente.send(HttpRequest.newBuilder(URI.create(origen
+                    + "/api/v1/usuarios/22222222-2222-4222-8222-222222222222"))
+                    .header("Authorization", "Bearer " + accesoUsuarios).GET().build(), HttpResponse.BodyHandlers.ofString());
+            comprobar(cuentaConsultada.statusCode() == 200 && cuentaConsultada.body().contains("\"ACTIVO\""), "Consulta de cuenta sintética activa");
+            comprobar(obtener(cliente, origen + "/api/v1/usuarios/22222222-2222-4222-8222-222222222222").statusCode() == 401,
+                    "No consultar cuentas sin token técnico");
+            var desconocida = cliente.send(HttpRequest.newBuilder(URI.create(origen
+                    + "/api/v1/usuarios/" + UUID.randomUUID())).header("Authorization", "Bearer " + accesoUsuarios)
+                    .GET().build(), HttpResponse.BodyHandlers.ofString());
+            comprobar(desconocida.statusCode() == 404, "No fabricar cuentas desconocidas");
             var servicio = enviar(cliente, rutaToken, formularioServicio("cotizaciones:calcular"));
             comprobar(servicio.statusCode() == 200, "Token del consumidor de cotización");
             comprobar(

@@ -27,6 +27,7 @@ public class ControladorCotizacionReal {
                     "Requiere tipo=servicio, audiencia api-despacho y scope cotizaciones:calcular.")
     public RespuestaCotizacion cotizar(
             @io.swagger.v3.oas.annotations.parameters.RequestBody(
+                            required = true,
                             content =
                                     @io.swagger.v3.oas.annotations.media.Content(
                                             schema =

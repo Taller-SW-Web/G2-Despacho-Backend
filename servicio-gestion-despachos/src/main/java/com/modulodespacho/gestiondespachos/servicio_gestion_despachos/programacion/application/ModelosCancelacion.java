@@ -1,5 +1,6 @@
 package com.modulodespacho.gestiondespachos.servicio_gestion_despachos.programacion.application;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.*;
 import java.time.Instant;
 import java.util.UUID;
@@ -7,6 +8,9 @@ import java.util.UUID;
 public final class ModelosCancelacion {
     private ModelosCancelacion() {}
 
+    @Schema(
+            name = "SolicitudCancelacion",
+            additionalProperties = Schema.AdditionalPropertiesValue.FALSE)
     public record Solicitud(
             @NotBlank @Size(max = 128) String motivo, @Size(max = 500) String observacion) {}
 
@@ -22,6 +26,7 @@ public final class ModelosCancelacion {
             String idJornada,
             Solicitud solicitud) {}
 
+    @Schema(name = "RespuestaCancelacion")
     public record Respuesta(
             String idPedido, String idDespacho, String estado, Instant procesadoEn) {}
 

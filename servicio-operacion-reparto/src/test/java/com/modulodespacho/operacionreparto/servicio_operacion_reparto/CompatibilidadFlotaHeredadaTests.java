@@ -23,6 +23,11 @@ import org.springframework.test.context.DynamicPropertySource;
 @Import(TestcontainersConfiguration.class)
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class CompatibilidadFlotaHeredadaTests {
+    @org.springframework.test.context.bean.override.mockito.MockitoBean
+    com.modulodespacho.operacionreparto.servicio_operacion_reparto.flota.application
+                    .ConsultaUsuarioSeguridad
+            seguridadUsuarios;
+
     @Autowired DataSource origen;
     @Autowired JdbcClient sql;
     @Autowired GestorFlota gestor;

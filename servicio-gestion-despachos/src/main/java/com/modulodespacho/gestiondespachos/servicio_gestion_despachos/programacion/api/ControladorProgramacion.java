@@ -4,6 +4,9 @@ import static com.modulodespacho.gestiondespachos.servicio_gestion_despachos.pro
 
 import com.modulodespacho.gestiondespachos.servicio_gestion_despachos.programacion.application.*;
 import com.modulodespacho.gestiondespachos.servicio_gestion_despachos.shared.errores.ErrorDeNegocio;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.servlet.http.HttpServletRequest;
 import java.net.URI;
 import java.util.UUID;
@@ -40,6 +43,17 @@ public class ControladorProgramacion {
     }
 
     @PostMapping(consumes = "application/json")
+    @Operation(
+            summary = "Recibir un pedido listo para despacho desde Ventas",
+            requestBody =
+                    @io.swagger.v3.oas.annotations.parameters.RequestBody(
+                            required = true,
+                            content =
+                                    @Content(
+                                            schema =
+                                                    @Schema(
+                                                            implementation =
+                                                                    SolicitudRecepcion.class))))
     public ResponseEntity<RespuestaCreacion> recibir(
             @RequestBody JsonNode cuerpo,
             @RequestHeader(value = "Idempotency-Key", required = false) String clave,
@@ -57,6 +71,17 @@ public class ControladorProgramacion {
     }
 
     @PostMapping(value = "/simulaciones", consumes = "application/json")
+    @Operation(
+            summary = "Generar un despacho de prueba",
+            requestBody =
+                    @io.swagger.v3.oas.annotations.parameters.RequestBody(
+                            required = true,
+                            content =
+                                    @Content(
+                                            schema =
+                                                    @Schema(
+                                                            implementation =
+                                                                    SolicitudSimulacion.class))))
     public ResponseEntity<RespuestaCreacion> simular(
             @RequestBody JsonNode cuerpo,
             @AuthenticationPrincipal Jwt identidad,
@@ -78,6 +103,17 @@ public class ControladorProgramacion {
     }
 
     @PostMapping(value = "/{idDespacho}/asignacion", consumes = "application/json")
+    @Operation(
+            summary = "Asignar un despacho a un repartidor y jornada",
+            requestBody =
+                    @io.swagger.v3.oas.annotations.parameters.RequestBody(
+                            required = true,
+                            content =
+                                    @Content(
+                                            schema =
+                                                    @Schema(
+                                                            implementation =
+                                                                    SolicitudAsignacion.class))))
     public ResponseEntity<RespuestaAsignacion> asignar(
             @PathVariable String idDespacho,
             @RequestBody JsonNode cuerpo,

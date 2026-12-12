@@ -1,8 +1,11 @@
 package com.modulodespacho.gestiondespachos.servicio_gestion_despachos.programacion.api;
 
+import com.modulodespacho.gestiondespachos.servicio_gestion_despachos.programacion.application.ModelosReasignacion;
 import com.modulodespacho.gestiondespachos.servicio_gestion_despachos.programacion.application.ModelosReasignacion.Respuesta;
 import com.modulodespacho.gestiondespachos.servicio_gestion_despachos.programacion.application.ReasignarDespacho;
 import com.modulodespacho.gestiondespachos.servicio_gestion_despachos.shared.errores.ErrorDeNegocio;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.servlet.http.HttpServletRequest;
 import java.util.UUID;
 import org.springframework.context.annotation.Profile;
@@ -30,7 +33,17 @@ public class ControladorReasignacion {
             consumes = "application/json")
     public ResponseEntity<Respuesta> ejecutar(
             @PathVariable String idDespacho,
-            @RequestBody JsonNode cuerpo,
+            @io.swagger.v3.oas.annotations.parameters.RequestBody(
+                            required = true,
+                            content =
+                                    @Content(
+                                            schema =
+                                                    @Schema(
+                                                            implementation =
+                                                                    ModelosReasignacion.Solicitud
+                                                                            .class)))
+                    @RequestBody
+                    JsonNode cuerpo,
             @RequestHeader(value = "Idempotency-Key", required = false) String clave,
             @RequestHeader(value = "If-Match", required = false) String version,
             @AuthenticationPrincipal Jwt identidad,

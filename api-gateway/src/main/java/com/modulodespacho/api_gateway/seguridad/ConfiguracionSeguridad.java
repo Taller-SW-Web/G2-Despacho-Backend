@@ -16,6 +16,7 @@ import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.client.reactive.ReactorClientHttpConnector;
 import org.springframework.security.authorization.AuthorizationDecision;
+import org.springframework.security.authorization.AuthorizationResult;
 import org.springframework.security.config.web.server.ServerHttpSecurity;
 import org.springframework.security.oauth2.core.DelegatingOAuth2TokenValidator;
 import org.springframework.security.oauth2.jose.jws.SignatureAlgorithm;
@@ -23,6 +24,7 @@ import org.springframework.security.oauth2.jwt.BadJwtException;
 import org.springframework.security.oauth2.jwt.JwtValidators;
 import org.springframework.security.oauth2.jwt.NimbusReactiveJwtDecoder;
 import org.springframework.security.oauth2.jwt.ReactiveJwtDecoder;
+import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
 import org.springframework.security.web.server.SecurityWebFilterChain;
 import org.springframework.security.web.server.ServerAuthenticationEntryPoint;
 import org.springframework.security.web.server.context.NoOpServerSecurityContextRepository;
@@ -255,6 +257,31 @@ public class ConfiguracionSeguridad {
                                             "/api/v1/auth/refresh",
                                             "/api/v1/auth/logout")
                                     .permitAll();
+                            reglas.pathMatchers(HttpMethod.GET, "/api/v1/password/politica")
+                                    .permitAll();
+                            reglas.pathMatchers(HttpMethod.POST, "/api/v1/password/recuperar")
+                                    .permitAll();
+                            reglas.pathMatchers(HttpMethod.POST, "/api/v1/password/cambiar")
+                                    .access(
+                                            (autenticacion, contexto) ->
+                                                    autenticacion
+                                                            .<AuthorizationResult>map(
+                                                                    a ->
+                                                                            new AuthorizationDecision(
+                                                                                    a
+                                                                                                    .isAuthenticated()
+                                                                                            && a
+                                                                                                    instanceof
+                                                                                                    JwtAuthenticationToken
+                                                                                                            jwt
+                                                                                            && "acceso"
+                                                                                                    .equals(
+                                                                                                            jwt.getToken()
+                                                                                                                    .getClaimAsString(
+                                                                                                                            "tipo"))))
+                                                            .defaultIfEmpty(
+                                                                    new AuthorizationDecision(
+                                                                            false)));
                             if (modoDemo) reglas.pathMatchers("/api/v1/**").permitAll();
                             else reglas.pathMatchers("/api/v1/**").authenticated();
                             reglas.anyExchange().denyAll();

@@ -24,6 +24,23 @@ Compose compila con Java 21 dentro de las imágenes y arranca seis contenedores,
 
 La documentación interactiva usa Scalar. Springdoc sigue publicando OpenAPI en `/v3/api-docs` (JSON) y `/v3/api-docs.yaml` (YAML) cuando la documentación está habilitada.
 
+### Documentación por consumidor
+
+Scalar ofrece un selector de documentos por servicio:
+
+| Servicio | Documento | URL relativa |
+|---|---|---|
+| Gestión | Administración: F-01, F-02, F-04 y transversales | `/v3/api-docs/administracion` |
+| Gestión | Integraciones con canales y Ventas | `/v3/api-docs/integraciones` |
+| Operación | Administración: F-05, F-06 y lectura de evidencias | `/v3/api-docs/administracion` |
+| Operación | Repartidor: F-03, contexto F-06 y evidencias | `/v3/api-docs/repartidor` |
+
+El documento general y los grupos públicos excluyen las operaciones `/internal/v1/**`. Las operaciones públicas conservan como servidor `GATEWAY_PUBLIC_URL`; las rutas, seguridad y CORS del Gateway no forman parte de este cambio. En local ya se admiten los orígenes predeterminados `http://localhost:8081` y `http://localhost:8082`. Para otro origen, comprobar la ejecución desde navegador con la configuración vigente y registrar cualquier limitación.
+
+La documentación interna se habilita exclusivamente para una instancia local o de red restringida añadiendo el perfil `documentacion-interna`, junto con `DOCUMENTACION_HABILITADA=true`. Ese perfil añade `/v3/api-docs/interna` al selector. `DOCUMENTACION_URL_INTERNA` define el servidor de esas operaciones: por defecto `http://localhost:8081` en Gestión y `http://localhost:8082` en Operación. Las páginas y documentos de documentación habilitados tienen acceso GET sin autenticación; el perfil interno debe permanecer desactivado en instancias públicas. La ejecución de las operaciones sigue requiriendo sus credenciales de negocio.
+
+Las pruebas `DocumentacionOpenApiTests` generan JSON reproducibles en `target/openapi/` de cada servicio usando controladores reales y PostgreSQL/PostGIS desechables. Comprueban clasificación, servidores, referencias de esquema, separación pública/interna, documentación deshabilitada y catálogo físico local. El perfil `integracion-local` representa una API reducida y no debe utilizarse para acreditar el catálogo real. Los contratos canónicos y las diferencias abiertas se registran en [Specs](https://github.com/Taller-SW-Web/G2-Despacho-Specs/tree/main/integraciones).
+
 ```powershell
 Invoke-RestMethod http://localhost:8080/actuator/health
 docker compose logs --tail=100 api-gateway servicio-gestion-despachos servicio-operacion-reparto
@@ -52,6 +69,8 @@ El volumen local se reutiliza entre arranques. Para bases persistentes y ajustes
 
 ## Seguridad temporal y pruebas manuales
 
+El Gateway enruta política, recuperación y cambio de contraseña hacia G7; el cambio exige JWT humano. El restablecimiento se realiza en la pantalla existente de G7 mediante su enlace de correo y no pasa por Gestión/Operación. Se reutilizan `SEGURIDAD_URL` y `SEGURIDAD_APIM_KEY`. El emisor temporal local no implementa estos flujos de contraseña.
+
 El emisor local usa cuentas ficticias y firma JWT de prueba. El gestor `gestor@despacho.pe` accede con MFA y el buzón simulado de Vite. Los repartidores `gerardo@despacho.pe` y `kevin@despacho.pe` necesitan un perfil activo vinculado y una jornada. La clave local de las tres cuentas es `Ruta2026!`.
 
 - **Recorrido operativo:** registrar zona, repartidor y vehículo, abrir una jornada y asignar un despacho simulado. El cierre de jornada registra los pendientes como `FALLIDO` con motivo `NO_INTENTADO`. En F-04 se puede confirmar su recepción y cerrarlo como `DEVUELTO_A_ORIGEN`. Para los pasos y datos, consultar la [guía de pruebas](./docs/pruebas.md#recorrido-local-desde-las-apps).
@@ -64,11 +83,21 @@ El emisor local usa cuentas ficticias y firma JWT de prueba. El gestor `gestor@d
 
 ## Pruebas y contratos
 
+La vinculación nueva de repartidores consulta la cuenta en Seguridad y exige `ACTIVO`.
+Configurar `SEGURIDAD_USUARIOS_CLIENT_ID` (por defecto `modulo-despacho`) y
+`SEGURIDAD_USUARIOS_CLIENT_SECRET` en Operación, con grant `usuarios:leer`.
+Se reutilizan `SEGURIDAD_URL` y `SEGURIDAD_APIM_KEY`; no se reenvía el JWT del gestor.
+Compose usa el secreto ficticio del emisor local, que solo reconoce sus cuentas sintéticas.
+Sin credencial o con Seguridad no disponible, la nueva vinculación rechaza; repetir un
+vínculo confirmado sigue siendo idempotente sin consultar G7. No hay cambios en jornadas/entregas.
+
 Con Java 21, ejecutar `.\mvnw.cmd clean verify` en cada servicio afectado en Windows, o `./mvnw clean verify` en Linux. Las pruebas de integración requieren Docker y crean bases desechables con Testcontainers. El arranque de Compose construye las imágenes, mientras que Maven Wrapper ejecuta las suites.
 
 El corte de F-03 se activa en Operación con `CORTE_JORNADA_HABILITADO=true`. La hora local en America/Bogota se configura con `CORTE_JORNADA_HORA` (por defecto `23:59`) y el intervalo con `CORTE_JORNADA_INTERVALO_MS` (por defecto `60000`). Las jornadas activas de fechas anteriores se revisan en el primer ciclo, incluso antes de la hora de hoy. Para una prueba manual, activar el corte en una base local con datos ficticios de ambos servicios y consultar las jornadas y Entregas fallidas después del ciclo.
 
 La [guía de pruebas](./docs/pruebas.md) incluye los recorridos F-02 y F-04, el arranque de Gestión para Playwright y cómo distinguir resultados locales de la integración publicada. Para inspeccionar una base local, consultar la [guía de pgAdmin](./servicio-gestion-despachos/docs/conexion-pgadmin-local.md).
+
+F-02 ofrece el detalle administrativo `GET /api/v1/despachos/{idDespacho}` para el gestor, sin exigir una incidencia. Las listas de ruta administrativa y propia presentan ordinales continuos; los espacios persistidos se conservan separados del ordinal visible. El cálculo de fecha programada usa lunes a viernes en Lima, sin feriados ni hora de corte. Los contratos y la evidencia permanecen en Specs.
 
 La administración de distritos de F-01 dispone de un [recorrido aislado por Gateway y navegador](./docs/pruebas.md#administración-de-distritos-navegador-y-gateway-aislados), con base desechable, Seguridad temporal y Productos simulados.
 
