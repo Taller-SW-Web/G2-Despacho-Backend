@@ -50,14 +50,27 @@ management:
 springdoc:
   api-docs:
     enabled: ${DOCUMENTACION_HABILITADA:false}
+  override-with-generic-response: false
 
 scalar:
   enabled: ${DOCUMENTACION_HABILITADA:false}
   path: /scalar
   url: /v3/api-docs
   persist-auth: false
+  telemetry: false
+  sources:
+    - url: /v3/api-docs/administracion
+      title: Gestión · Administración
+      slug: administracion
+      default: true
+    - url: /v3/api-docs/integraciones
+      title: Gestión · Integraciones externas
+      slug: integraciones
 
 despacho:
+  documentacion:
+    interna-habilitada: false
+    url-interna: ${DOCUMENTACION_URL_INTERNA:http://localhost:8081}
   metricas:
     # Credencial Basic del scraper (Grafana Cloud). Sin clave, /actuator/prometheus responde 401.
     usuario: ${METRICAS_USUARIO:grafana}

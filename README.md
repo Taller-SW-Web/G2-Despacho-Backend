@@ -24,6 +24,23 @@ Compose compila con Java 21 dentro de las imágenes y arranca seis contenedores,
 
 La documentación interactiva usa Scalar. Springdoc sigue publicando OpenAPI en `/v3/api-docs` (JSON) y `/v3/api-docs.yaml` (YAML) cuando la documentación está habilitada.
 
+### Documentación por consumidor
+
+Scalar ofrece un selector de documentos por servicio:
+
+| Servicio | Documento | URL relativa |
+|---|---|---|
+| Gestión | Administración: F-01, F-02, F-04 y transversales | `/v3/api-docs/administracion` |
+| Gestión | Integraciones con canales y Ventas | `/v3/api-docs/integraciones` |
+| Operación | Administración: F-05, F-06 y lectura de evidencias | `/v3/api-docs/administracion` |
+| Operación | Repartidor: F-03, contexto F-06 y evidencias | `/v3/api-docs/repartidor` |
+
+El documento general y los grupos públicos excluyen las operaciones `/internal/v1/**`. Las operaciones públicas conservan como servidor `GATEWAY_PUBLIC_URL`; las rutas, seguridad y CORS del Gateway no forman parte de este cambio. En local ya se admiten los orígenes predeterminados `http://localhost:8081` y `http://localhost:8082`. Para otro origen, comprobar la ejecución desde navegador con la configuración vigente y registrar cualquier limitación.
+
+La documentación interna se habilita exclusivamente para una instancia local o de red restringida añadiendo el perfil `documentacion-interna`, junto con `DOCUMENTACION_HABILITADA=true`. Ese perfil añade `/v3/api-docs/interna` al selector. `DOCUMENTACION_URL_INTERNA` define el servidor de esas operaciones: por defecto `http://localhost:8081` en Gestión y `http://localhost:8082` en Operación. Las páginas y documentos de documentación habilitados tienen acceso GET sin autenticación; el perfil interno debe permanecer desactivado en instancias públicas. La ejecución de las operaciones sigue requiriendo sus credenciales de negocio.
+
+Las pruebas `DocumentacionOpenApiTests` generan JSON reproducibles en `target/openapi/` de cada servicio usando controladores reales y PostgreSQL/PostGIS desechables. Comprueban clasificación, servidores, referencias de esquema, separación pública/interna, documentación deshabilitada y catálogo físico local. El perfil `integracion-local` representa una API reducida y no debe utilizarse para acreditar el catálogo real. Los contratos canónicos y las diferencias abiertas se registran en [Specs](https://github.com/Taller-SW-Web/G2-Despacho-Specs/tree/main/integraciones).
+
 ```powershell
 Invoke-RestMethod http://localhost:8080/actuator/health
 docker compose logs --tail=100 api-gateway servicio-gestion-despachos servicio-operacion-reparto
