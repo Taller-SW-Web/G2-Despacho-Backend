@@ -8,6 +8,10 @@ import java.util.UUID;
 public final class ModelosReasignacion {
     private ModelosReasignacion() {}
 
+    @io.swagger.v3.oas.annotations.media.Schema(
+            name = "SolicitudReasignacion",
+            additionalProperties =
+                    io.swagger.v3.oas.annotations.media.Schema.AdditionalPropertiesValue.FALSE)
     public record Solicitud(
             @NotBlank @Size(max = 128) String idNuevoRepartidor,
             @NotBlank @Size(max = 128) String idNuevaJornada,
@@ -33,6 +37,7 @@ public final class ModelosReasignacion {
             Carga capacidadRemanente,
             Instant transferidaEn) {}
 
+    @io.swagger.v3.oas.annotations.media.Schema(name = "RespuestaReasignacion")
     public record Respuesta(
             String idDespacho,
             String estado,

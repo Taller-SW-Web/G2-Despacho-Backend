@@ -1,8 +1,11 @@
 package com.modulodespacho.gestiondespachos.servicio_gestion_despachos.incidencias.api;
 
 import com.modulodespacho.gestiondespachos.servicio_gestion_despachos.incidencias.application.ResultadoCierre;
+import com.modulodespacho.gestiondespachos.servicio_gestion_despachos.incidencias.application.SolicitudCierre;
 import com.modulodespacho.gestiondespachos.servicio_gestion_despachos.incidencias.infrastructure.CierreDespachoJdbc;
 import com.modulodespacho.gestiondespachos.servicio_gestion_despachos.shared.errores.ErrorDeNegocio;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.context.annotation.Profile;
 import org.springframework.dao.DataAccessException;
@@ -30,7 +33,16 @@ public class ControladorCierreDespacho {
     @PreAuthorize("hasRole('GESTOR_DESPACHO')")
     public ResponseEntity<ResultadoCierre> cerrar(
             @PathVariable String idDespacho,
-            @RequestBody(required = false) JsonNode cuerpo,
+            @io.swagger.v3.oas.annotations.parameters.RequestBody(
+                            required = true,
+                            content =
+                                    @Content(
+                                            schema =
+                                                    @Schema(
+                                                            implementation =
+                                                                    SolicitudCierre.class)))
+                    @RequestBody(required = false)
+                    JsonNode cuerpo,
             @AuthenticationPrincipal Jwt usuario,
             HttpServletRequest peticion) {
         if (!peticion.getParameterMap().isEmpty())

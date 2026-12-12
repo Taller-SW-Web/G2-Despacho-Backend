@@ -1,0 +1,17 @@
+# Perfil optativo para consultar documentación privada en una red local o restringida.
+despacho:
+  documentacion:
+    interna-habilitada: true
+
+scalar:
+  sources:
+    - url: /v3/api-docs/administracion
+      title: Operación · Administración
+      slug: administracion
+      default: true
+    - url: /v3/api-docs/repartidor
+      title: Operación · Repartidor y evidencias
+      slug: repartidor
+    - url: /v3/api-docs/interna
+      title: Operación · API interna
+      slug: interna
