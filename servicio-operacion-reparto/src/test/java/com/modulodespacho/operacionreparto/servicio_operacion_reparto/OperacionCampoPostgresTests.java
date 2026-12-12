@@ -291,6 +291,57 @@ class OperacionCampoPostgresTests {
     }
 
     @Test
+    void elGestorRegularizaUnaJornadaAnteriorSinTocarLaDeHoy() throws Exception {
+        despacho("ASIGNADO");
+        despacho("EN_CAMINO");
+        regularizar("repartidor").andExpect(status().isForbidden());
+        regularizar("gestor")
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.code").value("DESP_ERROR_CONFLICTO_JORNADA"));
+        verifyNoInteractions(gestion);
+
+        sql.sql("UPDATE asignaciones_diarias SET fecha_jornada = DATE '2026-10-16' WHERE id = :id")
+                .param("id", jornada)
+                .update();
+        regularizar("gestor")
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.estado").value("CERRADA"));
+        regularizar("gestor")
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.estado").value("CERRADA"));
+
+        var solicitudes = org.mockito.ArgumentCaptor.forClass(SolicitudTransicion.class);
+        verify(gestion, times(2)).transicionar(any(), any(), solicitudes.capture());
+        assertThat(solicitudes.getAllValues())
+                .allSatisfy(
+                        s -> {
+                            assertThat(s.estadoDestino()).isEqualTo("FALLIDO");
+                            assertThat(s.motivo()).isEqualTo("NO_INTENTADO");
+                            assertThat(s.origen()).isEqualTo("MANUAL");
+                            assertThat(s.ejecutor()).isEqualTo(actor.toString());
+                        });
+        assertThat(
+                        sql.sql("SELECT tipo_cierre FROM asignaciones_diarias WHERE id = :id")
+                                .param("id", jornada)
+                                .query(String.class)
+                                .single())
+                .isEqualTo("GESTOR_DESPACHO");
+        assertThat(
+                        sql.sql(
+                                        "SELECT count(*) FROM proyecciones_despacho WHERE asignacion_diaria_id = :id AND estado = 'FALLIDO'")
+                                .param("id", jornada)
+                                .query(Long.class)
+                                .single())
+                .isEqualTo(2L);
+    }
+
+    private ResultActions regularizar(String credencial) throws Exception {
+        return http.perform(
+                post("/api/v1/jornadas/" + jornada + "/regularizacion")
+                        .header("Authorization", "Bearer " + credencial));
+    }
+
+    @Test
     void losComandosExigenClaveUuidV4YPerfilDeCampo() throws Exception {
         UUID despacho = despacho("ASIGNADO");
         http.perform(

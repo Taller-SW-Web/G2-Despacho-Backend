@@ -260,6 +260,47 @@ class OperacionCampoTests {
     }
 
     @Test
+    void laRegularizacionDelGestorUsaOrigenManualYCierraComoGestor() {
+        UUID gestor = UUID.randomUUID();
+        when(jornadas.pendientesParaRegularizar(jornada)).thenReturn(List.of(enRuta("ASIGNADO")));
+        when(gestion.transicionar(eq(despacho), any(), any()))
+                .thenReturn(
+                        new RespuestaTransicion(
+                                despacho.toString(),
+                                "ASIGNADO",
+                                "FALLIDO",
+                                4,
+                                0,
+                                "NO_INTENTADO",
+                                new Hitos(ahora, null, null, ahora),
+                                ahora));
+
+        campo.regularizarJornada(jornada, gestor);
+        campo.regularizarJornada(jornada, gestor);
+
+        var claves = ArgumentCaptor.forClass(UUID.class);
+        var solicitudes = ArgumentCaptor.forClass(SolicitudTransicion.class);
+        verify(gestion, times(2))
+                .transicionar(eq(despacho), claves.capture(), solicitudes.capture());
+        assertThat(claves.getAllValues().getFirst()).isEqualTo(claves.getAllValues().getLast());
+        assertThat(solicitudes.getValue().origen()).isEqualTo("MANUAL");
+        assertThat(solicitudes.getValue().ejecutor()).isEqualTo(gestor.toString());
+        assertThat(solicitudes.getValue().motivo()).isEqualTo("NO_INTENTADO");
+        verify(jornadas, times(2)).cerrar(jornada, gestor, "GESTOR_DESPACHO");
+    }
+
+    @Test
+    void laRegularizacionRechazadaNoLlegaAGestionNiCierra() {
+        when(jornadas.pendientesParaRegularizar(jornada))
+                .thenThrow(
+                        ErrorJornada.conflicto("Solo se regularizan jornadas de días anteriores."));
+        assertThatThrownBy(() -> campo.regularizarJornada(jornada, usuario))
+                .isInstanceOf(ErrorJornada.class);
+        verifyNoInteractions(gestion);
+        verify(jornadas, never()).cerrar(any(), any(), anyString());
+    }
+
+    @Test
     void elCorteRecuperaJornadasAnterioresYRespetaLaHoraParaHoy() {
         var hoy = LocalDate.of(2026, 10, 17);
         var otro = UUID.randomUUID();
