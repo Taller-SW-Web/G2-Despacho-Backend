@@ -17,5 +17,8 @@ __pycache__/
 /pruebas/resultados/
 /pruebas/__pycache__/
 
-# Ignorar pruebas
-/pruebas/
+# Conservar únicamente el verificador y la suite necesarios para unittest en CI.
+# Excluir los demás escenarios locales, datos, informes y artefactos generados.
+/pruebas/*
+!/pruebas/verificar_f02_publicado.py
+!/pruebas/test_verificar_f02_publicado.py
