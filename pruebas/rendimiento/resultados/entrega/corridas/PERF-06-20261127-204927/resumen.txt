@@ -1,6 +1,0 @@
-Fase                               Muestras  Tasa/s   p50   p95   p99   Err%  Resultado
-RUTA-BASE                               360     3.0     8    11    12    0.0  Aprobado 
-RUTA-PICO                               300    10.0     6     8     9    0.0  Aprobado 
-RUTA-RECUPERACION                       179   2.983     8    10    11    0.0  Aprobado 
-RUTA-RECUPERACION@ultimos30              89   2.967     9    10    11    0.0  Aprobado 
-Resultado: Aprobado

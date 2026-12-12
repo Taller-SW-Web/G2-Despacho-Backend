@@ -1,6 +1,0 @@
-proyecto=hito5-a-verificacion
-fecha=2026-11-28T01:36:11.046901669Z
-despachosPendientes=10000
-siembraSegundos=76
-idZona=26753f90-2e3f-49a5-be93-53e71a4abe41
-paginasVerificadas=[1, 50, 100]

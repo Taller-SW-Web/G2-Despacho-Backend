@@ -1,3 +1,0 @@
-Fase                               Muestras  Tasa/s   p50   p95   p99   Err%  Resultado
-ASIGNACION-CARGA                        600     2.0    24    29    32    0.0  Aprobado 
-Resultado: Aprobado

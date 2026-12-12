@@ -1,3 +1,0 @@
-Fase                               Muestras  Tasa/s   p50   p95   p99   Err%  Resultado
-COTIZACION-CARGA                        150     0.5    24    30    34    0.0  Aprobado 
-Resultado: Aprobado

@@ -1,3 +1,0 @@
-Fase                               Muestras  Tasa/s   p50   p95   p99   Err%  Resultado
-COLA-CARGA                             1498   4.993    39    48    52    0.0  Aprobado 
-Resultado: Aprobado

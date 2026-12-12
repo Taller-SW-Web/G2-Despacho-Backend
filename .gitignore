@@ -16,3 +16,6 @@ __pycache__/
 # Informes de pruebas de humo
 /pruebas/resultados/
 /pruebas/__pycache__/
+
+# Ignorar pruebas
+/pruebas/
