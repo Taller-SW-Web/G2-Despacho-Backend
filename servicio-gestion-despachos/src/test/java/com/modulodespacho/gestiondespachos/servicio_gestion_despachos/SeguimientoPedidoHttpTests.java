@@ -5,6 +5,8 @@ import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
+import com.modulodespacho.gestiondespachos.servicio_gestion_despachos.incidencias.application.ProcesadorLiberaciones;
+import com.modulodespacho.gestiondespachos.servicio_gestion_despachos.programacion.infrastructure.RecuperacionProgramacion;
 import java.time.Instant;
 import java.time.OffsetDateTime;
 import java.util.List;
@@ -16,6 +18,7 @@ import org.junit.jupiter.params.provider.CsvSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.Import;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.security.oauth2.jwt.Jwt;
@@ -36,6 +39,7 @@ class SeguimientoPedidoHttpTests {
     private static final JsonMapper JSON = JsonMapper.builder().build();
     @Autowired MockMvc http;
     @Autowired JdbcClient sql;
+    @Autowired ApplicationContext contexto;
     @MockitoBean JwtDecoder decodificador;
 
     @BeforeEach
@@ -63,6 +67,12 @@ class SeguimientoPedidoHttpTests {
                 .param("id", DESPACHO)
                 .param("pedido", PEDIDO)
                 .update();
+    }
+
+    @Test
+    void lasTareasDeFondoNoCompitenConLaPreparacionDeLosEscenarios() {
+        assertThat(contexto.getBeansOfType(ProcesadorLiberaciones.class)).isEmpty();
+        assertThat(contexto.getBeansOfType(RecuperacionProgramacion.class)).isEmpty();
     }
 
     @Test
