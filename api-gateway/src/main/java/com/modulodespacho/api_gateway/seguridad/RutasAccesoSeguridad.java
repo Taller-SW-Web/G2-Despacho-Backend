@@ -36,8 +36,11 @@ public class RutasAccesoSeguridad {
                                             "/api/v1/password/cambiar")
                                     // Seguridad puede publicar el mismo CORS que ya añadió el
                                     // Gateway.
+                                    // El Gateway ya valida CORS frente al navegador; quitar Origin
+                                    // evita que el APIM de Seguridad corte el salto interno.
                                     .filters(
                                             filtros -> {
+                                                filtros.removeRequestHeader("Origin");
                                                 filtros.dedupeResponseHeader(
                                                         "Access-Control-Allow-Origin Access-Control-Allow-Credentials",
                                                         "RETAIN_UNIQUE");
