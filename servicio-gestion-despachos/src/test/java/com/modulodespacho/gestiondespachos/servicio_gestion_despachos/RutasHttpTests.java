@@ -180,7 +180,7 @@ class RutasHttpTests {
         http.perform(get(ruta()).header("Authorization", "Bearer gestor"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.despachos.length()").value(2))
-                .andExpect(jsonPath("$.despachos[1].posicion").value(3));
+                .andExpect(jsonPath("$.despachos[1].posicion").value(2));
         guardar(anterior, UUID.randomUUID().toString(), cuerpo(2, 1, 3))
                 .andExpect(status().isConflict());
         guardar(version(), UUID.randomUUID().toString(), cuerpo(2, 1, 3))
@@ -230,16 +230,30 @@ class RutasHttpTests {
     }
 
     @Test
-    void conservaHuecosHistoricosYJornadaCerradaEsSoloLectura() throws Exception {
+    void ordenContinuoTraduceHuecosSinReescribirHistoriaYJornadaCerradaEsSoloLectura()
+            throws Exception {
         sql.sql("DELETE FROM despachos WHERE id=:id").param("id", fijo).update();
         String cuerpo =
                 json.writeValueAsString(
                         Map.of(
                                 "despachos",
                                 List.of(
-                                        Map.of("idDespacho", uno, "posicion", 3),
+                                        Map.of("idDespacho", uno, "posicion", 2),
                                         Map.of("idDespacho", dos, "posicion", 1))));
-        guardar(version(), UUID.randomUUID().toString(), cuerpo).andExpect(status().isOk());
+        http.perform(get(ruta()).header("Authorization", "Bearer gestor"))
+                .andExpect(jsonPath("$.despachos[0].posicion").value(1))
+                .andExpect(jsonPath("$.despachos[1].posicion").value(2));
+        guardar(
+                        version(),
+                        UUID.randomUUID().toString(),
+                        cuerpo.replace("\"posicion\":2", "\"posicion\":3"))
+                .andExpect(status().isBadRequest());
+        guardar(version(), UUID.randomUUID().toString(), cuerpo)
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.despachos[0].idDespacho").value(dos.toString()))
+                .andExpect(jsonPath("$.despachos[1].posicion").value(2));
+        assertThat(posicion(uno)).isEqualTo(3);
+        assertThat(posicion(dos)).isEqualTo(1);
         when(operacion.consultar(any(), any()))
                 .thenReturn(
                         new DatosOperativos(
@@ -252,6 +266,41 @@ class RutasHttpTests {
                                                 Instant.now(),
                                                 Instant.now()))));
         guardar(version(), UUID.randomUUID().toString(), cuerpo).andExpect(status().isConflict());
+    }
+
+    @Test
+    void detalleAdministrativoSinIncidenciaExponeDatosEHistorialSinEfectos() throws Exception {
+        guardar(version(), UUID.randomUUID().toString(), cuerpo(3, 2, 1))
+                .andExpect(status().isOk());
+        http.perform(get("/api/v1/despachos/" + uno).header("Authorization", "Bearer gestor"))
+                .andExpect(status().isOk())
+                .andExpect(header().string("Cache-Control", "no-store"))
+                .andExpect(jsonPath("$.despacho.idDespacho").value(uno.toString()))
+                .andExpect(jsonPath("$.despacho.estado").value("ASIGNADO"))
+                .andExpect(jsonPath("$.historial[0].tipoOperacion").value("REORDENAMIENTO"))
+                .andExpect(jsonPath("$.historial[0].funcionalidadOrigen").value("F-02"))
+                .andExpect(jsonPath("$.historial[0].datos").doesNotExist());
+        assertThat(
+                        sql.sql("SELECT count(*) FROM historial_estados_despacho")
+                                .query(Long.class)
+                                .single())
+                .isEqualTo(2);
+        http.perform(
+                        get("/api/v1/despachos/" + UUID.randomUUID())
+                                .header("Authorization", "Bearer gestor"))
+                .andExpect(status().isNotFound());
+        http.perform(get("/api/v1/despachos/no-es-uuid").header("Authorization", "Bearer gestor"))
+                .andExpect(status().isNotFound());
+        http.perform(
+                        get("/api/v1/despachos/" + uno)
+                                .param("extra", "1")
+                                .header("Authorization", "Bearer gestor"))
+                .andExpect(status().isBadRequest());
+        http.perform(get("/api/v1/despachos/" + uno)).andExpect(status().isUnauthorized());
+        for (String token : List.of("otro", "servicio")) {
+            http.perform(get("/api/v1/despachos/" + uno).header("Authorization", "Bearer " + token))
+                    .andExpect(status().isForbidden());
+        }
     }
 
     private String ruta() {

@@ -83,7 +83,18 @@ class DocumentacionOpenApiTests {
                                 .path("properties")
                                 .has("lineas"))
                 .isTrue();
-        assertThat(general.path("paths").has("/api/v1/despachos/{idDespacho}")).isFalse();
+        // F-02 publica el detalle para el gestor, no para los consumidores de integración.
+        String rutaDetalle = "/api/v1/despachos/{idDespacho}";
+        assertThat(general.path("paths").has(rutaDetalle)).isTrue();
+        assertThat(
+                        administracion
+                                .path("paths")
+                                .path(rutaDetalle)
+                                .path("get")
+                                .path("responses")
+                                .has("200"))
+                .isTrue();
+        assertThat(integraciones.path("paths").has(rutaDetalle)).isFalse();
         assertThat(general.path("components").path("schemas").has("SolicitudTransicion")).isFalse();
         JsonNode cotizacion =
                 integraciones.path("components").path("schemas").path("SolicitudCotizacion");

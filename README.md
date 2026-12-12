@@ -69,6 +69,8 @@ El volumen local se reutiliza entre arranques. Para bases persistentes y ajustes
 
 ## Seguridad temporal y pruebas manuales
 
+El Gateway enruta política, recuperación y cambio de contraseña hacia G7; el cambio exige JWT humano. El restablecimiento se realiza en la pantalla existente de G7 mediante su enlace de correo y no pasa por Gestión/Operación. Se reutilizan `SEGURIDAD_URL` y `SEGURIDAD_APIM_KEY`. El emisor temporal local no implementa estos flujos de contraseña.
+
 El emisor local usa cuentas ficticias y firma JWT de prueba. El gestor `gestor@despacho.pe` accede con MFA y el buzón simulado de Vite. Los repartidores `gerardo@despacho.pe` y `kevin@despacho.pe` necesitan un perfil activo vinculado y una jornada. La clave local de las tres cuentas es `Ruta2026!`.
 
 - **Recorrido operativo:** registrar zona, repartidor y vehículo, abrir una jornada y asignar un despacho simulado. El cierre de jornada registra los pendientes como `FALLIDO` con motivo `NO_INTENTADO`. En F-04 se puede confirmar su recepción y cerrarlo como `DEVUELTO_A_ORIGEN`. Para los pasos y datos, consultar la [guía de pruebas](./docs/pruebas.md#recorrido-local-desde-las-apps).
@@ -81,11 +83,21 @@ El emisor local usa cuentas ficticias y firma JWT de prueba. El gestor `gestor@d
 
 ## Pruebas y contratos
 
+La vinculación nueva de repartidores consulta la cuenta en Seguridad y exige `ACTIVO`.
+Configurar `SEGURIDAD_USUARIOS_CLIENT_ID` (por defecto `modulo-despacho`) y
+`SEGURIDAD_USUARIOS_CLIENT_SECRET` en Operación, con grant `usuarios:leer`.
+Se reutilizan `SEGURIDAD_URL` y `SEGURIDAD_APIM_KEY`; no se reenvía el JWT del gestor.
+Compose usa el secreto ficticio del emisor local, que solo reconoce sus cuentas sintéticas.
+Sin credencial o con Seguridad no disponible, la nueva vinculación rechaza; repetir un
+vínculo confirmado sigue siendo idempotente sin consultar G7. No hay cambios en jornadas/entregas.
+
 Con Java 21, ejecutar `.\mvnw.cmd clean verify` en cada servicio afectado en Windows, o `./mvnw clean verify` en Linux. Las pruebas de integración requieren Docker y crean bases desechables con Testcontainers. El arranque de Compose construye las imágenes, mientras que Maven Wrapper ejecuta las suites.
 
 El corte de F-03 se activa en Operación con `CORTE_JORNADA_HABILITADO=true`. La hora local en America/Bogota se configura con `CORTE_JORNADA_HORA` (por defecto `23:59`) y el intervalo con `CORTE_JORNADA_INTERVALO_MS` (por defecto `60000`). Las jornadas activas de fechas anteriores se revisan en el primer ciclo, incluso antes de la hora de hoy. Para una prueba manual, activar el corte en una base local con datos ficticios de ambos servicios y consultar las jornadas y Entregas fallidas después del ciclo.
 
 La [guía de pruebas](./docs/pruebas.md) incluye los recorridos F-02 y F-04, el arranque de Gestión para Playwright y cómo distinguir resultados locales de la integración publicada. Para inspeccionar una base local, consultar la [guía de pgAdmin](./servicio-gestion-despachos/docs/conexion-pgadmin-local.md).
+
+F-02 ofrece el detalle administrativo `GET /api/v1/despachos/{idDespacho}` para el gestor, sin exigir una incidencia. Las listas de ruta administrativa y propia presentan ordinales continuos; los espacios persistidos se conservan separados del ordinal visible. El cálculo de fecha programada usa lunes a viernes en Lima, sin feriados ni hora de corte. Los contratos y la evidencia permanecen en Specs.
 
 La administración de distritos de F-01 dispone de un [recorrido aislado por Gateway y navegador](./docs/pruebas.md#administración-de-distritos-navegador-y-gateway-aislados), con base desechable, Seguridad temporal y Productos simulados.
 

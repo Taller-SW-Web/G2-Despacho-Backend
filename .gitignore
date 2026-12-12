@@ -16,3 +16,9 @@ __pycache__/
 # Informes de pruebas de humo
 /pruebas/resultados/
 /pruebas/__pycache__/
+
+# Conservar únicamente el verificador y la suite necesarios para unittest en CI.
+# Excluir los demás escenarios locales, datos, informes y artefactos generados.
+/pruebas/*
+!/pruebas/verificar_f02_publicado.py
+!/pruebas/test_verificar_f02_publicado.py

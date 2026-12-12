@@ -108,6 +108,52 @@ class RutasSesionRenderTests {
     }
 
     @Test
+    void publicaPoliticaYRecuperacionPeroProtegeElCambioDePassword() {
+        var cliente = WebTestClient.bindToServer().baseUrl("http://127.0.0.1:" + puerto).build();
+        cliente.get().uri("/api/v1/password/politica").exchange().expectStatus().isOk();
+        assertThat(RECIBIDO.get()).contains("GET /api/v1/password/politica");
+        cliente.post()
+                .uri("/api/v1/password/recuperar")
+                .bodyValue(java.util.Map.of("correo", "a@example.invalid"))
+                .exchange()
+                .expectStatus()
+                .isOk();
+        assertThat(RECIBIDO.get()).contains("POST /api/v1/password/recuperar");
+        RECIBIDO.set(null);
+        cliente.post().uri("/api/v1/password/cambiar").exchange().expectStatus().isUnauthorized();
+        assertThat(RECIBIDO.get()).isNull();
+        for (String tipo : new String[] {"acceso", "servicio"}) {
+            when(identidad.decode("password-" + tipo))
+                    .thenReturn(
+                            Mono.just(
+                                    Jwt.withTokenValue("password-" + tipo)
+                                            .header("alg", "RS256")
+                                            .subject("persona")
+                                            .claim("tipo", tipo)
+                                            .issuedAt(Instant.now())
+                                            .expiresAt(Instant.now().plusSeconds(300))
+                                            .build()));
+        }
+        cliente.post()
+                .uri("/api/v1/password/cambiar")
+                .header("Authorization", "Bearer password-servicio")
+                .exchange()
+                .expectStatus()
+                .isForbidden();
+        cliente.post()
+                .uri("/api/v1/password/cambiar")
+                .header("Authorization", "Bearer password-acceso")
+                .bodyValue(
+                        java.util.Map.of(
+                                "contrasenaActual", "ficticia", "nuevaContrasena", "otra-ficticia"))
+                .exchange()
+                .expectStatus()
+                .isOk();
+        assertThat(RECIBIDO.get())
+                .contains("POST /api/v1/password/cambiar", "Bearer password-acceso");
+    }
+
+    @Test
     void conservaCorsYEstadoOriginalEnRespuestasDeSeguridad() {
         var cliente = WebTestClient.bindToServer().baseUrl("http://127.0.0.1:" + puerto).build();
         for (String origen : ORIGENES) {
@@ -165,7 +211,7 @@ class RutasSesionRenderTests {
         try {
             var servidor = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
             servidor.createContext(
-                    "/api/v1/auth",
+                    "/api/v1",
                     solicitud -> {
                         RECIBIDO.set(
                                 solicitud.getRequestMethod()

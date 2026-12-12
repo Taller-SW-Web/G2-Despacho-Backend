@@ -418,9 +418,24 @@ class GestorJornadasTests {
                         fila -> {
                             assertThat(fila.idDespacho()).isEqualTo(despacho);
                             assertThat(fila.maximoIntentos()).isEqualTo(2);
+                            assertThat(fila.secuenciaRuta()).isEqualTo(1);
                             assertThat(fila.direccion()).isEqualTo("Dirección de prueba");
                         });
         verify(repositorio).listarProyecciones(id);
+    }
+
+    @Test
+    void rutaOperativaContinuaNoModificaLosEspaciosDeLasProyecciones() {
+        when(repositorio.buscarPerfilDeUsuario(actor)).thenReturn(Optional.of(habilitado));
+        when(repositorio.buscarJornadaDelDia(perfil, hoy))
+                .thenReturn(Optional.of(base("ACTIVA", false, Capacidad.cero())));
+        var primera = proyeccion(UUID.randomUUID(), "ASIGNADO", 0);
+        var segunda = proyeccion(UUID.randomUUID(), "EN_CAMINO", 0);
+        when(repositorio.listarProyecciones(id)).thenReturn(List.of(primera, segunda));
+        assertThat(gestor.consultarRuta(actor).despachos())
+                .extracting(DespachoRuta::secuenciaRuta)
+                .containsExactly(1, 2);
+        verify(repositorio, never()).guardarProyeccion(any(), any());
     }
 
     @Test

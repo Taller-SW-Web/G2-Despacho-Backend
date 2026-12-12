@@ -14,9 +14,18 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional(timeout = 15)
 public class GestorFlota {
     private final IRepositorioFlota repositorio;
+    private final ConsultaUsuarioSeguridad seguridad;
+    private final org.springframework.transaction.support.TransactionTemplate escritura;
 
-    public GestorFlota(IRepositorioFlota repositorio) {
+    public GestorFlota(
+            IRepositorioFlota repositorio,
+            ConsultaUsuarioSeguridad seguridad,
+            org.springframework.transaction.PlatformTransactionManager transacciones) {
         this.repositorio = repositorio;
+        this.seguridad = seguridad;
+        this.escritura =
+                new org.springframework.transaction.support.TransactionTemplate(transacciones);
+        this.escritura.setTimeout(15);
     }
 
     @Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
@@ -73,17 +82,29 @@ public class GestorFlota {
         repositorio.auditar("repartidores", id, "BAJA", anterior, actor);
     }
 
+    @Transactional(
+            propagation = org.springframework.transaction.annotation.Propagation.NOT_SUPPORTED)
     public void vincular(UUID id, UUID usuario, UUID actor) {
-        Repartidor actual = repositorio.obtenerRepartidor(id, true);
+        if (vinculoExistente(repositorio.obtenerRepartidor(id, false), usuario)) return;
+        seguridad.exigirActivo(usuario);
+        escritura.executeWithoutResult(
+                estado -> {
+                    Repartidor actual = repositorio.obtenerRepartidor(id, true);
+                    if (vinculoExistente(actual, usuario)) return;
+                    String anterior = repositorio.fotografiar("repartidores", id);
+                    repositorio.vincular(id, usuario, actor);
+                    repositorio.auditar("repartidores", id, "VINCULACION", anterior, actor);
+                });
+    }
+
+    private boolean vinculoExistente(Repartidor actual, UUID usuario) {
         if (actual.estadoRegistro() != EstadoRegistro.ACTIVO)
             throw ConflictoFlota.conflicto("El repartidor está inactivo.");
         if (actual.usuarioId() != null) {
-            if (actual.usuarioId().equals(usuario)) return;
+            if (actual.usuarioId().equals(usuario)) return true;
             throw ConflictoFlota.conflicto("El repartidor ya tiene una cuenta vinculada.");
         }
-        String anterior = repositorio.fotografiar("repartidores", id);
-        repositorio.vincular(id, usuario, actor);
-        repositorio.auditar("repartidores", id, "VINCULACION", anterior, actor);
+        return false;
     }
 
     public Furgoneta registrarFurgoneta(String placa, Capacidad datos, UUID actor) {

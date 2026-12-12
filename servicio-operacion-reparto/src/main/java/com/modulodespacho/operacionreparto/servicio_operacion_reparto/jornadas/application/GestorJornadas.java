@@ -184,12 +184,16 @@ public class GestorJornadas {
                         .filter(JornadaBase::activa)
                         .orElse(null);
         if (jornada == null) return new RutaRepartidor(null, hoy, "FUERA_DE_TURNO", List.of());
+        var paradas =
+                repositorio.listarProyecciones(jornada.id()).stream()
+                        .map(GestorJornadas::despachoRuta)
+                        .toList();
         return new RutaRepartidor(
                 jornada.id(),
                 jornada.fecha(),
                 jornada.estadoOperativo(),
-                repositorio.listarProyecciones(jornada.id()).stream()
-                        .map(GestorJornadas::despachoRuta)
+                java.util.stream.IntStream.range(0, paradas.size())
+                        .mapToObj(i -> paradas.get(i).conSecuenciaOperativa(i + 1))
                         .toList());
     }
 

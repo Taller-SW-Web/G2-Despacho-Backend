@@ -5,7 +5,7 @@ import static com.modulodespacho.gestiondespachos.servicio_gestion_despachos.pro
 import com.modulodespacho.gestiondespachos.servicio_gestion_despachos.shared.errores.ErrorDeNegocio;
 import java.util.*;
 
-/** Permuta los espacios vigentes; nunca renumera posiciones históricas de paradas iniciadas. */
+/** Valida el orden operativo continuo de la fotografía, separado de los espacios persistidos. */
 public final class ValidadorSecuencia {
     private ValidadorSecuencia() {}
 
@@ -23,8 +23,8 @@ public final class ValidadorSecuencia {
                                         .map(Parada::idDespacho)
                                         .collect(java.util.stream.Collectors.toSet()))
                 || !posiciones.equals(
-                        actuales.stream()
-                                .map(Parada::posicion)
+                        java.util.stream.IntStream.rangeClosed(1, actuales.size())
+                                .boxed()
                                 .collect(java.util.stream.Collectors.toSet()))) throw invalida();
         for (Parada parada : actuales)
             if (!"ASIGNADO".equals(parada.estado())
