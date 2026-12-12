@@ -20,7 +20,9 @@ import org.springframework.web.method.annotation.MethodArgumentTypeMismatchExcep
             ControladorJornadaPropia.class,
             ControladorCapacidadInterna.class,
             com.modulodespacho.operacionreparto.servicio_operacion_reparto.campo.api
-                    .ControladorOperacionCampo.class
+                    .ControladorOperacionCampo.class,
+            com.modulodespacho.operacionreparto.servicio_operacion_reparto.campo.api
+                    .ControladorRegularizacionJornadas.class
         })
 public class ErroresJornadas {
     @ExceptionHandler(ErrorJornada.class)

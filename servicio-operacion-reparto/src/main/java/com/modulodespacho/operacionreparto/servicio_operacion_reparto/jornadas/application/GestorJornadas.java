@@ -306,6 +306,20 @@ public class GestorJornadas {
         return pendientes(repositorio.obtenerJornada(idJornada));
     }
 
+    /**
+     * ES-F03-09: solo una jornada activa de un día anterior puede regularizarla el gestor; la de hoy
+     * sigue el cierre normal. Una jornada ya cerrada no tiene pendientes (repetir es idempotente).
+     */
+    @Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
+    public List<DespachoEnRuta> pendientesParaRegularizar(UUID idJornada) {
+        JornadaBase jornada = repositorio.obtenerJornada(idJornada);
+        if (!jornada.activa()) return List.of();
+        if (!jornada.fecha().isBefore(obtenerFechaActual()))
+            throw ErrorJornada.conflicto(
+                    "Solo se regularizan jornadas de días anteriores; la de hoy se cierra normalmente.");
+        return pendientes(jornada);
+    }
+
     private List<DespachoEnRuta> pendientes(JornadaBase jornada) {
         if (!jornada.activa()) return List.of();
         return repositorio.listarProyecciones(jornada.id()).stream()

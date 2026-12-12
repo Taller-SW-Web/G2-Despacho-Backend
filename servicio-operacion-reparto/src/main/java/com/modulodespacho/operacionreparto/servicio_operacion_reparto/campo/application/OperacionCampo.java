@@ -27,6 +27,7 @@ import tools.jackson.databind.json.JsonMapper;
 @Profile("!integracion-local")
 public class OperacionCampo {
     private static final String EJECUTOR_CORTE = "corte-jornada";
+    private static final String EJECUTOR_REGULARIZACION = "regularizacion-gestor";
     private static final UUID ACTOR_CORTE =
             UUID.nameUUIDFromBytes(EJECUTOR_CORTE.getBytes(StandardCharsets.UTF_8));
     private final GestorJornadas jornadas;
@@ -188,6 +189,20 @@ public class OperacionCampo {
         resolverPendientes(
                 jornadas.pendientesParaCorte(idJornada), clave, EJECUTOR_CORTE, "AUTOMATICO");
         jornadas.cerrar(idJornada, ACTOR_CORTE, "CORTE_AUTOMATICO");
+    }
+
+    /**
+     * ES-F03-09: el gestor regulariza una jornada de un día anterior que quedó abierta. Los pendientes
+     * pasan a FALLIDO/NO_INTENTADO con origen MANUAL y su identidad como ejecutor; luego se cierra.
+     */
+    public Jornada regularizarJornada(UUID idJornada, UUID gestor) {
+        UUID clave =
+                UUID.nameUUIDFromBytes(
+                        (EJECUTOR_REGULARIZACION + ":" + idJornada)
+                                .getBytes(StandardCharsets.UTF_8));
+        resolverPendientes(
+                jornadas.pendientesParaRegularizar(idJornada), clave, gestor.toString(), "MANUAL");
+        return jornadas.cerrar(idJornada, gestor, "GESTOR_DESPACHO");
     }
 
     private void resolverPendientes(
